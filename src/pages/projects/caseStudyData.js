@@ -28,20 +28,20 @@ export const CASE_STUDIES = {
             {
                 title: 'My role',
                 body:
-                    'Full-stack contributor. I worked on both the frontend experience and the backend data integration that keeps the alerts current.',
+                    'Contributor and full-stack developer — not the sole creator. NepalDisaster.com was created and is maintained by Prashant Subedi; I contributed as a team member to the live-data pipeline, the flood-alert system, and the bilingual Nepali/English interface.',
             },
             {
-                title: 'What I personally worked on',
+                title: 'What I contributed',
                 body: [
-                    'Frontend screens and the bilingual UX pattern used throughout the site.',
-                    'Backend endpoints and data integration feeding the live pipeline.',
-                    'Reliability work focused on keeping the alert feature usable in practice.',
+                    'Work on the bilingual Nepali/English interface used across the site.',
+                    'Collaboration on the backend and data integration feeding the live pipeline.',
+                    'Help on the live-data pipeline and flood-alert system so disaster data stays current.',
                 ],
             },
             {
                 title: 'Technology',
                 body:
-                    'React / Next.js on the frontend, Node.js and PostgreSQL on the backend, deployed on Vercel. Styling with Tailwind CSS.',
+                    'The contributor page documents the work — a live-data pipeline, a flood-alert system, and a bilingual Nepali/English interface — but does not publish a full technology stack, so none is claimed here.',
             },
             {
                 title: 'Bilingual UX',
@@ -67,96 +67,83 @@ export const CASE_STUDIES = {
         metaDescription:
             'Namaste Kalika — a production bilingual Japanese/English restaurant operations platform supporting two locations in Japan. Case study by Ayush Gaire.',
         overview:
-            'A production bilingual Japanese / English platform supporting two restaurant locations in Japan — menus, staff workflows, and administration, with secure access controls backed by PostgreSQL.',
+            'A production bilingual Japanese / English platform supporting two restaurant locations in Japan — Kanoya and Miyazaki — covering menus, daily curry updates, restaurant information, and administration, with mobile-friendly interfaces. Built independently.',
         timeframe: null,
         sections: [
             {
                 title: 'Problem',
                 body:
-                    'A two-location restaurant group in Japan needed a bilingual web presence that could also handle real operational work — menus, staff access, and administrative workflows — rather than a static marketing site.',
+                    'A two-location restaurant group in Japan needed a bilingual web presence that could also handle real operational work — menu management, daily curry updates, and administration — rather than a static marketing site.',
             },
             {
                 title: 'What was built',
                 body: [
                     'A bilingual Japanese / English production platform.',
-                    'Database-backed menus with import workflows and migrations.',
-                    'Authentication with role-based authorization for staff and administrators.',
-                    'Row Level Security and audit logging on sensitive workflows.',
-                    'Responsive UX and search-engine metadata in both languages.',
+                    'Restaurant menu management and daily curry updates.',
+                    'Restaurant-specific information for both locations.',
+                    'Secure administrative management with authentication.',
+                    'Mobile-friendly interfaces and QR-based daily-curry publishing.',
                 ],
             },
             {
                 title: 'My role',
                 body:
-                    'I designed, built, and continue to maintain the platform end to end — frontend, backend, data modeling, and deployment.',
+                    'I independently built the entire website and its management system, and continue to maintain it end to end — frontend, backend, data, and deployment.',
+            },
+            {
+                title: 'Technical challenge — QR daily curry',
+                body:
+                    'The key challenge was making daily menu updates faster for restaurant staff. The previous workflow required logging into a management interface. The improved workflow lets staff scan a restaurant-specific QR code on their phone, select a previous curry or add a new one, and publish the daily menu without the traditional login — while appropriate publishing restrictions stay in place.',
             },
             {
                 title: 'Technology',
                 body:
-                    'Next.js and TypeScript on the frontend and server. PostgreSQL via Supabase for data and authorization. Vercel for deployment. Automated validation and testing cover the operational workflows that matter most.',
-            },
-            {
-                title: 'Technical decisions',
-                body: [
-                    'Supabase + PostgreSQL to get Row Level Security and auth out of the box, so authorization rules live close to the data instead of being re-implemented in app code.',
-                    'TypeScript end-to-end to keep menu, staff, and administrative schemas consistent across the UI and database layer.',
-                    'Audit logging on protected workflows so sensitive actions are reviewable.',
-                ],
+                    'Next.js and TypeScript on the frontend and server, PostgreSQL via Supabase for data, and Vercel for deployment.',
             },
             {
                 title: 'Bilingual UX',
                 body:
-                    'The site is treated as two first-class language experiences — Japanese and English — not a translation layer over one. SEO is handled per language.',
+                    'The site is treated as two first-class language experiences — Japanese and English — not a translation layer over one.',
             },
             {
                 title: 'Current state',
                 body:
-                    'Deployed in production and supporting ongoing restaurant operations across both locations. Maintenance includes schema migrations, menu/data imports, and continued UX improvements.',
+                    'Live and actively maintained across both locations; the repository is private; the project began in 2026.',
             },
         ],
     },
 
     foresight: {
         metaDescription:
-            'FORESIGHT — 3rd Place / Bronze Medal at Southwest MN Hacks 2026. A workforce-readiness prototype built by a four-person team. Case study by Ayush Gaire.',
+            'FORESIGHT — 3rd Place at Southwest MN Hacks 2026. An AI-powered workforce-readiness platform built by a four-person team. Case study by Ayush Gaire.',
         overview:
-            'A 24-hour hackathon prototype exploring workforce readiness — skill gaps, knowledge risk, succession coverage, what-if simulation, talent matching, employee profiles, and AI-assisted mitigation recommendations.',
-        timeframe: 'Southwest MN Hacks 2026 · 24-hour build',
+            'An AI-powered workforce-readiness and skills-intelligence platform that helps organizations identify skill gaps, employee dependency risks, operational readiness, and potential financial impacts.',
+        timeframe: 'Southwest MN Hacks 2026',
         sections: [
             {
                 title: 'Team result',
                 body:
-                    'FORESIGHT earned 3rd Place / Bronze Medal at Southwest MN Hacks 2026. Four-person team.',
+                    'FORESIGHT earned 3rd place at Southwest MN Hacks 2026, built by a four-person team.',
             },
             {
                 title: 'What the project is',
                 body:
-                    'A workforce-readiness prototype that visualizes skill gaps, knowledge risk, and succession coverage. It supports what-if simulation, talent matching, employee profiles, and AI-assisted mitigation recommendations.',
+                    'An AI-powered workforce-readiness platform. Features include workforce-readiness calculations, employee-departure simulations, financial-risk analysis, AI-powered skill assessments, personalized 30/60/90-day development plans, CSV/Excel employee-data imports, human approval of AI-generated recommendations, and automated calculation-engine testing.',
             },
             {
-                title: 'My contribution',
-                body: [
-                    'Product design decisions on how workforce-readiness data is presented and used.',
-                    'Frontend workflows for the interactive prototype.',
-                    'Feature integration across the demo surface.',
-                    'Testing and bug fixing during the 24-hour build.',
-                    'Final presentation and demo.',
-                ],
-            },
-            {
-                title: 'What I did NOT individually build',
+                title: 'Role and attribution',
                 body:
-                    'This was a four-person team. I am not claiming individual authorship of the complete backend, API, database, or all business logic. Where specific sub-systems were built by teammates, credit stays with them.',
+                    'A four-person team built and presented FORESIGHT together and earned 3rd place. I contributed to frontend and backend development; I did not build all of the functionality alone.',
             },
             {
                 title: 'Technology',
                 body:
-                    'React / Next.js frontend. Node.js backend. Tailwind CSS. A separate backend service is deployed at skillspulse-backend.vercel.app.',
+                    'FORESIGHT’s stack includes JavaScript, HTML/CSS, Python, FastAPI, the Google Gemini API, Vercel, and GitHub CI/CD.',
             },
             {
                 title: 'Takeaway',
                 body:
-                    'The strongest lesson from FORESIGHT was shipping a usable, demonstrable product under 24 hours with a four-person team — scoping cuts hard, pairing on integration, and keeping the demo path reliable.',
+                    'The strongest lesson from FORESIGHT was shipping a usable, demonstrable product under hackathon time pressure with a four-person team — scoping cuts hard, pairing on integration, and keeping the demo path reliable.',
             },
         ],
     },

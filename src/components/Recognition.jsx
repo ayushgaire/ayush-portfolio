@@ -6,11 +6,11 @@ export default function Recognition() {
   return (
     <section
       id="recognition"
-      className="rule mx-auto w-full max-w-6xl px-5 sm:px-6 py-20 sm:py-24"
+      className="scroll-mt-20 rule mx-auto w-full max-w-6xl px-5 sm:px-6 py-20 sm:py-24"
       aria-labelledby="recognition-heading"
     >
       <header className="mb-10">
-        <p className="label mb-3">03 · Recognition</p>
+        <p className="label mb-3">05 · Recognition &amp; achievements</p>
         <h2
           id="recognition-heading"
           className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"

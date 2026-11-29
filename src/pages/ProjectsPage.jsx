@@ -10,7 +10,7 @@ export default function ProjectsPage() {
     if (meta) {
       meta.setAttribute(
         'content',
-        'Projects by Ayush Gaire — NepalDisaster, Namaste Kalika, FORESIGHT, and FarmFix. Full-stack systems and data-driven applications.'
+        'Projects by Ayush Gaire — NepalDisaster.com, Namaste Kalika, NepalBuddy.com, and FORESIGHT. Full-stack systems and data-driven applications.'
       )
     }
   }, [])
@@ -63,13 +63,15 @@ export default function ProjectsPage() {
               )}
             </div>
             <div className="flex items-center gap-4 text-sm whitespace-nowrap">
-              <Link
-                to={`/projects/${p.slug}`}
-                className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline underline-offset-4"
-              >
-                Case study
-                <ArrowRight size={14} strokeWidth={2.2} />
-              </Link>
+              {p.caseStudy && (
+                <Link
+                  to={`/projects/${p.slug}`}
+                  className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline underline-offset-4"
+                >
+                  Case study
+                  <ArrowRight size={14} strokeWidth={2.2} />
+                </Link>
+              )}
               {p.live && (
                 <a
                   href={p.live}

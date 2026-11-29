@@ -9,8 +9,9 @@ import {
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import SelectedWork from './components/SelectedWork'
+import FeaturedWork from './components/FeaturedWork'
 
+const ExploreLab = lazy(() => import('./components/explore/ExploreLab'))
 const Recognition = lazy(() => import('./components/Recognition'))
 const ExperienceSummary = lazy(() => import('./components/ExperienceSummary'))
 const AboutSummary = lazy(() => import('./components/AboutSummary'))
@@ -32,14 +33,14 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 function Home() {
   useEffect(() => {
     document.title =
-      'Ayush Gaire | Software Engineer & Computer Science Student'
+      'Ayush Gaire | Full-Stack Developer & Computer Science Student'
 
     const meta = document.querySelector('meta[name="description"]')
 
     if (meta) {
       meta.setAttribute(
         'content',
-        'Ayush Gaire is a Computer Science student and software engineer in Marshall, Minnesota, building full-stack systems, data-driven applications, and public-service technology.'
+        'Ayush Gaire is a full-stack developer and Computer Science student in Marshall, Minnesota, building practical full-stack web platforms and data-driven applications.'
       )
     }
   }, [])
@@ -48,12 +49,13 @@ function Home() {
     <main id="home">
       <Hero />
 
-      <SelectedWork />
+      <FeaturedWork />
 
       <Suspense fallback={null}>
-        <Recognition />
+        <ExploreLab />
         <ExperienceSummary />
         <AboutSummary />
+        <Recognition />
         <Contact />
       </Suspense>
     </main>

@@ -117,7 +117,11 @@ export default function CaseStudy() {
         </div>
         <div>
           <p className="label mb-1">Stack</p>
-          <p className="text-ink">{project.tech.join(' · ')}</p>
+          <p className="text-ink">
+            {project.techNamed?.length
+              ? project.techNamed.join(' · ')
+              : 'Not named in résumé'}
+          </p>
         </div>
         {detail.timeframe && (
           <div>

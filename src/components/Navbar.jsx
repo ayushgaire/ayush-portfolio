@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { NAV_LINKS } from '../data/content'
+import { NAV_LINKS, ASSETS } from '../data/content'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -9,6 +9,9 @@ export default function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
   const onHome = location.pathname === '/'
+
+  // Show "Résumé" only when the PDF is configured, so no one hits a dead link.
+  const links = NAV_LINKS.filter((l) => !l.requiresResume || ASSETS.resume)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -66,7 +69,7 @@ export default function Navbar() {
         </Link>
 
         <ul className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((l) => (
+          {links.map((l) => (
             <li key={l.label}>
               <button
                 onClick={() => activate(l)}
@@ -95,7 +98,7 @@ export default function Navbar() {
       {open && (
         <div className="md:hidden mx-5 mb-4 overflow-hidden rounded-lg border border-border bg-surface">
           <ul className="flex flex-col p-2">
-            {NAV_LINKS.map((l) => (
+            {links.map((l) => (
               <li key={l.label}>
                 <button
                   onClick={() => activate(l)}

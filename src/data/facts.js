@@ -1,0 +1,244 @@
+// Structured, confirmed facts — the single knowledge base shared by the
+// "Explore my work" heat map AND the "Ask about my work" assistant.
+//
+// Each fact:
+//   id         stable identifier (validated server-side before links/highlights)
+//   project    featured-project slug, or null for general facts
+//   section    in-page anchor the map/assistant can jump to
+//   column     a heat-map column (MAP_COLUMNS) when the fact is grid evidence, else null
+//   self       true  = Ayush personally did/contributed to this
+//               false = team-built; individual ownership not individually his
+//   text       the confirmed statement
+//   keywords   retrieval hints (lowercase; include multi-word phrases)
+//
+// Everything here is confirmed by Ayush. Nothing is invented. Where a detail is
+// genuinely unconfirmed, the fact says so and the assistant suggests contacting him.
+
+export const MAP_COLUMNS = ['Frontend', 'Backend', 'Data', 'Bilingual', 'Teamwork']
+
+export const MAP_ROWS = [
+  { slug: 'nepaldisaster', name: 'NepalDisaster.com', section: '#nepaldisaster' },
+  { slug: 'namaste-kalika', name: 'Namaste Kalika', section: '#namaste-kalika' },
+  { slug: 'nepalbuddy', name: 'NepalBuddy.com', section: '#nepalbuddy' },
+  { slug: 'foresight', name: 'FORESIGHT', section: '#foresight' },
+]
+
+export const PROJECT_LINKS = {
+  nepaldisaster: { label: 'View NepalDisaster', section: '#nepaldisaster' },
+  'namaste-kalika': { label: 'View Namaste Kalika', section: '#namaste-kalika' },
+  nepalbuddy: { label: 'View NepalBuddy', section: '#nepalbuddy' },
+  foresight: { label: 'View FORESIGHT', section: '#foresight' },
+}
+
+export const FACTS = [
+  // ── Who / background ────────────────────────────────────────────────
+  { id: 'bg-who', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush Gaire is a full-stack developer and computer science student based in Marshall, Minnesota, originally from Nepal.',
+    keywords: ['who is ayush', 'who is', 'about ayush', 'full-stack developer', 'introduce', 'tell me about ayush', 'background'] },
+  { id: 'bg-japan', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush spent about four years in Japan, where he studied agriculture at a Japanese high school, before moving to the United States to study computer science.',
+    keywords: ['japan', 'study in japan', 'studied in japan', 'agriculture', 'high school', 'kagoshima', 'international', 'where did he study in japan'] },
+  { id: 'bg-motivation', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush chose computer science because he believes technology can solve real-world problems and make a positive difference.',
+    keywords: ['why computer science', 'why did he choose', 'motivation', 'why cs', 'why software', 'get into'] },
+  { id: 'bg-identity', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush’s professional identity is a full-stack developer focused on building practical solutions to real-world challenges.',
+    keywords: ['professional identity', 'what kind of developer', 'full stack', 'what does he do', 'identity'] },
+  { id: 'bg-international', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush’s international background across Nepal, Japan, and the United States has exposed him to different cultures, languages, and perspectives.',
+    keywords: ['international background', 'cultures', 'perspectives', 'nepal japan', 'where is he from', 'origin'] },
+
+  // ── Education ────────────────────────────────────────────────────────
+  { id: 'edu-main', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush is pursuing a B.S. in Computer Science at Southwest Minnesota State University in Marshall, MN, with expected graduation in 2028.',
+    keywords: ['education', 'study', 'studies', 'university', 'college', 'school', 'degree', 'major', 'graduate', 'graduation', 'when graduate', 'where does he study', 'southwest minnesota'] },
+  { id: 'edu-coursework', project: null, section: '#about', column: null, self: true,
+    text: 'Relevant coursework includes Software Engineering, Database Management Systems, Data Structures & Algorithms, Computer Networking, Advanced UNIX Programming, Object-Oriented Programming, and Statistics.',
+    keywords: ['coursework', 'courses', 'classes', 'what has he studied', 'curriculum', 'software engineering course', 'database course'] },
+
+  // ── Languages + certification ───────────────────────────────────────
+  { id: 'languages', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush speaks Nepali (native), English (fluent), Japanese (advanced), Hindi (advanced), Urdu (intermediate), and Spanish (basic).',
+    keywords: ['spoken languages', 'what languages', 'speak', 'nepali', 'english', 'japanese', 'hindi', 'urdu', 'spanish', 'languages does he speak'] },
+  { id: 'jlpt', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush holds the JLPT N3 (Japanese Language Proficiency Test) certification.',
+    keywords: ['jlpt', 'japanese certification', 'japanese language certification', 'n3', 'language certification', 'japanese proficiency'] },
+
+  // ── Technical skills ────────────────────────────────────────────────
+  { id: 'skills-fullstack', project: null, section: '#work', column: null, self: true,
+    text: 'Ayush has full-stack development experience: he has independently built and deployed production web platforms, covering frontend, backend, database, and deployment.',
+    keywords: ['full-stack experience', 'full stack experience', 'does he have full stack', 'end to end', 'frontend and backend', 'can he build'] },
+  { id: 'skills-languages', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush programs in Python, Java, JavaScript, TypeScript, SQL, R, and Bash, and builds web UIs with HTML and CSS.',
+    keywords: ['programming languages', 'technical skills', 'what languages does he code', 'python', 'java', 'typescript', 'sql', 'skills', 'tech skills', 'what can he use'] },
+  { id: 'skills-frameworks', project: null, section: '#about', column: null, self: true,
+    text: 'Frameworks and libraries Ayush uses include React, Next.js, Vite, Tailwind CSS, and Spring Boot.',
+    keywords: ['frameworks', 'react', 'next.js', 'nextjs', 'tailwind', 'spring boot', 'libraries', 'vite'] },
+  { id: 'skills-data', project: null, section: '#about', column: null, self: true,
+    text: 'For databases and backend, Ayush works with PostgreSQL, MySQL, SQLite, and Supabase.',
+    keywords: ['database experience', 'databases', 'does he have database', 'postgresql', 'mysql', 'sqlite', 'supabase', 'sql database'] },
+  { id: 'skills-tools', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush’s development tools include Git, GitHub, Docker, GitHub Actions, and VS Code; he deploys with Vercel and Render.',
+    keywords: ['docker', 'does he use docker', 'devops', 'ci/cd', 'github actions', 'git', 'tools', 'vs code', 'deployment', 'vercel', 'render'] },
+  { id: 'skills-github-collab', project: null, section: '#experience', column: null, self: true,
+    text: 'Ayush has GitHub collaboration and code-review experience, including the collaboration and review workflows he set up for teams at Codyza.',
+    keywords: ['github collaboration', 'code review', 'collaboration experience', 'git workflow', 'teamwork github', 'pull request'] },
+
+  // ── Experience: Codyza ──────────────────────────────────────────────
+  { id: 'codyza-overview', project: null, section: '#experience', column: null, self: true,
+    text: 'Ayush is the Founder of Codyza (2026–present), a volunteer, learning-focused technology community that helps aspiring developers gain practical experience through collaborative software development. He founded it to create an environment where people learn, build, collaborate, and grow together.',
+    keywords: ['codyza', 'what is codyza', 'founder', 'did he found', 'community', 'learning community', 'do at codyza'] },
+  { id: 'codyza-size', project: null, section: '#experience', column: null, self: true,
+    text: 'Codyza had 35+ members as of November 2026. It is a volunteer, learning-focused community — not a company, paid-internship provider, or revenue-generating business.',
+    keywords: ['how large', 'how big', 'how many members', 'community size', 'size', 'members', 'how many people', 'grown', 'is codyza a company', 'codyza members'] },
+  { id: 'codyza-leadership', project: null, section: '#experience', column: null, self: true,
+    text: 'As Founder, Ayush established Codyza’s learning and development structure, organizes collaborative software-development teams, set up GitHub-based collaboration and code-review workflows, coordinates team leadership and project planning, established progress-reporting and communication procedures, and encourages developers to understand the code they write rather than relying excessively on AI-generated solutions.',
+    keywords: ['leadership', 'leadership experience', 'how does he lead', 'manage teams', 'teamwork', 'mentor', 'organize', 'project planning', 'responsibilities at codyza'] },
+
+  // ── Experience: YMCA ────────────────────────────────────────────────
+  { id: 'ymca', project: null, section: '#experience', column: null, self: true,
+    text: 'Ayush has been an unpaid Website & Marketing Intern at the YMCA in Marshall, MN since October 2026. He manages and updates the YMCA website daily, keeps its content accurate and current, supports website-related digital marketing, assists with website SEO, and helps maintain the organization’s online presence.',
+    keywords: ['ymca', 'ymca intern', 'ymca internship', 'ymca role', 'at the ymca', 'do at the ymca', 'website intern', 'marketing intern', 'unpaid', 'paid', 'intern', 'internship', 'seo', 'when did his ymca', 'start', 'started', 'october'] },
+
+  // ── Experience: American Red Cross ──────────────────────────────────
+  { id: 'redcross', project: null, section: '#experience', column: null, self: true,
+    text: 'With the American Red Cross in Southwest Minnesota (May 2026–present), Ayush supports disaster-response information, planning, communication, preparedness training, and operational coordination with volunteer teams.',
+    keywords: ['red cross', 'american red cross', 'volunteer', 'disaster response', 'preparedness', 'do with the red cross'] },
+
+  // ── NepalDisaster.com ───────────────────────────────────────────────
+  { id: 'nd-overview', project: 'nepaldisaster', section: '#nepaldisaster', column: null, self: true,
+    text: 'NepalDisaster.com is a live, actively maintained disaster-information platform that improves public access to disaster-related information in Nepal — alerts, flood information, emergency helplines, highway conditions, interactive geographical maps, and automated data pipelines, with bilingual access.',
+    keywords: ['nepaldisaster', 'nepal disaster', 'disaster platform', 'flood', 'emergency', 'helpline', 'highway', 'what is nepaldisaster'] },
+  { id: 'nd-attribution', project: 'nepaldisaster', section: '#nepaldisaster', column: null, self: true,
+    text: 'NepalDisaster.com was created and is maintained by Prashant Subedi; Ayush contributed as a team member. Ayush is a contributor, not the sole creator or founder.',
+    keywords: ['who created nepaldisaster', 'did he build nepaldisaster', 'sole creator', 'founder of nepaldisaster', 'alone', 'by himself', 'independently nepaldisaster', 'prashant'] },
+  { id: 'nd-contrib', project: 'nepaldisaster', section: '#nepaldisaster', column: null, self: true,
+    text: 'Ayush contributed to the live-data pipeline, the flood-alert system, and the bilingual Nepali/English interface, collaborating across frontend, backend, and data integration.',
+    keywords: ['contribute to nepaldisaster', 'contribution', 'what did he do', 'pipeline', 'flood alert', 'bilingual interface', 'his role'] },
+  { id: 'nd-challenge', project: 'nepaldisaster', section: '#nepaldisaster', column: null, self: true,
+    text: 'A primary challenge was building and maintaining reliable automated data pipelines that collect and update disaster information, so time-sensitive updates stay current and accessible.',
+    keywords: ['challenge nepaldisaster', 'hardest', 'live information', 'how does it handle live', 'data pipeline challenge', 'real time', 'up to date'] },
+  { id: 'nd-status', project: 'nepaldisaster', section: '#nepaldisaster', column: null, self: true,
+    text: 'NepalDisaster.com is live and actively maintained; the repository is private; it has no awards to date. The full technology stack is not publicly documented.',
+    keywords: ['status nepaldisaster', 'is it live', 'repository', 'repo', 'github nepaldisaster', 'tech stack nepaldisaster', 'technologies nepaldisaster', 'awards'] },
+  { id: 'nd-frontend', project: 'nepaldisaster', section: '#nepaldisaster', column: 'Frontend', self: true,
+    text: 'Contributed to the frontend and the bilingual Nepali/English interface.', keywords: ['frontend', 'interface', 'ui'] },
+  { id: 'nd-backend', project: 'nepaldisaster', section: '#nepaldisaster', column: 'Backend', self: true,
+    text: 'Collaborated on the backend and data integration, including the live-data pipeline and flood-alert system.', keywords: ['backend', 'pipeline', 'alert'] },
+  { id: 'nd-data', project: 'nepaldisaster', section: '#nepaldisaster', column: 'Data', self: true,
+    text: 'Helped build the live-data pipeline and flood-alert system so disaster data stays current.', keywords: ['data', 'live data', 'pipeline'] },
+  { id: 'nd-bilingual', project: 'nepaldisaster', section: '#nepaldisaster', column: 'Bilingual', self: true,
+    text: 'Contributed to the bilingual Nepali/English interface.', keywords: ['bilingual', 'nepali', 'english', 'language'] },
+  { id: 'nd-team', project: 'nepaldisaster', section: '#nepaldisaster', column: 'Teamwork', self: false,
+    text: 'Built collaboratively — Ayush contributed as part of the team led by creator Prashant Subedi.', keywords: ['team', 'collaborate', 'teamwork'] },
+
+  // ── Namaste Kalika ──────────────────────────────────────────────────
+  { id: 'nk-overview', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
+    text: 'Namaste Kalika is a live, actively maintained production bilingual Japanese/English platform for two restaurant locations in Japan — Kanoya and Miyazaki — covering menu management, daily curry updates, restaurant information, administrative management, mobile-friendly interfaces, and QR-based daily-curry publishing.',
+    keywords: ['namaste', 'kalika', 'restaurant', 'japan', 'what is namaste', 'menu', 'kanoya', 'miyazaki'] },
+  { id: 'nk-independent', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
+    text: 'Ayush independently built the entire website and its management system for Namaste Kalika — he is the sole developer.',
+    keywords: ['independently', 'build namaste', 'built it alone', 'sole developer', 'by himself', 'personally build', 'who built namaste', 'did he build it alone'] },
+  { id: 'nk-curry', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
+    text: 'The key technical challenge was making daily menu updates faster for restaurant staff. Instead of logging into a management interface, staff in Kanoya and Miyazaki scan a restaurant-specific QR code on their phone, select a previous curry or add a new one, and publish the daily menu without the traditional login — while appropriate publishing restrictions stay in place.',
+    keywords: ['curry', 'daily curry', 'qr', 'qr code', 'publish', 'how do staff', 'how does the qr', 'scan', 'phone', 'use it', 'challenge', 'hardest', 'how did he solve', 'workflow'] },
+  { id: 'nk-tech', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
+    text: 'Namaste Kalika is built with Next.js, TypeScript, Supabase, PostgreSQL, and Vercel.',
+    keywords: ['technology', 'technologies', 'tech', 'stack', 'built with', 'next.js', 'typescript', 'supabase', 'postgresql', 'vercel', 'what technologies'] },
+  { id: 'nk-admin', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
+    text: 'The platform includes secure administrative management for menus, restaurant information, and operations, kept separate from the no-login QR daily-curry flow.',
+    keywords: ['admin', 'administration', 'management', 'secure', 'login', 'restrictions'] },
+  { id: 'nk-locations', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
+    text: 'Namaste Kalika serves two restaurant locations in Japan: Kanoya and Miyazaki. The repository is private, and the project began in 2026.',
+    keywords: ['how many locations', 'locations', 'two restaurants', 'kanoya', 'miyazaki', 'repository', 'repo', 'private', 'when did it start'] },
+  { id: 'nk-frontend', project: 'namaste-kalika', section: '#namaste-kalika', column: 'Frontend', self: true,
+    text: 'Built the bilingual, mobile-friendly frontend and user interfaces.', keywords: ['frontend', 'responsive', 'ux', 'ui', 'mobile'] },
+  { id: 'nk-backend', project: 'namaste-kalika', section: '#namaste-kalika', column: 'Backend', self: true,
+    text: 'Built the backend and administrative management, including the QR daily-curry publishing flow with publishing restrictions.', keywords: ['backend', 'admin', 'workflows'] },
+  { id: 'nk-data', project: 'namaste-kalika', section: '#namaste-kalika', column: 'Data', self: true,
+    text: 'Used PostgreSQL via Supabase for menus, restaurant data, and management.', keywords: ['data', 'postgresql', 'database', 'supabase'] },
+  { id: 'nk-bilingual', project: 'namaste-kalika', section: '#namaste-kalika', column: 'Bilingual', self: true,
+    text: 'Built the bilingual Japanese/English content and interface.', keywords: ['bilingual', 'japanese', 'english', 'language'] },
+
+  // ── NepalBuddy.com ──────────────────────────────────────────────────
+  { id: 'nb-overview', project: 'nepalbuddy', section: '#nepalbuddy', column: null, self: false,
+    text: 'NepalBuddy.com is a live travel-planning platform that helps travelers explore Nepal — destination guides with day-by-day plans, a trip-length filter, activities (trekking, rafting, paragliding and more), hotels, trek agencies, traveller and safety information, and a “Plan My Trip” planner. It is live with ongoing improvements.',
+    keywords: ['nepalbuddy', 'travel', 'trek', 'trekking', 'itinerary', 'trip planner', 'destination', 'is nepalbuddy live', 'hotels', 'activities', 'plan my trip'] },
+  { id: 'nb-team', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Teamwork', self: false,
+    text: 'Ayush built NepalBuddy with a team — he is not the sole developer. His specific feature ownership is not publicly documented.',
+    keywords: ['did he build nepalbuddy', 'team', 'with a team', 'sole developer', 'alone', 'who built nepalbuddy', 'ownership', 'collaborate'] },
+  { id: 'nb-frontend', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Frontend', self: false,
+    text: 'The team built destination guides, day-by-day plans, a trip-length filter, activities, hotels, and a trip planner.',
+    keywords: ['frontend', 'guides', 'itineraries', 'planner', 'features', 'hotels', 'activities'] },
+  { id: 'nb-unconfirmed', project: 'nepalbuddy', section: '#nepalbuddy', column: null, self: false,
+    text: 'NepalBuddy’s exact technology stack, individual feature ownership, and specific technical challenges are not confirmed. For those details, it’s best to contact Ayush directly.',
+    keywords: ['technology nepalbuddy', 'tech stack nepalbuddy', 'what did he build on nepalbuddy', 'his contribution nepalbuddy', 'challenge nepalbuddy'] },
+
+  // ── FORESIGHT ───────────────────────────────────────────────────────
+  { id: 'fs-overview', project: 'foresight', section: '#foresight', column: null, self: false,
+    text: 'FORESIGHT is an AI-powered workforce-readiness and skills-intelligence platform that helps organizations identify workforce skill gaps, employee dependency risks, operational readiness, and potential financial impacts.',
+    keywords: ['foresight', 'what is foresight', 'workforce', 'skills intelligence', 'skill gap', 'prototype'] },
+  { id: 'fs-features', project: 'foresight', section: '#foresight', column: null, self: false,
+    text: 'FORESIGHT includes workforce-readiness calculations, employee-departure simulations, financial-risk analysis, AI-powered employee skill assessments, personalized 30/60/90-day development plans, CSV/Excel employee-data imports, human approval of AI-generated recommendations, and automated calculation-engine testing.',
+    keywords: ['foresight features', 'what can foresight do', 'capabilities', 'simulation', 'financial risk', 'skill assessment', 'development plans', 'what does foresight do'] },
+  { id: 'fs-contrib', project: 'foresight', section: '#foresight', column: null, self: true,
+    text: 'FORESIGHT was built by a four-person team at Southwest MN Hacks 2026, where it placed 3rd. Ayush contributed to frontend and backend development; he did not build all of it alone.',
+    keywords: ['contribute to foresight', 'his role in foresight', 'what did he do foresight', 'frontend backend foresight', 'did he build foresight alone', 'team', 'four person'] },
+  { id: 'fs-tech', project: 'foresight', section: '#foresight', column: null, self: false,
+    text: 'FORESIGHT’s technology stack includes JavaScript, HTML/CSS, Python, FastAPI, the Google Gemini API, Vercel, and GitHub CI/CD.',
+    keywords: ['foresight technology', 'foresight tech stack', 'technologies foresight', 'what technologies were used', 'fastapi', 'gemini', 'python foresight', 'built with foresight'] },
+  { id: 'fs-award', project: 'foresight', section: '#foresight', column: null, self: false,
+    text: 'FORESIGHT earned 3rd place at Southwest MN Hacks 2026, built by a four-person team.',
+    keywords: ['hackathon', 'southwest mn hacks', 'third place', '3rd place', 'award', 'win', 'won', 'has he won'] },
+  { id: 'fs-frontend', project: 'foresight', section: '#foresight', column: 'Frontend', self: true,
+    text: 'Contributed to FORESIGHT’s frontend development.', keywords: ['frontend', 'ui', 'interface'] },
+  { id: 'fs-backend', project: 'foresight', section: '#foresight', column: 'Backend', self: true,
+    text: 'Contributed to FORESIGHT’s backend development (Python / FastAPI, Gemini integration).', keywords: ['backend', 'api', 'fastapi', 'gemini'] },
+  { id: 'fs-data', project: 'foresight', section: '#foresight', column: 'Data', self: false,
+    text: 'The team built the analytics and calculation engine (workforce readiness, simulations, financial risk).', keywords: ['data', 'analytics', 'calculation', 'simulation'] },
+  { id: 'fs-team', project: 'foresight', section: '#foresight', column: 'Teamwork', self: false,
+    text: 'Built by a four-person team in a hackathon.', keywords: ['team', 'teamwork', 'four-person', 'hackathon'] },
+
+  // ── Achievements / certifications ───────────────────────────────────
+  { id: 'ach-canoe', project: null, section: '#recognition', column: null, self: true,
+    text: 'Ayush took first place at the prefectural level in canoeing in Kagoshima, Japan.',
+    keywords: ['canoe', 'canoeing', 'kagoshima', 'sport', 'first place canoe', 'athlete', 'competition japan'] },
+  { id: 'ach-speech', project: null, section: '#recognition', column: null, self: true,
+    text: 'Ayush participated in Japanese speech competitions while living in Japan.',
+    keywords: ['speech', 'speech competition', 'japanese speech', 'public speaking'] },
+  { id: 'ach-certs', project: null, section: '#about', column: null, self: true,
+    text: 'Ayush’s certification is the JLPT N3 (Japanese). He does not currently have additional technical certifications to list.',
+    keywords: ['certifications', 'certificates', 'any certification', 'does he have certifications', 'certified'] },
+
+  // ── Career / availability ───────────────────────────────────────────
+  { id: 'career', project: null, section: '#contact', column: null, self: true,
+    text: 'Ayush is seeking a Summer 2027 internship — Software Engineering, Full-Stack, Frontend, Backend, Web Developer, or IT Intern roles. He is available for Summer 2027, open to relocation anywhere in the United States, and primarily interested in full-stack development and software engineering.',
+    keywords: ['internship', 'looking for', 'seeking', 'job', 'hire', 'available', 'availability', 'when is he available', 'relocation', 'relocate', 'what role', 'type of internship', 'summer 2027', 'open to'] },
+
+  // ── Work authorization (surfaced only when a recruiter asks) ─────────
+  { id: 'workauth', project: null, section: '#contact', column: null, self: true,
+    text: 'Ayush is an F-1 international student. Employment through CPT or OPT is subject to applicable authorization requirements. He does not claim unrestricted U.S. work authorization or existing CPT/OPT authorization — it’s best to confirm specifics with him directly.',
+    keywords: ['work authorization', 'authorized to work', 'visa', 'sponsorship', 'sponsor', 'cpt', 'opt', 'f-1', 'f1', 'international student', 'need sponsorship', 'eligible to work'] },
+
+  // ── Contact / links ─────────────────────────────────────────────────
+  { id: 'contact', project: null, section: '#contact', column: null, self: true,
+    text: 'You can reach Ayush by email at aayushgairay143@gmail.com or by phone at (507) 817-9236.',
+    keywords: ['contact', 'email', 'phone', 'reach', 'get in touch', 'how can i contact', 'how to contact'] },
+  { id: 'links-github', project: null, section: '#contact', column: null, self: true,
+    text: 'Ayush’s GitHub is github.com/ayushgaire.',
+    keywords: ['github', 'where is his github', 'find his github', 'code', 'repositories', 'repos'] },
+  { id: 'links-linkedin', project: null, section: '#contact', column: null, self: true,
+    text: 'Ayush’s LinkedIn is linkedin.com/in/ayush-gaire-131612345.',
+    keywords: ['linkedin', 'where is his linkedin', 'find his linkedin', 'connect', 'professional profile'] },
+]
+
+// ── tiny shared helpers (safe for both browser and server) ───────────
+export function factById(id) {
+  return FACTS.find((f) => f.id === id) || null
+}
+export function cellFacts(slug, column) {
+  return FACTS.filter((f) => f.project === slug && f.column === column)
+}
+export function cellHasEvidence(slug, column) {
+  return cellFacts(slug, column).length > 0
+}

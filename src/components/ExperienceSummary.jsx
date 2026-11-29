@@ -6,11 +6,11 @@ export default function ExperienceSummary() {
   return (
     <section
       id="experience"
-      className="rule mx-auto w-full max-w-6xl px-5 sm:px-6 py-20 sm:py-24"
+      className="scroll-mt-20 rule mx-auto w-full max-w-6xl px-5 sm:px-6 py-20 sm:py-24"
       aria-labelledby="experience-heading"
     >
       <header className="mb-10">
-        <p className="label mb-3">04 · Experience</p>
+        <p className="label mb-3">03 · Experience</p>
         <h2
           id="experience-heading"
           className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"

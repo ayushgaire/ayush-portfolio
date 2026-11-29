@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { JOURNEY, EDUCATION, SKILLS, SPOKEN_LANGUAGES } from '../data/content'
+import { JOURNEY, EDUCATION, SKILLS, SPOKEN_LANGUAGES, CERTIFICATIONS } from '../data/content'
 
 export default function AboutPage() {
   useEffect(() => {
@@ -10,7 +10,7 @@ export default function AboutPage() {
     if (meta) {
       meta.setAttribute(
         'content',
-        'About Ayush Gaire — Computer Science student at Southwest Minnesota State University, software engineer with a background across Nepal, Japan, and the United States.'
+        'About Ayush Gaire — full-stack developer and Computer Science student at Southwest Minnesota State University, with a background across Nepal, Japan, and the United States.'
       )
     }
   }, [])
@@ -34,19 +34,20 @@ export default function AboutPage() {
 
       <section className="space-y-5 text-base sm:text-lg text-ink-2 leading-relaxed max-w-2xl">
         <p>
-          I grew up in Nepal, spent four years in Japan where I studied
-          agriculture, and I now study Computer Science at Southwest Minnesota
-          State University in Marshall, Minnesota.
+          I grew up in Nepal and spent about four years in Japan, where I studied
+          agriculture at a Japanese high school, before moving to the United
+          States to study Computer Science at Southwest Minnesota State University
+          in Marshall, Minnesota.
         </p>
         <p>
-          My work focuses on real systems — platforms that store, move, and make
-          sense of data for actual people. I prefer building small, reliable
-          pieces and shipping them end to end over writing about technology.
+          I’m a full-stack developer focused on building practical software for
+          real-world problems — platforms that store, move, and make sense of data
+          for actual people, shipped end to end.
         </p>
         <p>
-          Outside class and projects, I was selected for Kagoshima
-          Prefecture&apos;s four-member canoeing team in Japan and competed at
-          national-level events.
+          Outside class and projects, I took first place at the prefectural level
+          in canoeing in Kagoshima, Japan, and took part in Japanese speech
+          competitions while living there.
         </p>
       </section>
 
@@ -94,6 +95,17 @@ export default function AboutPage() {
           {SPOKEN_LANGUAGES.map((l) => (
             <li key={l.name}>
               <span className="text-ink">{l.name}</span> — {l.level}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-12 border-t border-border pt-12">
+        <h2 className="label mb-5">Certifications</h2>
+        <ul className="space-y-1 text-ink-2">
+          {CERTIFICATIONS.map((c) => (
+            <li key={c.name}>
+              <span className="text-ink">{c.name}</span> — {c.org}
             </li>
           ))}
         </ul>
