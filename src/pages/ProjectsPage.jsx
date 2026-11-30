@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, ArrowRight } from 'lucide-react'
+import Attribution from '../components/Attribution'
 import { PROJECTS } from '../data/content'
 
 export default function ProjectsPage() {
@@ -25,44 +26,45 @@ export default function ProjectsPage() {
         Back to home
       </Link>
 
-      <header className="mb-14">
+      <header className="mb-12">
         <p className="label mb-3">Projects</p>
         <h1 className="font-serif font-normal text-4xl sm:text-5xl tracking-tight text-ink">
           Projects
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-ink-2 max-w-2xl leading-relaxed">
-          Full-stack systems, data-driven applications, and real-world
-          technology.
-        </p>
       </header>
 
-      <ul className="divide-y divide-border border-y border-border">
-        {PROJECTS.map((p, i) => (
-          <li key={p.slug} className="py-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
-            <div className="max-w-3xl">
-              <p className="label mb-2">
-                {`0${i + 1}`.slice(-2)} · {p.tagline}
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-ink">
-                <Link
-                  to={`/projects/${p.slug}`}
-                  className="hover:underline underline-offset-6 decoration-1"
-                >
-                  {p.name}
-                </Link>
-              </h2>
-              <p className="mt-3 text-base text-ink-2 leading-relaxed">
-                {p.shortDescription}
-              </p>
-              {p.tech && (
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {p.tech.map((t) => (
-                    <span key={t} className="tag">{t}</span>
-                  ))}
-                </div>
-              )}
+      <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
+        {PROJECTS.map((p) => (
+          <article key={p.slug}>
+            {p.image ? (
+              <a
+                href={p.live || p.links?.[0]?.href || '#'}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="block overflow-hidden rounded-xl border border-border"
+                aria-label={`Open ${p.name}`}
+              >
+                <img
+                  src={p.image}
+                  alt={`${p.name} — screenshot`}
+                  loading="lazy"
+                  width="640"
+                  height="480"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </a>
+            ) : (
+              <div className="w-full aspect-[4/3] rounded-xl border border-border bg-bg-deep grid place-items-center">
+                <span className="label">{p.name}</span>
+              </div>
+            )}
+
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <h2 className="text-base sm:text-lg font-semibold text-ink">{p.name}</h2>
+              <Attribution kind={p.attribution} />
             </div>
-            <div className="flex items-center gap-4 text-sm whitespace-nowrap">
+
+            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm">
               {p.caseStudy && (
                 <Link
                   to={`/projects/${p.slug}`}
@@ -77,16 +79,16 @@ export default function ProjectsPage() {
                   href={p.live}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink"
+                  className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline underline-offset-4"
                 >
                   Live
                   <ArrowUpRight size={14} strokeWidth={2.2} />
                 </a>
               )}
             </div>
-          </li>
+          </article>
         ))}
-      </ul>
+      </div>
 
       <div className="mt-16 pt-10 border-t border-border">
         <Link

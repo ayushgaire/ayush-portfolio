@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { SKILLS, EDUCATION, SPOKEN_LANGUAGES, CERTIFICATIONS } from '../data/content'
+import { SKILLS, EDUCATION, CERTIFICATIONS } from '../data/content'
 
 export default function AboutSummary() {
   return (
@@ -61,18 +61,6 @@ export default function AboutSummary() {
           <div className="mt-5 pt-5 border-t border-border">
             <p className="label mb-2">Coursework</p>
             <p className="text-sm text-ink-2 leading-relaxed">{EDUCATION.coursework.join(' · ')}</p>
-          </div>
-
-          <div className="mt-5 pt-5 border-t border-border">
-            <p className="label mb-2">Languages</p>
-            <ul className="space-y-1 text-sm">
-              {SPOKEN_LANGUAGES.map((l) => (
-                <li key={l.name} className="flex justify-between">
-                  <span className="text-ink">{l.name}</span>
-                  <span className="text-ink-3">{l.level}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="mt-5 pt-5 border-t border-border">

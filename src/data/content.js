@@ -116,18 +116,6 @@ export const SKILLS = [
 ]
 
 // ─────────────────────────────────────────────
-// SPOKEN LANGUAGES  (kept separate from certifications)
-// ─────────────────────────────────────────────
-export const SPOKEN_LANGUAGES = [
-  { name: 'Nepali', level: 'Native' },
-  { name: 'English', level: 'Fluent' },
-  { name: 'Japanese', level: 'Advanced' },
-  { name: 'Hindi', level: 'Advanced' },
-  { name: 'Urdu', level: 'Intermediate' },
-  { name: 'Spanish', level: 'Basic' },
-]
-
-// ─────────────────────────────────────────────
 // CERTIFICATIONS
 // ─────────────────────────────────────────────
 export const CERTIFICATIONS = [
@@ -155,19 +143,14 @@ export const CAREER = {
 // ─────────────────────────────────────────────
 // FEATURED PROJECTS
 // Order: NepalDisaster.com · Namaste Kalika · NepalBuddy.com · FORESIGHT
-// `tech` mirrors `techNamed`, so cards never show an unconfirmed stack.
 // ─────────────────────────────────────────────
 export const PROJECTS = [
   {
     slug: 'nepaldisaster',
     name: 'NepalDisaster.com',
     tagline: 'Disaster Information Platform · Live · 2026–present',
-    hook: 'Flood information in Nepal was scattered, so the team put it in one bilingual place.',
     attribution: 'team', // contributor; created by Prashant Subedi
-    story:
-      'Created and maintained by Prashant Subedi, NepalDisaster.com brings flood alerts, emergency helplines, highway conditions, and interactive maps into one bilingual place for Nepal. Ayush joined as a contributor, helping shape the live-data pipeline, the flood-alert system, and the bilingual interface.',
     techNamed: [],
-    stackNote: null,
     links: [
       { label: 'Visit nepaldisaster.com', href: 'https://nepaldisaster.com' },
       { label: 'Contributor page', href: 'https://www.nepaldisaster.com/about-developer' },
@@ -178,7 +161,6 @@ export const PROJECTS = [
     shortDescription:
       'A disaster-information platform for Nepal — alerts, flood info, emergency helplines, highway conditions, interactive maps, and automated data pipelines, with a bilingual interface. Ayush contributed to the live-data pipeline, flood-alert system, and bilingual interface.',
     role: 'Software Engineer / Contributor',
-    tech: [],
     live: 'https://nepaldisaster.com',
     github: null,
     image: '/projects/nepaldisaster.jpg',
@@ -188,19 +170,8 @@ export const PROJECTS = [
     slug: 'namaste-kalika',
     name: 'Namaste Kalika',
     tagline: 'Restaurant Platform · Japan · Live · 2026–present',
-    hook: 'Publishing the daily curry meant logging in every time, so I replaced it with a QR scan.',
     attribution: 'individual',
-    story:
-      'I independently designed, built, and maintain this bilingual Japanese/English platform for two restaurant locations in Japan — Kanoya and Miyazaki — handling menus, daily curry updates, restaurant information, and secure administration end to end.',
     techNamed: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
-    stackNote: null,
-    // Daily curry QR workflow — the project's key technical challenge.
-    curryFlow: [
-      'Scan the restaurant’s QR code on a phone',
-      'Select a previous curry or add a new one',
-      'Publish the daily menu — no login needed',
-    ],
-    curryWho: 'Staff in Kanoya and Miyazaki',
     links: [{ label: 'Visit namastekalika.com', href: 'https://www.namastekalika.com/' }],
     caseStudy: true,
 
@@ -208,7 +179,6 @@ export const PROJECTS = [
     shortDescription:
       'A production bilingual Japanese/English platform for two restaurant locations in Japan — menus, daily curry updates, restaurant info, admin management, and a QR-based daily-curry publishing flow. Built independently.',
     role: 'Independent Full-Stack Developer',
-    tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     live: 'https://www.namastekalika.com/',
     github: null,
     image: '/projects/namaste-kalika.jpg',
@@ -218,12 +188,8 @@ export const PROJECTS = [
     slug: 'nepalbuddy',
     name: 'NepalBuddy.com',
     tagline: 'Travel Planning Platform · Live · 2026–present',
-    hook: 'Planning a Nepal trip meant ten open tabs, so the team built one planner.',
     attribution: 'team',
-    story:
-      'Built with a Codyza team, NepalBuddy.com is a live travel-planning platform for Nepal — destination guides, day-by-day itineraries, activities, hotels, and a trip planner. Ayush is part of that team, helping develop the platform’s features alongside his teammates.',
     techNamed: [],
-    stackNote: null,
     links: [{ label: 'Visit nepalbuddy.com', href: 'https://nepalbuddy.com' }],
     caseStudy: false,
 
@@ -231,7 +197,6 @@ export const PROJECTS = [
     shortDescription:
       'A live Nepal travel-planning platform built with a team — destination guides with day-by-day plans, a trip planner, activities, hotels, trek agencies, and safety information.',
     role: 'Software Developer & Contributor (team)',
-    tech: [],
     live: 'https://nepalbuddy.com',
     github: null,
     image: '/projects/nepalbuddy.jpg',
@@ -241,12 +206,8 @@ export const PROJECTS = [
     slug: 'foresight',
     name: 'FORESIGHT',
     tagline: 'Southwest MN Hacks 2026 · 3rd Place',
-    hook: 'Companies don’t see a skill gap coming until someone quits, so the team built the warning system.',
     attribution: 'team', // four-person team; Ayush did frontend + backend
-    story:
-      'Built by a four-person team in a 24-hour hackathon, FORESIGHT is an AI-powered platform that flags workforce skill gaps and departure risk before they become a problem — with simulation, talent matching, and AI-assisted recommendations. Ayush worked on both the frontend and backend alongside his teammates.',
     techNamed: ['JavaScript', 'HTML/CSS', 'Python', 'FastAPI', 'Google Gemini API', 'Vercel', 'GitHub CI/CD'],
-    stackNote: null,
     links: [{ label: 'Devpost submission', href: 'https://devpost.com/software/foresight-4dwhsb' }],
     caseStudy: true,
 
@@ -254,7 +215,6 @@ export const PROJECTS = [
     shortDescription:
       'An AI-powered workforce-readiness and skills-intelligence platform — skill-gap analysis, departure simulations, financial-risk analysis, AI skill assessments, and development plans. Built by a four-person team (3rd place, Southwest MN Hacks 2026).',
     role: 'Full-Stack Developer & Team Contributor (frontend + backend)',
-    tech: ['JavaScript', 'HTML/CSS', 'Python', 'FastAPI', 'Google Gemini API', 'Vercel', 'GitHub CI/CD'],
     live: null,
     devpost: 'https://devpost.com/software/foresight-4dwhsb',
     result: 'https://devpost.com/software/foresight-4dwhsb',
