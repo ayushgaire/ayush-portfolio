@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { m, useScroll, useSpring } from 'motion/react'
 import { Menu, X } from 'lucide-react'
-import { NAV_LINKS, ASSETS } from '../data/content'
+import { NAV_LINKS, ASSETS, SOCIALS } from '../data/content'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -9,6 +10,10 @@ export default function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
   const onHome = location.pathname === '/'
+
+  // Thin reading-progress bar under the nav.
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.2 })
 
   // Show "Résumé" only when the PDF is configured, so no one hits a dead link.
   const links = NAV_LINKS.filter((l) => !l.requiresResume || ASSETS.resume)
@@ -50,6 +55,11 @@ export default function Navbar() {
         scrolled || !onHome ? 'nav-surface' : ''
       }`}
     >
+      <m.div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 h-px origin-left bg-ink/70"
+        style={{ scaleX: progress }}
+      />
       <nav
         className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-6 py-4"
         aria-label="Primary"
@@ -68,22 +78,27 @@ export default function Navbar() {
           AYUSH GAIRE
         </Link>
 
-        <ul className="hidden items-center gap-7 md:flex">
-          {links.map((l) => (
-            <li key={l.label}>
-              <button
-                onClick={() => activate(l)}
-                className={`text-sm font-medium transition-colors ${
-                  isActive(l)
-                    ? 'text-ink underline underline-offset-[6px] decoration-1'
-                    : 'text-ink-2 hover:text-ink'
-                }`}
-              >
-                {l.label}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="hidden items-center gap-7 md:flex">
+          <ul className="flex items-center gap-7">
+            {links.map((l) => (
+              <li key={l.label}>
+                <button
+                  onClick={() => activate(l)}
+                  className={`text-sm font-medium transition-colors ${
+                    isActive(l)
+                      ? 'text-ink underline underline-offset-[6px] decoration-1'
+                      : 'text-ink-2 hover:text-ink'
+                  }`}
+                >
+                  {l.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <a href={`mailto:${SOCIALS.email}`} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-black transition-colors">
+            Say hi to Ayush
+          </a>
+        </div>
 
         <button
           className="md:hidden text-ink p-2 -mr-2"
@@ -113,6 +128,14 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <div className="px-2 pb-2 pt-1">
+            <a
+              href={`mailto:${SOCIALS.email}`}
+              className="block w-full rounded-md bg-ink px-4 py-3 text-center text-base font-semibold text-white"
+            >
+              Say hi to Ayush
+            </a>
+          </div>
         </div>
       )}
     </header>

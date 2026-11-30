@@ -16,13 +16,11 @@ export default {
         'ink-4': '#B8B6AE',
         border: '#D8D6CF',
         'border-light': '#E6E3DB',
-        // Aliases retained so legacy references compile; map to monochrome so no gold is visible.
-        gold: '#111111',
-        'gold-deep': '#111111',
-        'gold-light': '#5D5D58',
-        'gold-pale': '#EDECE6',
       },
       fontFamily: {
+        // Serif display — used sparingly, for the hero name and major
+        // headlines only. Body text and labels stay on Inter.
+        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
         display: ['"Inter"', 'system-ui', 'sans-serif'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],

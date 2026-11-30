@@ -1,10 +1,12 @@
 # Ayush Gaire — Portfolio
 
-A world-class luxury personal portfolio. Dark futuristic theme, glassmorphism,
-animated mesh background, floating particles, custom cursor, 3D Codyza logo,
-typing animation, scroll reveals, and Framer Motion transitions.
+A clean, editorial personal portfolio: warm off-white background, bold serif
+display headline, and a grounded AI assistant that answers real questions
+about my background, projects, and experience.
 
-**Stack:** React + Vite · Tailwind CSS · Framer Motion · Lucide React · EmailJS
+**Stack:** React + Vite · Tailwind CSS · Motion (Framer Motion) + Lenis ·
+Lucide React · Google Gemini (AI assistant) · Vercel KV / Upstash Redis
+(rate limiting)
 
 ## Getting started
 
@@ -22,49 +24,40 @@ npm run build
 npm run preview
 ```
 
+## The AI assistant ("Ask about my work")
+
+A real assistant backed by Google Gemini, with a deterministic grounded
+fallback if no API key is set or the quota is exhausted. See `.env.example`
+for every environment variable it uses (Gemini key/model, rate limits,
+optional Vercel KV / Upstash credentials for durable rate limiting). It never
+answers from anything but the structured facts in `src/data/facts.js`.
+
 ## Deploy to Vercel
 
 1. Push this folder to a GitHub repository.
 2. Go to https://vercel.com → New Project → import the repo.
 3. Framework preset: **Vite**. Build command `npm run build`, output `dist`.
-4. Deploy. `vercel.json` already handles SPA routing.
+4. Add the environment variables from `.env.example` (at minimum
+   `GEMINI_API_KEY` for live AI answers — the site works without it).
+5. Deploy. `vercel.json` already handles SPA routing.
 
 ## Customization
 
 | What | Where |
 |------|-------|
-| All text content, links, projects, articles | `src/data/content.js` |
+| All text content, projects, experience, socials | `src/data/content.js` |
+| AI assistant's knowledge base (facts, keywords) | `src/data/facts.js` |
+| Project case-study pages | `src/pages/projects/caseStudyData.js` |
 | Theme colors / fonts | `tailwind.config.js` & `src/index.css` |
-| **Resume download** | put `resume.pdf` in `/public` (exact name) |
-| **Profile photo** | put `profile.jpg` in `/public` (exact name) |
-| Contact details (email / phone / socials) | `src/data/content.js` → `SOCIALS` |
+| **Résumé download** | put `resume.pdf` in `/public`, then set `ASSETS.resume` in `content.js` |
+| **Profile photo** | put `profile.jpg` in `/public`, then set `ASSETS.portrait` in `content.js` |
 
-### Profile photo & resume (important)
-
-See `public/READ-ME-ADD-FILES-HERE.txt` for full details. In short:
-
-- Drop a square photo named **`profile.jpg`** into the `/public` folder —
-  it appears in the hero in a glowing frame. Until added, the hero falls
-  back to the rotating Codyza logo automatically.
-- Drop your resume named **`resume.pdf`** into the `/public` folder —
-  the "Download Resume" button then works automatically.
-
-No code changes needed for either — just the exact file names.
-
-### Adding your photo
-
-A profile image placeholder lives in the Hero (the 3D Codyza logo block).
-To add a real photo, drop an image in `/public` and reference it in
-`src/components/Hero.jsx`.
-
-### GitHub links
-
-Update `github` in `SOCIALS` (in `content.js`) and the per-project
-`github` fields once your repositories are public.
+Both upload slots default to `null` (hidden) until you set the path in
+`content.js` — no broken links or placeholder content ever ships.
 
 ## Sections
 
-Home · About · Education · Skills · Projects · Experience · Leadership ·
-Achievements · Blog · Contact · Footer
+Home · Featured Work (project case studies) · Ask about my work (AI) ·
+Experience · About · Recognition · Contact · Footer
 
 © 2026 Ayush Gaire. Built with React + Vite.

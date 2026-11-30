@@ -29,8 +29,6 @@ export const SOCIALS = {
   github: 'https://github.com/ayushgaire',
   linkedin: 'https://www.linkedin.com/in/ayush-gaire-131612345/',
   email: 'aayushgairay143@gmail.com',
-  phone: '(507) 817-9236',
-  phoneHref: 'tel:+15078179236',
   codyza: 'https://codyza.com',
   website: 'https://www.ayushgaire.com/',
 }
@@ -38,12 +36,12 @@ export const SOCIALS = {
 // ─────────────────────────────────────────────
 // NAVIGATION  ("Résumé" shown only when ASSETS.resume is set)
 // ─────────────────────────────────────────────
+// "Say hi to Ayush" is the nav's own CTA pill (mailto), not a text link here.
 export const NAV_LINKS = [
   { label: 'Work', to: '/projects' },
   { label: 'Experience', to: '/experience' },
   { label: 'About', to: '/about' },
   { label: 'Résumé', to: '/resume', requiresResume: true },
-  { label: 'Contact', to: '/contact' },
 ]
 
 export const IDENTITY = 'Full-Stack Developer & Computer Science Student'
@@ -79,7 +77,7 @@ export const EDUCATION = {
   school: 'Southwest Minnesota State University',
   location: 'Marshall, Minnesota',
   degree: 'Bachelor of Science in Computer Science',
-  graduation: 'Expected 2028',
+  graduation: 'Expected May 2028',
   coursework: [
     'Software Engineering',
     'Database Management Systems',
@@ -97,11 +95,11 @@ export const EDUCATION = {
 export const SKILLS = [
   {
     group: 'Programming & Web',
-    items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'R', 'Bash', 'HTML', 'CSS'],
+    items: ['Python', 'C', 'C++', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'R', 'Bash', 'HTML', 'CSS'],
   },
   {
     group: 'Frameworks & Libraries',
-    items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Spring Boot'],
+    items: ['React', 'Next.js', 'Node.js', 'Express.js', 'Vite', 'Tailwind CSS', 'Spring Boot'],
   },
   {
     group: 'Databases & Backend',
@@ -109,7 +107,7 @@ export const SKILLS = [
   },
   {
     group: 'Development Tools',
-    items: ['Git', 'GitHub', 'Docker', 'GitHub Actions', 'VS Code'],
+    items: ['Git', 'GitHub', 'Docker', 'GitHub Actions', 'VS Code', 'Linux/UNIX'],
   },
   {
     group: 'Deployment',
@@ -164,12 +162,10 @@ export const PROJECTS = [
     slug: 'nepaldisaster',
     name: 'NepalDisaster.com',
     tagline: 'Disaster Information Platform · Live · 2026–present',
+    hook: 'Flood information in Nepal was scattered, so the team put it in one bilingual place.',
     attribution: 'team', // contributor; created by Prashant Subedi
-    does:
-      'A disaster-information platform that improves public access to disaster-related information in Nepal — alerts, flood information, emergency helplines, highway conditions, interactive maps, and automated data pipelines, with bilingual access.',
-    roleShort: 'Full-Stack Developer & Contributor (not the sole creator).',
-    contribution:
-      'Created and maintained by Prashant Subedi; Ayush contributed as a team member — helping shape the live-data pipeline, the flood-alert system, and the bilingual interface, collaborating across frontend, backend, and data integration.',
+    story:
+      'Created and maintained by Prashant Subedi, NepalDisaster.com brings flood alerts, emergency helplines, highway conditions, and interactive maps into one bilingual place for Nepal. Ayush joined as a contributor, helping shape the live-data pipeline, the flood-alert system, and the bilingual interface.',
     techNamed: [],
     stackNote:
       'The contributor page documents the work (live-data pipeline, flood alerts, bilingual interface) but does not publish a full technology stack, so none is claimed here.',
@@ -182,7 +178,7 @@ export const PROJECTS = [
     // legacy fields
     shortDescription:
       'A disaster-information platform for Nepal — alerts, flood info, emergency helplines, highway conditions, interactive maps, and automated data pipelines, with a bilingual interface. Ayush contributed to the live-data pipeline, flood-alert system, and bilingual interface.',
-    role: 'Full-Stack Developer & Contributor',
+    role: 'Software Engineer / Contributor',
     tech: [],
     live: 'https://nepaldisaster.com',
     github: null,
@@ -193,12 +189,10 @@ export const PROJECTS = [
     slug: 'namaste-kalika',
     name: 'Namaste Kalika',
     tagline: 'Restaurant Platform · Japan · Live · 2026–present',
+    hook: 'Publishing the daily curry meant logging in every time, so I replaced it with a QR scan.',
     attribution: 'individual',
-    does:
-      'A production bilingual Japanese/English platform for two restaurant locations in Japan — Kanoya and Miyazaki — covering menus, daily curry updates, restaurant information, and administration, with mobile-friendly interfaces.',
-    roleShort: 'Independent Full-Stack Developer — built the entire website and management system.',
-    contribution:
-      'Independently designed, built, and maintains the platform end to end: the bilingual website, restaurant menu management, daily curry updates, restaurant-specific information, secure administrative management, and mobile-friendly interfaces.',
+    story:
+      'I independently designed, built, and maintain this bilingual Japanese/English platform for two restaurant locations in Japan — Kanoya and Miyazaki — handling menus, daily curry updates, restaurant information, and secure administration end to end.',
     techNamed: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     stackNote: null,
     // Daily curry QR workflow — the project's key technical challenge.
@@ -208,8 +202,6 @@ export const PROJECTS = [
       'Publish the daily menu — no login needed',
     ],
     curryWho: 'Staff in Kanoya and Miyazaki',
-    adminNote:
-      'The challenge was making daily menu updates faster for staff: instead of logging into a management interface, they scan a restaurant-specific QR code and publish, while publishing restrictions stay in place. The authenticated admin side handles menus, restaurant info, and management separately.',
     links: [{ label: 'Visit namastekalika.com', href: 'https://www.namastekalika.com/' }],
     caseStudy: true,
 
@@ -227,12 +219,10 @@ export const PROJECTS = [
     slug: 'nepalbuddy',
     name: 'NepalBuddy.com',
     tagline: 'Travel Planning Platform · Live · 2026–present',
+    hook: 'Planning a Nepal trip meant ten open tabs, so the team built one planner.',
     attribution: 'team',
-    does:
-      'A live travel-planning platform that helps travelers explore Nepal — destination guides with day-by-day plans, a trip-length filter, activities, hotels, trek agencies, traveller/safety information, and a "Plan My Trip" planner.',
-    roleShort: 'Software Developer & Contributor — built with a team (not the sole developer).',
-    contribution:
-      'Collaborated with a team to build NepalBuddy. It is live with ongoing improvements. Ayush’s specific feature ownership and the exact technology stack are not publicly documented.',
+    story:
+      'Built with a Codyza team, NepalBuddy.com is a live travel-planning platform for Nepal — destination guides, day-by-day itineraries, activities, hotels, and a trip planner. Ayush contributed as part of the team; his specific feature ownership isn’t individually documented.',
     techNamed: [],
     stackNote: 'The technology stack and individual feature ownership for NepalBuddy are not confirmed, so none is claimed here.',
     links: [{ label: 'Visit nepalbuddy.com', href: 'https://nepalbuddy.com' }],
@@ -252,13 +242,10 @@ export const PROJECTS = [
     slug: 'foresight',
     name: 'FORESIGHT',
     tagline: 'Southwest MN Hacks 2026 · 3rd Place',
+    hook: 'Companies don’t see a skill gap coming until someone quits, so the team built the warning system.',
     attribution: 'team', // four-person team; Ayush did frontend + backend
-    does:
-      'An AI-powered workforce-readiness and skills-intelligence platform that helps organizations identify workforce skill gaps, employee dependency risks, operational readiness, and potential financial impacts.',
-    roleShort:
-      'Full-Stack Developer & Team Contributor (frontend and backend) on a four-person team that placed 3rd at Southwest MN Hacks 2026.',
-    contribution:
-      'Contributed to frontend and backend development as part of a four-person team (not the sole builder). The platform includes workforce-readiness calculations, employee-departure simulations, financial-risk analysis, AI-powered skill assessments, 30/60/90-day development plans, CSV/Excel employee-data imports, human approval of AI recommendations, and automated calculation-engine testing.',
+    story:
+      'Built by a four-person team in a 24-hour hackathon, FORESIGHT is an AI-powered platform that flags workforce skill gaps and departure risk before they become a problem — with simulation, talent matching, and AI-assisted recommendations. Ayush contributed to frontend and backend development; he wasn’t the sole builder.',
     techNamed: ['JavaScript', 'HTML/CSS', 'Python', 'FastAPI', 'Google Gemini API', 'Vercel', 'GitHub CI/CD'],
     stackNote: null,
     links: [{ label: 'Devpost submission', href: 'https://devpost.com/software/foresight-4dwhsb' }],
@@ -285,12 +272,13 @@ export const PROJECTS = [
 export const EARLIER_WORK = [
   {
     name: 'FarmFix',
+    featured: true,
     category: 'Agricultural Equipment Platform',
     description:
       'A full-stack platform for tracking farm equipment, maintenance schedules, repair histories, service records, and reminders.',
     tech: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
     url: 'https://farmfix-memory-zeta.vercel.app/',
-    github: 'https://github.com/ayushgaire/-farmfix-memory',
+    github: null, // repo renamed/private/deleted — verified 404 on 2026-11-29
     image: '/projects/farmfix.jpg',
   },
   {
@@ -332,11 +320,12 @@ export const EARLIER_WORK = [
       'An earlier browser-based game built while developing JavaScript and frontend skills.',
     tech: ['React', 'JavaScript', 'HTML', 'CSS'],
     url: 'https://thebasicgame.vercel.app/',
-    github: 'https://github.com/ayushgaire/thebasicgame',
+    github: null, // repo renamed/private/deleted — verified 404 on 2026-11-29
     image: '/projects/thebasicgame.jpg',
   },
   {
     name: 'PIXEL',
+    featured: true,
     category: 'Image Processing Application',
     description:
       'An image-processing web application supporting resizing, optimization, rotation, flipping, and format conversion.',
@@ -388,6 +377,32 @@ export const EXPERIENCE = [
 ]
 
 // ─────────────────────────────────────────────
+// RECENTLY — a short, honest log of real, dated updates. Every entry here
+// uses a date and fact already confirmed elsewhere in this file; nothing is
+// invented to fill the list. Add a new entry only when there's a real one.
+// ─────────────────────────────────────────────
+export const RECENTLY = [
+  {
+    date: '2026-11-29',
+    label: 'Nov 29, 2026',
+    text: 'Working on my own portfolio.',
+    href: null,
+  },
+  {
+    date: '2026-10-01',
+    label: 'Oct 2026',
+    text: 'Started as Website & Marketing Intern at the YMCA.',
+    href: '#experience',
+  },
+  {
+    date: '2026-09-13',
+    label: 'Sept 12–13, 2026',
+    text: 'Built and presented FORESIGHT — 3rd place, Southwest MN Hacks.',
+    href: '#foresight',
+  },
+]
+
+// ─────────────────────────────────────────────
 // ACHIEVEMENTS / RECOGNITION
 // ─────────────────────────────────────────────
 export const RECOGNITIONS = [
@@ -395,8 +410,7 @@ export const RECOGNITIONS = [
     title: 'Southwest MN Hacks 2026',
     award: '3rd Place',
     context: 'FORESIGHT · Four-person team',
-    note:
-      'Third-place award for FORESIGHT, an AI-powered workforce-readiness platform, built with a four-person development team.',
+    note: null, // full story is told in the FORESIGHT chapter — see the link below
     projectSlug: 'foresight',
     devpost: 'https://devpost.com/software/foresight-4dwhsb',
   },
@@ -404,7 +418,7 @@ export const RECOGNITIONS = [
     title: 'Competitive Canoeing',
     award: 'First Place — Prefectural Level',
     context: 'Kagoshima, Japan',
-    note: 'Took first place at the prefectural level in canoeing in Kagoshima, Japan.',
+    note: 'Took first place at the prefectural level in canoeing in Kagoshima, Japan, and competed at national-level events in Japan.',
     projectSlug: null,
   },
   {

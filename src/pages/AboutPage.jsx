@@ -27,7 +27,7 @@ export default function AboutPage() {
 
       <header className="mb-12">
         <p className="label mb-3">About</p>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
+        <h1 className="font-serif font-normal text-4xl sm:text-5xl tracking-tight text-ink">
           About
         </h1>
       </header>
@@ -46,8 +46,8 @@ export default function AboutPage() {
         </p>
         <p>
           Outside class and projects, I took first place at the prefectural level
-          in canoeing in Kagoshima, Japan, and took part in Japanese speech
-          competitions while living there.
+          in canoeing in Kagoshima, Japan, competed at national-level events there,
+          and took part in Japanese speech competitions while living in Japan.
         </p>
       </section>
 

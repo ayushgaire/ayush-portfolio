@@ -1,76 +1,45 @@
-import { Mail, Github, Linkedin, Phone, ArrowUpRight, CalendarClock } from 'lucide-react'
+import { Mail, ArrowUpRight, CalendarClock } from 'lucide-react'
 import { SOCIALS, BOOKING } from '../data/content'
 
+// One contact method, on purpose: email. GitHub/LinkedIn live in the Hero
+// and footer as professional links, not duplicated here as "contact" tiles.
 export default function Contact() {
-  const items = [
-    { Icon: Mail, label: SOCIALS.email, href: `mailto:${SOCIALS.email}`, external: false },
-    { Icon: Phone, label: SOCIALS.phone, href: SOCIALS.phoneHref, external: false },
-    { Icon: Github, label: 'github.com/ayushgaire', href: SOCIALS.github, external: true },
-    { Icon: Linkedin, label: 'linkedin.com/in/ayush-gaire', href: SOCIALS.linkedin, external: true },
-  ]
-
   return (
     <section
       id="contact"
       className="scroll-mt-20 rule mx-auto w-full max-w-6xl px-5 sm:px-6 py-20 sm:py-24"
       aria-labelledby="contact-heading"
     >
-      <header className="mb-8">
+      <div className="max-w-xl">
         <p className="label mb-3">06 · Contact</p>
-        <h2
-          id="contact-heading"
-          className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"
-        >
-          Contact
+        <h2 id="contact-heading" className="font-serif font-normal text-3xl sm:text-4xl tracking-tight text-ink leading-tight">
+          Let’s work together.
         </h2>
-      </header>
+        <p className="mt-5 text-base sm:text-lg text-ink-2 leading-relaxed">
+          Seeking Summer 2027 software engineering and full-stack internships,
+          open to relocation anywhere in the U.S. Email is the fastest way to
+          reach me.
+        </p>
 
-      <p className="max-w-2xl text-base sm:text-lg text-ink-2 leading-relaxed mb-8">
-        Seeking Summer 2027 software engineering and full-stack internships, open
-        to relocation anywhere in the U.S. Email is the fastest way to reach me.
-      </p>
-
-      {/* Primary actions */}
-      <div className="mb-8 flex flex-wrap gap-3">
-        <a href={`mailto:${SOCIALS.email}`} className="btn-primary">
-          <Mail size={16} strokeWidth={2.2} />
-          Email me
-        </a>
-        {/* Booking button appears only when a verified 30-minute scheduling URL
-            is set in content.js (BOOKING.url). Until then, email is the action. */}
-        {BOOKING.url && (
-          <a
-            href={BOOKING.url}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="btn-secondary"
-          >
-            <CalendarClock size={16} strokeWidth={2.2} />
-            {BOOKING.label}
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <a href={`mailto:${SOCIALS.email}`} className="btn-primary">
+            <Mail size={16} strokeWidth={2.2} /> Email me
           </a>
-        )}
-      </div>
-
-      <ul className="divide-y divide-border border-y border-border">
-        {items.map(({ Icon, label, href, external }) => (
-          <li key={label}>
-            <a
-              href={href}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noreferrer noopener' : undefined}
-              className="group flex items-center gap-4 py-5 text-ink hover:bg-bg-deep/40 transition-colors px-2 -mx-2 rounded"
-            >
-              <Icon size={18} strokeWidth={2.2} className="text-ink-2" />
-              <span className="text-base sm:text-lg font-medium">{label}</span>
-              <ArrowUpRight
-                size={16}
-                strokeWidth={2.2}
-                className="ml-auto text-ink-3 group-hover:text-ink transition-colors"
-              />
+          {BOOKING.url && (
+            <a href={BOOKING.url} target="_blank" rel="noreferrer noopener" className="btn-secondary">
+              <CalendarClock size={16} strokeWidth={2.2} /> {BOOKING.label}
             </a>
-          </li>
-        ))}
-      </ul>
+          )}
+        </div>
+
+        <a
+          href={`mailto:${SOCIALS.email}`}
+          className="mt-6 inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink transition-colors"
+        >
+          {SOCIALS.email}
+          <ArrowUpRight size={13} strokeWidth={2.2} />
+        </a>
+      </div>
     </section>
   )
 }

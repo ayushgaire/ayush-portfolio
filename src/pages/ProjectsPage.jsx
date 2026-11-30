@@ -27,7 +27,7 @@ export default function ProjectsPage() {
 
       <header className="mb-14">
         <p className="label mb-3">Projects</p>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
+        <h1 className="font-serif font-normal text-4xl sm:text-5xl tracking-tight text-ink">
           Projects
         </h1>
         <p className="mt-4 text-base sm:text-lg text-ink-2 max-w-2xl leading-relaxed">

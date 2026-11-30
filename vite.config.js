@@ -68,6 +68,52 @@ function askApiDevPlugin() {
   }
 }
 
+// Local dev middleware for `GET/POST /api/poke` (mirrors api/poke.js).
+function pokeApiDevPlugin() {
+  return {
+    name: 'poke-api-dev',
+    configureServer(server) {
+      server.middlewares.use('/api/poke', (req, res) => {
+        res.setHeader('content-type', 'application/json')
+        let vid = null
+        for (const part of String(req.headers.cookie || '').split(';')) {
+          const [k, ...v] = part.trim().split('=')
+          if (k === 'vid') vid = decodeURIComponent(v.join('='))
+        }
+        if (!vid) {
+          vid = randomUUID()
+          res.setHeader('Set-Cookie', `vid=${vid}; Path=/; Max-Age=34560000; SameSite=Lax; HttpOnly`)
+        }
+        const run = async (handler) => {
+          try {
+            const mod = await server.ssrLoadModule('/src/server/poke.js')
+            await handler(mod)
+          } catch {
+            res.statusCode = 200
+            res.end(JSON.stringify({ count: null }))
+          }
+        }
+        if (req.method === 'GET') {
+          run(async ({ getPokeCount }) => {
+            res.statusCode = 200
+            res.end(JSON.stringify(await getPokeCount()))
+          })
+          return
+        }
+        if (req.method === 'POST') {
+          run(async ({ poke }) => {
+            res.statusCode = 200
+            res.end(JSON.stringify(await poke({ visitorId: vid })))
+          })
+          return
+        }
+        res.statusCode = 405
+        res.end(JSON.stringify({ error: 'Method not allowed.' }))
+      })
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   // Load .env so the server-side AI key is available in the dev middleware.
   // Only non-VITE_ keys (e.g. ANTHROPIC_API_KEY) stay server-side.
@@ -88,7 +134,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [react(), askApiDevPlugin()],
+    plugins: [react(), askApiDevPlugin(), pokeApiDevPlugin()],
     build: {
       target: 'esnext',
       cssCodeSplit: true,

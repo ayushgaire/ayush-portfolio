@@ -39,7 +39,7 @@ export default function CaseStudy() {
 
       <header className="mb-10">
         <p className="label mb-3">{project.tagline}</p>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-ink leading-[1.05]">
+        <h1 className="font-serif font-normal text-4xl sm:text-5xl tracking-tight text-ink leading-[1.05]">
           {project.name}
         </h1>
         <p className="mt-5 text-lg text-ink-2 leading-relaxed max-w-2xl">
