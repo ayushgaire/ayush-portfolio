@@ -39,11 +39,6 @@ export const CASE_STUDIES = {
                 ],
             },
             {
-                title: 'Technology',
-                body:
-                    'The contributor page documents the work — a live-data pipeline, a flood-alert system, and a bilingual Nepali/English interface — but does not publish a full technology stack, so none is claimed here.',
-            },
-            {
                 title: 'Bilingual UX',
                 body:
                     'The site is designed around parallel Nepali and English content rather than treating one as a translation of the other. Alerts, headlines, and navigation are usable in either language without switching mental model.',
@@ -133,7 +128,7 @@ export const CASE_STUDIES = {
             {
                 title: 'Role and attribution',
                 body:
-                    'A four-person team built and presented FORESIGHT together and earned 3rd place. I contributed to frontend and backend development; I did not build all of the functionality alone.',
+                    'A four-person team built and presented FORESIGHT together and earned 3rd place. I worked on both the frontend and backend alongside my teammates.',
             },
             {
                 title: 'Technology',

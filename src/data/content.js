@@ -167,8 +167,7 @@ export const PROJECTS = [
     story:
       'Created and maintained by Prashant Subedi, NepalDisaster.com brings flood alerts, emergency helplines, highway conditions, and interactive maps into one bilingual place for Nepal. Ayush joined as a contributor, helping shape the live-data pipeline, the flood-alert system, and the bilingual interface.',
     techNamed: [],
-    stackNote:
-      'The contributor page documents the work (live-data pipeline, flood alerts, bilingual interface) but does not publish a full technology stack, so none is claimed here.',
+    stackNote: null,
     links: [
       { label: 'Visit nepaldisaster.com', href: 'https://nepaldisaster.com' },
       { label: 'Contributor page', href: 'https://www.nepaldisaster.com/about-developer' },
@@ -222,9 +221,9 @@ export const PROJECTS = [
     hook: 'Planning a Nepal trip meant ten open tabs, so the team built one planner.',
     attribution: 'team',
     story:
-      'Built with a Codyza team, NepalBuddy.com is a live travel-planning platform for Nepal — destination guides, day-by-day itineraries, activities, hotels, and a trip planner. Ayush contributed as part of the team; his specific feature ownership isn’t individually documented.',
+      'Built with a Codyza team, NepalBuddy.com is a live travel-planning platform for Nepal — destination guides, day-by-day itineraries, activities, hotels, and a trip planner. Ayush is part of that team, helping develop the platform’s features alongside his teammates.',
     techNamed: [],
-    stackNote: 'The technology stack and individual feature ownership for NepalBuddy are not confirmed, so none is claimed here.',
+    stackNote: null,
     links: [{ label: 'Visit nepalbuddy.com', href: 'https://nepalbuddy.com' }],
     caseStudy: false,
 
@@ -245,7 +244,7 @@ export const PROJECTS = [
     hook: 'Companies don’t see a skill gap coming until someone quits, so the team built the warning system.',
     attribution: 'team', // four-person team; Ayush did frontend + backend
     story:
-      'Built by a four-person team in a 24-hour hackathon, FORESIGHT is an AI-powered platform that flags workforce skill gaps and departure risk before they become a problem — with simulation, talent matching, and AI-assisted recommendations. Ayush contributed to frontend and backend development; he wasn’t the sole builder.',
+      'Built by a four-person team in a 24-hour hackathon, FORESIGHT is an AI-powered platform that flags workforce skill gaps and departure risk before they become a problem — with simulation, talent matching, and AI-assisted recommendations. Ayush worked on both the frontend and backend alongside his teammates.',
     techNamed: ['JavaScript', 'HTML/CSS', 'Python', 'FastAPI', 'Google Gemini API', 'Vercel', 'GitHub CI/CD'],
     stackNote: null,
     links: [{ label: 'Devpost submission', href: 'https://devpost.com/software/foresight-4dwhsb' }],
