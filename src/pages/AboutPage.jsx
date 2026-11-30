@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { JOURNEY, EDUCATION, SKILLS, SPOKEN_LANGUAGES, CERTIFICATIONS } from '../data/content'
+import { JOURNEY, EDUCATION, SKILLS, CERTIFICATIONS } from '../data/content'
 
 export default function AboutPage() {
   useEffect(() => {
@@ -87,17 +87,6 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
-      </section>
-
-      <section className="mt-12 border-t border-border pt-12">
-        <h2 className="label mb-5">Spoken Languages</h2>
-        <ul className="space-y-1 text-ink-2">
-          {SPOKEN_LANGUAGES.map((l) => (
-            <li key={l.name}>
-              <span className="text-ink">{l.name}</span> — {l.level}
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="mt-12 border-t border-border pt-12">
