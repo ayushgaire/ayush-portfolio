@@ -79,9 +79,9 @@ export const CASE_STUDIES = {
                 title: 'What was built',
                 body: [
                     'A bilingual Japanese / English production platform.',
-                    'Restaurant menu management and daily curry updates.',
-                    'Restaurant-specific information for both locations.',
-                    'Secure administrative management with authentication.',
+                    'Restaurant menu management, sales, and daily curry updates.',
+                    'Backend workflows with authentication, role-based authorization, Row Level Security, and audit logging on protected workflows.',
+                    'Database migrations, menu/data imports, and automated validation and testing.',
                     'Mobile-friendly interfaces and QR-based daily-curry publishing.',
                 ],
             },

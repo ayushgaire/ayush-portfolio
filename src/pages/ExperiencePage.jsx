@@ -27,7 +27,7 @@ export default function ExperiencePage() {
 
       <header className="mb-12">
         <p className="label mb-3">Experience</p>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
+        <h1 className="font-serif font-normal text-4xl sm:text-5xl tracking-tight text-ink">
           Experience
         </h1>
       </header>

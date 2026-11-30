@@ -9,7 +9,11 @@ import {
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Recently from './components/Recently'
 import FeaturedWork from './components/FeaturedWork'
+import SmoothScroll from './components/motion/SmoothScroll'
+import Reveal from './components/motion/Reveal'
+import { useLenis } from 'lenis/react'
 
 const ExploreLab = lazy(() => import('./components/explore/ExploreLab'))
 const Recognition = lazy(() => import('./components/Recognition'))
@@ -48,15 +52,16 @@ function Home() {
   return (
     <main id="home">
       <Hero />
+      <Reveal><Recently /></Reveal>
 
-      <FeaturedWork />
+      <Reveal><FeaturedWork /></Reveal>
 
       <Suspense fallback={null}>
-        <ExploreLab />
-        <ExperienceSummary />
-        <AboutSummary />
-        <Recognition />
-        <Contact />
+        <Reveal><ExploreLab /></Reveal>
+        <Reveal><ExperienceSummary /></Reveal>
+        <Reveal><AboutSummary /></Reveal>
+        <Reveal><Recognition /></Reveal>
+        <Reveal><Contact /></Reveal>
       </Suspense>
     </main>
   )
@@ -95,14 +100,12 @@ function ContactPage() {
 
 function ScrollToTop() {
   const { pathname } = useLocation()
+  const lenis = useLenis()
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant',
-    })
-  }, [pathname])
+    if (lenis) lenis.scrollTo(0, { immediate: true })
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [pathname, lenis])
 
   return null
 }
@@ -113,7 +116,8 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <SmoothScroll>
       <ScrollToTop />
 
       <a
@@ -211,6 +215,7 @@ export default function App() {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
+      </SmoothScroll>
     </BrowserRouter>
   )
 }

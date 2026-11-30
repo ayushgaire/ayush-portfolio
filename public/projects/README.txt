@@ -5,11 +5,15 @@
 All project/client cards use real, optimized screenshots
 (~1280px, <300KB each for fast loading):
 
-  - farmfix.jpg       (live screenshot of farmfix-memory-zeta.vercel.app)
-  - codyza.jpg        (live screenshot of codyza.com)
-  - nepalbuddy.jpg    (live screenshot of nepalbuddy.com)
-  - thebasicgame.jpg, krystal-klean.jpg, namaste-kalika.jpg,
-    raman-project.jpg, gedion-project.jpg
+  Featured (src/data/content.js → PROJECTS):
+    - nepaldisaster.jpg   (screenshot of nepaldisaster.com)
+    - namaste-kalika.jpg  (screenshot of namastekalika.com)
+    - nepalbuddy.jpg      (screenshot of nepalbuddy.com)
+    - foresight.jpg       (screenshot/mockup of the FORESIGHT prototype)
+
+  Earlier work (src/data/content.js → EARLIER_WORK):
+    - farmfix.jpg, krystal-klean.jpg, raman-project.jpg,
+      gedion-project.jpg, thebasicgame.jpg
 
 To refresh any screenshot later, capture the homepage and
 compress it (macOS):
