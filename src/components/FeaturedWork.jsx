@@ -8,7 +8,7 @@ function Attribution({ kind }) {
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-[0.7rem] font-medium text-ink-2"
-      title={individual ? 'Work Ayush did personally' : 'Team work — individual ownership not documented'}
+      title={individual ? 'Work Ayush did personally' : 'Built as part of a team'}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${individual ? 'bg-ink' : 'bg-ink-4'}`} aria-hidden="true" />
       {individual ? 'Individual' : 'Team'}
@@ -105,8 +105,10 @@ function ProjectCard({ project, index }) {
                   <span key={t} className="tag">{t}</span>
                 ))}
               </div>
-            ) : (
+            ) : project.stackNote ? (
               <p className="text-sm italic text-ink-3">{project.stackNote}</p>
+            ) : (
+              <span />
             )}
 
             <div className="flex flex-wrap items-center gap-4 text-sm">
