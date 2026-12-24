@@ -5,10 +5,12 @@ import SectionHead from '../SectionHead'
 // Stack × project: which tools each project actually uses, instead of a
 // wall of skill tags. A filled dot is a project Ayush built himself or led;
 // an open dot is a team project's stack, where his part was narrower.
+// Column labels break at the <wbr> on narrow phones, so all four columns fit
+// without sideways scrolling (a scrolled-off column looked like "not used").
 const SHORT = {
-  nepaldisaster: 'NepalDisaster',
+  nepaldisaster: <>Nepal<wbr />Disaster</>,
   'namaste-kalika': 'Namaste Kalika',
-  nepalbuddy: 'NepalBuddy',
+  nepalbuddy: <>Nepal<wbr />Buddy</>,
   foresight: 'FORESIGHT',
 }
 
@@ -39,14 +41,14 @@ export default function StackMatrix() {
     <section id="stack" className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-16 sm:pt-20 pb-4" aria-labelledby="stack-heading">
       <SectionHead id="stack-heading" title="Stack" note={`${tools.length} tools across ${projects.length} projects`} />
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[520px] border-collapse text-[0.88rem]">
+      <div>
+        <table className="w-full table-fixed border-collapse text-[0.84rem] sm:text-[0.88rem]">
           <caption className="sr-only">Which tools each project uses</caption>
           <thead>
             <tr className="border-b border-border">
-              <th scope="col" className="py-2 pr-4 text-left font-mono text-[0.7rem] font-normal uppercase tracking-[0.06em] text-ink-3">Tool</th>
+              <th scope="col" className="w-[32%] sm:w-auto py-2 pr-2 sm:pr-4 text-left font-mono text-[0.7rem] font-normal uppercase tracking-[0.06em] text-ink-3">Tool</th>
               {projects.map((p) => (
-                <th key={p.slug} scope="col" className="w-[17%] py-2 text-center font-mono text-[0.7rem] font-normal uppercase tracking-[0.06em] text-ink-3">
+                <th key={p.slug} scope="col" className="sm:w-[17%] py-2 px-0.5 text-center align-bottom font-mono text-[0.6rem] sm:text-[0.7rem] leading-tight font-normal uppercase tracking-normal sm:tracking-[0.06em] text-ink-3">
                   <a href={`#${p.slug}`} className="hover:text-accent">{SHORT[p.slug] || p.name}</a>
                 </th>
               ))}
@@ -55,7 +57,7 @@ export default function StackMatrix() {
           <tbody>
             {tools.map((tool) => (
               <tr key={tool} className="border-b border-border-light hover:bg-surface-2">
-                <th scope="row" className="py-1.5 pr-4 text-left font-medium text-ink">{tool}</th>
+                <th scope="row" className="py-1.5 pr-2 sm:pr-4 text-left font-medium text-ink">{tool}</th>
                 {projects.map((p) => (
                   <td key={p.slug} className="py-1.5 text-center">
                     {has(p, tool) ? (

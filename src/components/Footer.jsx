@@ -1,4 +1,4 @@
-import { SOCIALS, IDENTITY } from '../data/content'
+import { SOCIALS } from '../data/content'
 
 /* global __BUILD__ */
 const BUILD = typeof __BUILD__ !== 'undefined' ? __BUILD__ : { sha: '', date: '' }
@@ -13,10 +13,7 @@ export default function Footer() {
   return (
     <footer className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pb-10">
       <div className="flex flex-col gap-4 border-t border-border pt-5 text-[0.85rem] text-ink-3 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p className="font-bold text-ink">Ayush Gaire</p>
-          <p className="mt-0.5">{IDENTITY}</p>
-        </div>
+        <span className="font-mono text-[0.72rem]">© {year} Ayush Gaire</span>
 
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-5 print:hidden">
           <a href={SOCIALS.github} target="_blank" rel="noreferrer noopener" className="text-ink hover:text-accent transition-colors">
@@ -31,8 +28,7 @@ export default function Footer() {
         </nav>
       </div>
       {/* Colophon: when this build went out, from which commit. Shows the site is kept up. */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.72rem] text-ink-3">
-        <span>© {year} Ayush Gaire</span>
+      <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[0.72rem] text-ink-3 md:justify-end">
         {BUILD.date && (
           <span>
             Last deploy {fmt(BUILD.date)}
