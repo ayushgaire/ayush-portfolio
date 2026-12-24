@@ -7,11 +7,11 @@ import { SOCIALS, ASSETS, HERO } from '../data/content'
 // recruiter checks first, then the project table starts on the same screen.
 function Facts() {
   return (
-    <dl className="mt-6 grid grid-cols-2 gap-x-4 border-t border-ink md:grid-cols-4">
+    <dl className="mt-6 grid grid-cols-2 gap-x-6 border-t border-ink">
       {HERO.facts.map((f) => (
         <div key={f.k} className="border-b border-border py-2.5">
           <dt className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-3">{f.k}</dt>
-          <dd className="mt-0.5 text-[0.9rem] font-medium leading-snug text-ink">{f.v}</dd>
+          <dd className="mt-0.5 text-[0.88rem] sm:text-[0.95rem] font-medium leading-snug text-ink">{f.v}</dd>
         </div>
       ))}
     </dl>
