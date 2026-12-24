@@ -9,6 +9,7 @@ import {
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import PlacesStrip from './components/PlacesStrip'
 import Ledger from './components/ledger/Ledger'
 import SmoothScroll from './components/motion/SmoothScroll'
 import { useLenis } from 'lenis/react'
@@ -50,6 +51,7 @@ function Home() {
     <main id="main" tabIndex={-1} className="outline-none">
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8">
         <Hero />
+        <PlacesStrip />
         <Ledger />
       </div>
 
