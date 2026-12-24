@@ -37,7 +37,7 @@ export default function CaseStudy() {
   ].filter(Boolean)
 
   return (
-    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
+    <main id="main" tabIndex={-1} className="outline-none mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
       <Link to="/projects" className="font-mono text-[0.8rem] text-ink-3 hover:text-ink transition-colors">
         ← All work
       </Link>

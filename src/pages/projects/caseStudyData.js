@@ -9,7 +9,7 @@ export const CASE_STUDIES = {
         metaDescription:
             'NepalDisaster.com — a real-time disaster information platform for Nepal with a flood-alert pipeline and a bilingual Nepali/English interface. Case study by Ayush Gaire.',
         overview:
-            'A disaster information platform focused on Nepal. It brings flood and emergency information into one bilingual Nepali/English interface and includes a live-data pipeline that feeds a flood-alert feature.',
+            'A disaster information platform for Nepal, built by a small team. It brings flood and emergency information into one bilingual Nepali/English interface, with a live-data pipeline behind its flood alerts.',
         timeframe: null,
         sections: [
             {
@@ -28,14 +28,15 @@ export const CASE_STUDIES = {
             {
                 title: 'My role',
                 body:
-                    'Contributor and full-stack developer — not the sole creator. NepalDisaster.com was created and is maintained by Prashant Subedi; I contributed as a team member to the live-data pipeline, the flood-alert system, and the bilingual Nepali/English interface.',
+                    'Software engineer and technical researcher on the team, not the creator. NepalDisaster.com was created and is led by Prashant Subedi. The project’s credits page describes my part: I help guide product decisions and test the platform.',
             },
             {
                 title: 'What I contributed',
                 body: [
-                    'Work on the bilingual Nepali/English interface used across the site.',
-                    'Collaboration on the backend and data integration feeding the live pipeline.',
-                    'Help on the live-data pipeline and flood-alert system so disaster data stays current.',
+                    'Testing the platform and finding bugs before people rely on it.',
+                    'Reviewing how live data and alerts behave.',
+                    'Technical documentation and research writing.',
+                    'Support on the live-data pipeline, the flood-alert system and the bilingual Nepali/English interface.',
                 ],
             },
             {
@@ -44,7 +45,7 @@ export const CASE_STUDIES = {
                     'The site is designed around parallel Nepali and English content rather than treating one as a translation of the other. Alerts, headlines, and navigation are usable in either language without switching mental model.',
             },
             {
-                title: 'Engineering challenges',
+                title: 'Challenges the team works on',
                 body: [
                     'Keeping the live-data pipeline reliable without hiding real gaps in source data.',
                     'Making the bilingual interface feel equal in weight rather than one language layered on top of the other.',

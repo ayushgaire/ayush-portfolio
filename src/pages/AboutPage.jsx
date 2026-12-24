@@ -24,7 +24,7 @@ export default function AboutPage() {
   }, [])
 
   return (
-    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
+    <main id="main" tabIndex={-1} className="outline-none mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
       <PageHeader title="About" />
 
       <section className="max-w-[62ch] space-y-5 text-[1.05rem] leading-[1.65] text-ink-2">

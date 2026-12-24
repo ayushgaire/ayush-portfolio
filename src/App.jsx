@@ -50,7 +50,7 @@ function Home() {
   }, [])
 
   return (
-    <main id="home">
+    <main id="main" tabIndex={-1} className="outline-none">
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8">
         <Hero />
         <Ledger />
@@ -87,7 +87,7 @@ function ContactPage() {
   }, [])
 
   return (
-    <main className="min-h-screen pt-24">
+    <main id="main" tabIndex={-1} className="outline-none min-h-screen pt-24">
       <Suspense fallback={<PageFallback />}>
         <Contact />
       </Suspense>
@@ -122,7 +122,7 @@ export default function App() {
       <ScrollToTop />
 
       <a
-        href="#home"
+        href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:bg-ink focus:text-white focus:px-3 focus:py-2 focus:rounded"
       >
         Skip to content

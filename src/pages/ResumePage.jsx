@@ -14,7 +14,7 @@ export default function ResumePage() {
   const resume = ASSETS.resume
 
   return (
-    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20 min-h-screen">
+    <main id="main" tabIndex={-1} className="outline-none mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20 min-h-screen">
       <PageHeader title="Résumé" note="PDF">
 
         {resume ? (
