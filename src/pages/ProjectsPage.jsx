@@ -19,7 +19,7 @@ export default function ProjectsPage() {
     <main id="main" tabIndex={-1} className="outline-none mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
       <PageHeader
         title="Work"
-        lede="Every project with what it is, what I did on it, and where you can check. Switch to Full for decisions, stack and a screenshot."
+        lede="Every project with what it is, what I did on it, and where you can check. Switch to Full for the details and stack."
       />
 
       <Ledger heading="Projects" id="projects" />

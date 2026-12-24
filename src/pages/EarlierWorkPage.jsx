@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { EARLIER_WORK } from '../data/content'
 import PageHeader from '../components/PageHeader'
+import NextPage from '../components/NextPage'
 
 function ProofLinks({ w }) {
   return (
@@ -71,6 +72,7 @@ export default function EarlierWorkPage() {
           </article>
         ))}
       </div>
+      <NextPage to="/experience" label="Experience" />
     </main>
   )
 }

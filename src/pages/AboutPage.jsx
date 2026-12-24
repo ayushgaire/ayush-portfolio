@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { JOURNEY, EDUCATION, SKILLS, CERTIFICATIONS, RECOGNITIONS } from '../data/content'
 import PageHeader from '../components/PageHeader'
+import NextPage from '../components/NextPage'
 
 function Rows({ title, children }) {
   return (
@@ -113,6 +114,7 @@ export default function AboutPage() {
           ))}
         </ul>
       </Rows>
+      <NextPage to="/resume" label="Résumé" />
     </main>
   )
 }
