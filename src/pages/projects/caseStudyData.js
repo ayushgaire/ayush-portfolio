@@ -53,7 +53,7 @@ export const CASE_STUDIES = {
             {
                 title: 'Current state',
                 body:
-                    'The platform is in continued development. I am not claiming any user count, lives saved, or official emergency authority — this is a public-service web application, not an official alerting system.',
+                    'The platform is in continued development and drew more than 2,000 visitors during Nepal\u2019s 2026 flood response. I\u2019m not claiming lives saved or official emergency authority — this is a public-service web application, not an official alerting system.',
             },
         ],
     },

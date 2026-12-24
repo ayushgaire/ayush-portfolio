@@ -55,7 +55,7 @@ export default function AboutSummary() {
           <div>
             <p className="label mb-2">Education</p>
             <p className="text-ink font-medium">{EDUCATION.school}</p>
-            <p className="text-ink-2 text-sm">B.S. Computer Science · {EDUCATION.graduation}</p>
+            <p className="text-ink-2 text-sm">B.S. Computer Science · {EDUCATION.graduation} · {EDUCATION.gpa} GPA</p>
           </div>
 
           <div className="mt-5 pt-5 border-t border-border">

@@ -72,11 +72,15 @@ export default function EarlierWorkPage() {
                   <span className="font-medium text-ink">{w.name}</span>
                   <span className="text-ink-3"> — {w.category}</span>
                 </div>
-                {w.url && (
+                {w.url ? (
                   <a href={w.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ink-2 hover:text-ink shrink-0">
                     Visit <ArrowUpRight size={12} strokeWidth={2.2} />
                   </a>
-                )}
+                ) : w.github ? (
+                  <a href={w.github} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ink-2 hover:text-ink shrink-0">
+                    Code <ArrowUpRight size={12} strokeWidth={2.2} />
+                  </a>
+                ) : null}
               </li>
             ))}
           </ul>
