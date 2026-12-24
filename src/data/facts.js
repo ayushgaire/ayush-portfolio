@@ -50,11 +50,11 @@ export const FACTS = [
 
   // ── Education ────────────────────────────────────────────────────────
   { id: 'edu-main', project: null, section: '#about', column: null, self: true,
-    text: 'Ayush is pursuing a B.S. in Computer Science at Southwest Minnesota State University in Marshall, MN, with expected graduation in May 2028.',
-    keywords: ['education', 'study', 'studies', 'university', 'college', 'school', 'degree', 'major', 'graduate', 'graduation', 'when graduate', 'where does he study', 'southwest minnesota'] },
+    text: 'Ayush is pursuing a B.S. in Computer Science at Southwest Minnesota State University in Marshall, MN, with expected graduation in May 2028 and a 3.2/4.0 GPA.',
+    keywords: ['education', 'study', 'studies', 'university', 'college', 'school', 'degree', 'major', 'graduate', 'graduation', 'when graduate', 'where does he study', 'southwest minnesota', 'gpa', 'grades'] },
   { id: 'edu-coursework', project: null, section: '#about', column: null, self: true,
-    text: 'Relevant coursework includes Software Engineering, Database Management Systems, Data Structures & Algorithms, Computer Networking, Advanced UNIX Programming, Object-Oriented Programming, and Statistics.',
-    keywords: ['coursework', 'courses', 'classes', 'what has he studied', 'curriculum', 'software engineering course', 'database course'] },
+    text: 'Relevant coursework includes Software Engineering, Database Management Systems, Computer Networking, Advanced UNIX Programming, Statistics, and R Programming.',
+    keywords: ['coursework', 'courses', 'classes', 'what has he studied', 'curriculum', 'software engineering course', 'database course', 'r programming', 'statistics'] },
 
   // ── Languages + certification ───────────────────────────────────────
   { id: 'languages', project: null, section: '#about', column: null, self: true,
@@ -86,14 +86,14 @@ export const FACTS = [
 
   // ── Experience: Codyza ──────────────────────────────────────────────
   { id: 'codyza-overview', project: null, section: '#experience', column: null, self: true,
-    text: 'Ayush is the Founder of Codyza (2026–present), a volunteer, learning-focused technology community that helps aspiring developers gain practical experience through collaborative software development. He founded it to create an environment where people learn, build, collaborate, and grow together.',
+    text: 'Ayush is the Founder of Codyza (2025–present), a volunteer, learning-focused technology community that helps aspiring developers gain practical experience through collaborative software development. He founded it to create an environment where people learn, build, collaborate, and grow together.',
     keywords: ['codyza', 'what is codyza', 'founder', 'did he found', 'community', 'learning community', 'do at codyza'] },
   { id: 'codyza-size', project: null, section: '#experience', column: null, self: true,
-    text: 'Codyza had 35+ members as of November 2026. It is a volunteer, learning-focused community — not a company, paid-internship provider, or revenue-generating business.',
-    keywords: ['how large', 'how big', 'how many members', 'community size', 'size', 'members', 'how many people', 'grown', 'is codyza a company', 'codyza members'] },
+    text: 'Codyza has 71 members as of December 2026, organized into a five-person board and four teams, with project managers and team leads running recruitment and onboarding. It is a volunteer, learning-focused community — not a company, paid-internship provider, or revenue-generating business.',
+    keywords: ['how large', 'how big', 'how many members', 'community size', 'size', 'members', 'how many people', 'grown', 'is codyza a company', 'codyza members', 'board', 'teams'] },
   { id: 'codyza-leadership', project: null, section: '#experience', column: null, self: true,
-    text: 'As Founder, Ayush established Codyza’s learning and development structure, organizes collaborative software-development teams, set up GitHub-based collaboration and code-review workflows, coordinates team leadership and project planning, established progress-reporting and communication procedures, and encourages developers to understand the code they write rather than relying excessively on AI-generated solutions.',
-    keywords: ['leadership', 'leadership experience', 'how does he lead', 'manage teams', 'teamwork', 'mentor', 'organize', 'project planning', 'responsibilities at codyza'] },
+    text: 'As Founder, Ayush designed a 90-day learning program with project-based and bounty-based tracks, and built the member onboarding, dashboard, and activity-tracking tools. The community has logged 660+ volunteer hours and issued 17 certificates to date.',
+    keywords: ['leadership', 'leadership experience', 'how does he lead', 'manage teams', 'teamwork', 'mentor', 'organize', 'project planning', 'responsibilities at codyza', '90-day program', 'bounty', 'volunteer hours', 'certificates'] },
 
   // ── Experience: YMCA ────────────────────────────────────────────────
   { id: 'ymca', project: null, section: '#experience', column: null, self: true,
@@ -119,8 +119,11 @@ export const FACTS = [
     text: 'A primary challenge was building and maintaining reliable automated data pipelines that collect and update disaster information, so time-sensitive updates stay current and accessible.',
     keywords: ['challenge nepaldisaster', 'hardest', 'live information', 'how does it handle live', 'data pipeline challenge', 'real time', 'up to date'] },
   { id: 'nd-status', project: 'nepaldisaster', section: '#nepaldisaster', column: null, self: true,
-    text: 'NepalDisaster.com is live and actively maintained; the repository is private; it has no awards to date. The full technology stack is not publicly documented.',
-    keywords: ['status nepaldisaster', 'is it live', 'repository', 'repo', 'github nepaldisaster', 'tech stack nepaldisaster', 'technologies nepaldisaster', 'awards'] },
+    text: 'NepalDisaster.com is live and actively maintained; the repository is private; it has no awards to date. It drew more than 2,000 visitors during Nepal’s 2026 flood response.',
+    keywords: ['status nepaldisaster', 'is it live', 'repository', 'repo', 'github nepaldisaster', 'awards', 'visitors', 'traffic', 'how many people used it', 'how many visitors'] },
+  { id: 'nd-tech', project: 'nepaldisaster', section: '#nepaldisaster', column: null, self: true,
+    text: 'Ayush’s contributions to NepalDisaster.com involved JavaScript, live data pipelines, and service workers.',
+    keywords: ['tech stack nepaldisaster', 'technologies nepaldisaster', 'what technologies', 'javascript', 'service workers', 'live data pipelines', 'built with'] },
   { id: 'nd-frontend', project: 'nepaldisaster', section: '#nepaldisaster', column: 'Frontend', self: true,
     text: 'Contributed to the frontend and the bilingual Nepali/English interface.', keywords: ['frontend', 'interface', 'ui'] },
   { id: 'nd-backend', project: 'nepaldisaster', section: '#nepaldisaster', column: 'Backend', self: true,
@@ -161,18 +164,21 @@ export const FACTS = [
     text: 'Built the bilingual Japanese/English content and interface.', keywords: ['bilingual', 'japanese', 'english', 'language'] },
 
   // ── NepalBuddy.com ──────────────────────────────────────────────────
-  { id: 'nb-overview', project: 'nepalbuddy', section: '#nepalbuddy', column: null, self: false,
-    text: 'NepalBuddy.com is a live travel-planning platform that helps travelers explore Nepal — destination guides with day-by-day plans, a trip-length filter, activities (trekking, rafting, paragliding and more), hotels, trek agencies, traveller and safety information, and a “Plan My Trip” planner. It is live with ongoing improvements.',
-    keywords: ['nepalbuddy', 'travel', 'trek', 'trekking', 'itinerary', 'trip planner', 'destination', 'is nepalbuddy live', 'hotels', 'activities', 'plan my trip'] },
-  { id: 'nb-team', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Teamwork', self: false,
-    text: 'Ayush is part of the Codyza team that built NepalBuddy — he didn’t build it solo. He hasn’t published a feature-by-feature breakdown of his individual contributions.',
-    keywords: ['did he build nepalbuddy', 'team', 'with a team', 'sole developer', 'alone', 'who built nepalbuddy', 'ownership', 'collaborate'] },
-  { id: 'nb-frontend', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Frontend', self: false,
-    text: 'The team built destination guides, day-by-day plans, a trip-length filter, activities, hotels, and a trip planner.',
-    keywords: ['frontend', 'guides', 'itineraries', 'planner', 'features', 'hotels', 'activities'] },
-  { id: 'nb-unconfirmed', project: 'nepalbuddy', section: '#nepalbuddy', column: null, self: false,
-    text: 'Ayush hasn’t published NepalBuddy’s exact technology stack, a feature-by-feature breakdown of his contributions, or specific technical challenges from the project — reach out to him directly for those details.',
-    keywords: ['technology nepalbuddy', 'tech stack nepalbuddy', 'what did he build on nepalbuddy', 'his contribution nepalbuddy', 'challenge nepalbuddy'] },
+  { id: 'nb-overview', project: 'nepalbuddy', section: '#nepalbuddy', column: null, self: true,
+    text: 'NepalBuddy.com is a live travel-planning platform that helps travelers explore Nepal — 112 destinations across 7 provinces, 10 curated itineraries, a trip-length filter, activities (trekking, rafting, paragliding and more), hotels, trek agencies, traveller and safety information, and a “Plan My Trip” planner. It is live with ongoing improvements.',
+    keywords: ['nepalbuddy', 'travel', 'trek', 'trekking', 'itinerary', 'trip planner', 'destination', 'is nepalbuddy live', 'hotels', 'activities', 'plan my trip', 'destinations', 'provinces', 'how many'] },
+  { id: 'nb-team', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Teamwork', self: true,
+    text: 'Ayush is the primary developer on NepalBuddy — 206 of 216 commits on the repository are his, built with a small Codyza team.',
+    keywords: ['did he build nepalbuddy', 'team', 'with a team', 'sole developer', 'alone', 'who built nepalbuddy', 'ownership', 'collaborate', 'primary developer', 'commits', 'how many commits'] },
+  { id: 'nb-frontend', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Frontend', self: true,
+    text: 'Built destination search and categorization, a responsive interface, destination guides, day-by-day itineraries, a trip-length filter, activities, hotels, and a trip planner.',
+    keywords: ['frontend', 'guides', 'itineraries', 'planner', 'features', 'hotels', 'activities', 'search', 'responsive'] },
+  { id: 'nb-backend', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Backend', self: true,
+    text: 'Built the backend data model, fixed Supabase Row Level Security performance warnings, and added missing foreign-key indexes.',
+    keywords: ['backend', 'data model', 'rls', 'row level security', 'performance', 'foreign key', 'indexes', 'database', 'optimization'] },
+  { id: 'nb-tech', project: 'nepalbuddy', section: '#nepalbuddy', column: null, self: true,
+    text: 'NepalBuddy is built with React, TypeScript, Supabase, PostgreSQL, and Vercel.',
+    keywords: ['technology nepalbuddy', 'tech stack nepalbuddy', 'what technologies', 'built with', 'react', 'typescript', 'what did he build on nepalbuddy'] },
 
   // ── FORESIGHT ───────────────────────────────────────────────────────
   { id: 'fs-overview', project: 'foresight', section: '#foresight', column: null, self: false,
