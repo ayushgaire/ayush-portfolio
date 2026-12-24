@@ -1,7 +1,26 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { EARLIER_WORK } from '../data/content'
+import PageHeader from '../components/PageHeader'
+
+function ProofLinks({ w }) {
+  return (
+    <div className="flex flex-col gap-1 text-[0.88rem] md:items-end md:text-right">
+      {w.url && (
+        <a href={w.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-medium text-accent hover:underline underline-offset-4">
+          Live site <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
+          <span className="sr-only"> for {w.name} (opens in a new tab)</span>
+        </a>
+      )}
+      {w.github && (
+        <a href={w.github} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent transition-colors">
+          Code <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
+          <span className="sr-only"> for {w.name} (opens in a new tab)</span>
+        </a>
+      )}
+    </div>
+  )
+}
 
 export default function EarlierWorkPage() {
   useEffect(() => {
@@ -19,73 +38,39 @@ export default function EarlierWorkPage() {
   const other = EARLIER_WORK.filter((w) => !w.featured)
 
   return (
-    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-28 sm:pt-32 pb-20">
-      <Link to="/projects" className="inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink mb-10">
-        <ArrowLeft size={14} strokeWidth={2.2} /> All projects
-      </Link>
+    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
+      <PageHeader
+        crumb={{ to: '/projects', label: 'All work' }}
+        title="Earlier work"
+        note={`${EARLIER_WORK.length} entries`}
+        lede="Smaller and older builds, kept for reference. Current work is on the Work page."
+      />
 
-      <header className="mb-12">
-        <p className="label mb-3">Archive</p>
-        <h1 className="font-bold text-4xl sm:text-5xl tracking-tight text-ink">Earlier Work</h1>
-        <p className="mt-4 text-base sm:text-lg text-ink-2 max-w-2xl leading-relaxed">
-          Earlier builds kept here for reference. For current engineering work, see{' '}
-          <Link to="/projects" className="underline underline-offset-4 text-ink">Projects</Link>.
-        </p>
-      </header>
-
-      {/* Featured — the strongest earlier work */}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="border-t-2 border-ink">
         {featured.map((w) => (
-          <div key={w.name} className="rounded-xl border border-border p-5 sm:p-6">
-            <p className="label mb-2">{w.category}</p>
-            <h2 className="text-xl font-semibold text-ink">{w.name}</h2>
-            <p className="mt-2.5 text-sm sm:text-base text-ink-2 leading-relaxed">{w.description}</p>
-            {w.tech && (
-              <div className="mt-3.5 flex flex-wrap gap-1.5">
-                {w.tech.map((t) => <span key={t} className="tag">{t}</span>)}
-              </div>
-            )}
-            <div className="mt-4 flex items-center gap-4 text-sm">
-              {w.url && (
-                <a href={w.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline underline-offset-4">
-                  Live <ArrowUpRight size={13} strokeWidth={2.2} />
-                </a>
-              )}
-              {w.github && (
-                <a href={w.github} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink">
-                  Code <ArrowUpRight size={13} strokeWidth={2.2} />
-                </a>
+          <article key={w.name} className="grid gap-2 border-b border-border py-5 md:grid-cols-[1.4fr_2.2fr_1fr] md:gap-5">
+            <div>
+              <h2 className="text-[1.1rem] font-bold text-ink">{w.name}</h2>
+              <p className="mt-1 text-[0.86rem] text-ink-3">{w.category}</p>
+            </div>
+            <div>
+              <p className="text-[0.95rem] leading-[1.5] text-ink">{w.description}</p>
+              {w.tech?.length > 0 && (
+                <p className="mt-2 font-mono text-[0.76rem] text-ink-3">{w.tech.join(' · ')}</p>
               )}
             </div>
-          </div>
+            <ProofLinks w={w} />
+          </article>
+        ))}
+
+        {other.map((w) => (
+          <article key={w.name} className="grid gap-1 border-b border-border py-3.5 md:grid-cols-[1.4fr_2.2fr_1fr] md:gap-5">
+            <h2 className="font-bold text-ink">{w.name}</h2>
+            <p className="text-[0.9rem] text-ink-2">{w.category}</p>
+            <ProofLinks w={w} />
+          </article>
         ))}
       </div>
-
-      {/* Everything else — compact */}
-      {other.length > 0 && (
-        <div className="mt-12">
-          <p className="label mb-4">Other projects</p>
-          <ul className="divide-y divide-border border-y border-border">
-            {other.map((w) => (
-              <li key={w.name} className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                <div>
-                  <span className="font-medium text-ink">{w.name}</span>
-                  <span className="text-ink-3"> — {w.category}</span>
-                </div>
-                {w.url ? (
-                  <a href={w.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ink-2 hover:text-ink shrink-0">
-                    Visit <ArrowUpRight size={12} strokeWidth={2.2} />
-                  </a>
-                ) : w.github ? (
-                  <a href={w.github} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-ink-2 hover:text-ink shrink-0">
-                    Code <ArrowUpRight size={12} strokeWidth={2.2} />
-                  </a>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </main>
   )
 }

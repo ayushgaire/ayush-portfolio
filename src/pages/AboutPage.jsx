@@ -1,7 +1,15 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
 import { JOURNEY, EDUCATION, SKILLS, CERTIFICATIONS } from '../data/content'
+import PageHeader from '../components/PageHeader'
+
+function Rows({ title, children }) {
+  return (
+    <section className="mt-12" aria-label={title}>
+      <h2 className="border-b-2 border-ink pb-2.5 text-xl sm:text-2xl font-bold tracking-tight text-ink">{title}</h2>
+      {children}
+    </section>
+  )
+}
 
 export default function AboutPage() {
   useEffect(() => {
@@ -16,24 +24,11 @@ export default function AboutPage() {
   }, [])
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 sm:px-6 pt-28 sm:pt-32 pb-20">
-      <Link
-        to="/"
-        className="inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink mb-10"
-      >
-        <ArrowLeft size={14} strokeWidth={2.2} />
-        Back to home
-      </Link>
+    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
+      <PageHeader title="About" />
 
-      <header className="mb-12">
-        <p className="label mb-3">About</p>
-        <h1 className="font-bold text-4xl sm:text-5xl tracking-tight text-ink">
-          About
-        </h1>
-      </header>
-
-      <section className="space-y-5 text-base sm:text-lg text-ink-2 leading-relaxed max-w-2xl">
-        <p>
+      <section className="max-w-[62ch] space-y-5 text-[1.05rem] leading-[1.65] text-ink-2">
+        <p className="text-ink">
           I grew up in Nepal and spent about four years in Japan, where I studied
           agriculture at a Japanese high school, before moving to the United
           States to study Computer Science at Southwest Minnesota State University
@@ -51,54 +46,53 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="mt-16 border-t border-border pt-12">
-        <h2 className="label mb-5">Journey</h2>
-        <ul className="space-y-5">
+      <Rows title="Journey">
+        <ol>
           {JOURNEY.map((j) => (
-            <li key={j.country} className="grid gap-2 sm:grid-cols-[200px_1fr]">
-              <div>
-                <p className="font-semibold text-ink">{j.country}</p>
-                <p className="label mt-1">{j.period}</p>
-              </div>
-              <p className="text-ink-2 leading-relaxed">{j.text}</p>
+            <li key={j.country} className="grid gap-1 border-b border-border py-4 md:grid-cols-[1.4fr_2.2fr_1fr] md:gap-5">
+              <p className="font-bold text-ink">{j.country}</p>
+              <p className="text-[0.95rem] leading-relaxed text-ink">{j.text}</p>
+              <p className="font-mono text-[0.78rem] text-ink-3 md:text-right tabular">{j.period}</p>
             </li>
           ))}
-        </ul>
-      </section>
+        </ol>
+      </Rows>
 
-      <section className="mt-12 border-t border-border pt-12">
-        <h2 className="label mb-5">Education</h2>
-        <p className="text-lg font-semibold text-ink">{EDUCATION.school}</p>
-        <p className="text-ink-2 mt-1">{EDUCATION.degree} · {EDUCATION.gpa} GPA</p>
-        <p className="text-ink-3 text-sm mt-1">
-          {EDUCATION.location} · {EDUCATION.graduation}
-        </p>
-      </section>
+      <Rows title="Education">
+        <div className="grid gap-1 border-b border-border py-4 md:grid-cols-[1.4fr_2.2fr_1fr] md:gap-5">
+          <div>
+            <p className="font-bold text-ink">{EDUCATION.school}</p>
+            <p className="text-[0.86rem] text-ink-3">{EDUCATION.location}</p>
+          </div>
+          <div className="text-[0.95rem] leading-relaxed text-ink">
+            <p>{EDUCATION.degree} · {EDUCATION.gpa} GPA</p>
+            <p className="mt-1 text-ink-2">{EDUCATION.coursework.join(' · ')}</p>
+          </div>
+          <p className="font-mono text-[0.78rem] text-ink-3 md:text-right">{EDUCATION.graduation}</p>
+        </div>
+      </Rows>
 
-      <section className="mt-12 border-t border-border pt-12">
-        <h2 className="label mb-5">Skills</h2>
-        <dl className="grid gap-6 sm:grid-cols-2">
+      <Rows title="Skills">
+        <dl>
           {SKILLS.map((s) => (
-            <div key={s.group}>
-              <dt className="label mb-2">{s.group}</dt>
-              <dd className="text-ink-2 leading-relaxed">
-                {s.items.join(', ')}
-              </dd>
+            <div key={s.group} className="grid gap-1 border-b border-border py-3.5 md:grid-cols-[1.4fr_3.2fr] md:gap-5">
+              <dt className="font-mono text-[0.78rem] uppercase tracking-[0.06em] text-ink-3 pt-0.5">{s.group}</dt>
+              <dd className="text-[0.95rem] leading-relaxed text-ink">{s.items.join(', ')}</dd>
             </div>
           ))}
         </dl>
-      </section>
+      </Rows>
 
-      <section className="mt-12 border-t border-border pt-12">
-        <h2 className="label mb-5">Certifications</h2>
-        <ul className="space-y-1 text-ink-2">
+      <Rows title="Certifications">
+        <ul>
           {CERTIFICATIONS.map((c) => (
-            <li key={c.name}>
-              <span className="text-ink">{c.name}</span> — {c.org}
+            <li key={c.name} className="grid gap-1 border-b border-border py-3.5 md:grid-cols-[1.4fr_3.2fr] md:gap-5">
+              <p className="font-bold text-ink">{c.name}</p>
+              <p className="text-[0.95rem] text-ink-2">{c.org}</p>
             </li>
           ))}
         </ul>
-      </section>
+      </Rows>
     </main>
   )
 }

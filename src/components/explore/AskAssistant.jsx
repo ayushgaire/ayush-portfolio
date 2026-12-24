@@ -38,12 +38,12 @@ function Bubble({ role, children, error }) {
       className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
     >
       <div
-        className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm sm:text-base leading-relaxed ${
+        className={`max-w-[85%] rounded-md px-4 py-2.5 text-sm sm:text-base leading-relaxed ${
           isUser
-            ? 'bg-ink text-white rounded-br-md'
+            ? 'bg-ink text-white'
             : error
-              ? 'bg-bg-deep text-ink-2 rounded-bl-md'
-              : 'bg-surface border border-border text-ink rounded-bl-md'
+              ? 'bg-bg-deep text-ink-2'
+              : 'bg-surface border border-border text-ink'
         }`}
         role={error ? 'alert' : undefined}
       >
@@ -126,7 +126,7 @@ export default function AskAssistant() {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-surface/50 overflow-hidden">
+    <div className="rounded-md border border-border bg-surface overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 px-5 sm:px-6 py-4 border-b border-border">
         <span className="inline-flex items-center gap-1.5 label">
@@ -184,7 +184,7 @@ export default function AskAssistant() {
             </AnimatePresence>
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-md border border-border bg-surface px-4 py-2.5">
+                <div className="rounded-md border border-border bg-surface px-4 py-2.5">
                   <span className="inline-flex gap-1" aria-label="Thinking">
                     <span className="h-1.5 w-1.5 rounded-full bg-ink-3 animate-bounce [animation-delay:-0.2s]" />
                     <span className="h-1.5 w-1.5 rounded-full bg-ink-3 animate-bounce [animation-delay:-0.1s]" />
@@ -209,13 +209,13 @@ export default function AskAssistant() {
             onChange={(e) => setInput(e.target.value)}
             placeholder={outOfQuestions ? 'Daily question limit reached' : 'Ask about my work…'}
             aria-label="Ask a question about Ayush's work"
-            className="flex-1 rounded-full border border-border bg-surface px-4 py-2.5 text-sm sm:text-base text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex-1 rounded-md border border-border bg-surface px-3.5 py-2.5 text-sm sm:text-base text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
           />
           <button
             type="submit"
             aria-label="Ask"
             disabled={loading || !input.trim() || outOfQuestions}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-white disabled:opacity-40 transition-opacity"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-ink text-white hover:bg-accent disabled:opacity-40 disabled:hover:bg-ink transition-colors"
           >
             <ArrowUp size={16} strokeWidth={2.4} />
           </button>
@@ -234,7 +234,7 @@ export default function AskAssistant() {
               type="button"
               onClick={() => ask(q)}
               disabled={loading || outOfQuestions}
-              className="rounded-full border border-border px-3 py-1.5 text-xs sm:text-sm text-ink-2 hover:border-ink hover:text-ink transition-colors disabled:opacity-50"
+              className="rounded border border-border px-2.5 py-1 font-mono text-[0.75rem] sm:text-[0.8rem] text-ink-2 hover:border-ink hover:text-ink transition-colors disabled:opacity-50"
             >
               {q}
             </button>
@@ -242,7 +242,7 @@ export default function AskAssistant() {
           <button
             type="button"
             onClick={() => setShowMore((s) => !s)}
-            className="rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-ink hover:underline underline-offset-4"
+            className="px-2 py-1 font-mono text-[0.75rem] sm:text-[0.8rem] font-medium text-accent hover:underline underline-offset-4"
             aria-expanded={showMore}
           >
             {showMore ? 'Fewer' : 'More'}
@@ -266,7 +266,7 @@ export default function AskAssistant() {
                 type="button"
                 onClick={() => ask(q)}
                 disabled={loading || outOfQuestions}
-                className="rounded-full border border-border px-3 py-1.5 text-xs sm:text-sm text-ink-2 hover:border-ink hover:text-ink transition-colors disabled:opacity-50"
+                className="rounded border border-border px-2.5 py-1 font-mono text-[0.75rem] sm:text-[0.8rem] text-ink-2 hover:border-ink hover:text-ink transition-colors disabled:opacity-50"
               >
                 {q}
               </button>

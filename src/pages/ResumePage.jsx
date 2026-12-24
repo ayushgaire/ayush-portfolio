@@ -1,37 +1,27 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Download, ArrowUpRight, ArrowLeft } from 'lucide-react'
+import { Download, ArrowUpRight } from 'lucide-react'
 import { ASSETS } from '../data/content'
+import PageHeader from '../components/PageHeader'
 
 export default function ResumePage() {
   useEffect(() => {
     document.title = 'Résumé — Ayush Gaire'
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    const meta = document.querySelector('meta[name="description"]')
+    if (meta) meta.setAttribute('content', 'Résumé of Ayush Gaire — full-stack developer and Computer Science student. View inline or download the PDF.')
   }, [])
 
   const resume = ASSETS.resume
 
   return (
-    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-28 sm:pt-32 pb-20 min-h-screen">
-      <Link
-        to="/"
-        className="inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink mb-10"
-      >
-        <ArrowLeft size={14} strokeWidth={2.2} />
-        Back to home
-      </Link>
-
-      <header className="mb-10">
-        <p className="label mb-3">Résumé</p>
-        <h1 className="font-bold text-4xl sm:text-5xl tracking-tight text-ink">
-          Ayush Gaire — Résumé
-        </h1>
+    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20 min-h-screen">
+      <PageHeader title="Résumé" note="PDF">
 
         {resume ? (
           <>
-            <p className="mt-4 text-base text-ink-2 max-w-2xl leading-relaxed">
+            <p className="mt-5 text-[1.05rem] text-ink-2 max-w-2xl leading-relaxed">
               Full-stack developer and Computer Science student. Download the PDF or
-              view it inline below.
+              read it below.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={resume} download="Ayush-Gaire-Resume.pdf" className="btn-primary">
@@ -58,10 +48,10 @@ export default function ResumePage() {
             .
           </p>
         )}
-      </header>
+      </PageHeader>
 
       {resume && (
-        <div className="rounded-lg border border-border overflow-hidden bg-white">
+        <div className="rounded-md border border-border overflow-hidden bg-white">
           <object
             data={`${resume}#view=FitH`}
             type="application/pdf"
