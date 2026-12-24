@@ -9,7 +9,6 @@ import {
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import Recently from './components/Recently'
 import Ledger from './components/ledger/Ledger'
 import SmoothScroll from './components/motion/SmoothScroll'
 import Reveal from './components/motion/Reveal'
@@ -54,7 +53,6 @@ function Home() {
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8">
         <Hero />
         <Ledger />
-        <Recently />
       </div>
 
       <Suspense fallback={null}>

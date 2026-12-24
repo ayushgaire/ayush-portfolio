@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import OwnershipBar from './OwnershipBar'
-import { PROJECTS } from '../../data/content'
+import { PROJECTS, HERO } from '../../data/content'
 
 // The home page's core: one precisely set table of real work.
 // Columns: what the project is · what I personally did · proof.
@@ -11,6 +11,20 @@ function Row({ project, full }) {
   const l = project.ledger
   if (!l) return null
   const titleTo = project.caseStudy ? `/projects/${project.slug}` : null
+  const thumbHref = titleTo || l.proof?.href
+
+  const thumb = project.image ? (
+    <img
+      src={project.image}
+      alt=""
+      loading="lazy"
+      width="480"
+      height="300"
+      className="aspect-[16/10] w-full rounded-[3px] border border-border object-cover object-top transition duration-300 ease-ledger group-hover:border-ink"
+    />
+  ) : (
+    <div className="aspect-[16/10] w-full rounded-[3px] border border-dashed border-border bg-bg-deep" aria-hidden="true" />
+  )
 
   return (
     <article
@@ -18,7 +32,16 @@ function Row({ project, full }) {
       className="group relative scroll-mt-24 border-b border-border py-5 sm:py-6"
       aria-labelledby={`${project.slug}-name`}
     >
-      <div className="grid gap-2 md:grid-cols-[1.4fr_2.2fr_1fr] md:gap-5 items-start">
+      <div className="grid gap-3 md:grid-cols-[128px_1.25fr_2.1fr_0.85fr] md:gap-5 items-start">
+        {/* Screenshot thumbnail — the visual for the row. Decorative for screen readers. */}
+        {titleTo ? (
+          <Link to={titleTo} tabIndex={-1} aria-hidden="true" className="block">{thumb}</Link>
+        ) : thumbHref ? (
+          <a href={thumbHref} target="_blank" rel="noreferrer noopener" tabIndex={-1} aria-hidden="true" className="block">{thumb}</a>
+        ) : (
+          thumb
+        )}
+
         <div>
           <h3 id={`${project.slug}-name`} className="text-[1.15rem] font-bold leading-snug text-ink">
             {titleTo ? (
@@ -59,8 +82,8 @@ function Row({ project, full }) {
       </div>
 
       {full && (
-        <div className="mt-4 grid gap-4 border-t border-dashed border-border pt-4 md:grid-cols-[3.6fr_1fr] md:gap-5">
-          <div>
+        <div className="mt-4 border-t border-dashed border-border pt-4 md:ml-[148px]">
+          <div className="max-w-[70ch]">
             {l.details?.length > 0 && (
               <ul className="space-y-1.5 text-[0.92rem] leading-relaxed text-ink">
                 {l.details.map((d) => (
@@ -77,35 +100,9 @@ function Row({ project, full }) {
               </p>
             )}
           </div>
-          {project.image && (
-            <img
-              src={project.image}
-              alt={`${project.name} screenshot`}
-              loading="lazy"
-              width="640"
-              height="480"
-              className="w-full rounded-md border border-border object-cover aspect-[4/3]"
-            />
-          )}
         </div>
       )}
 
-      {/* Floating preview — only where there's room beside the table. */}
-      {project.image && !full && (
-        <div
-          className="pointer-events-none absolute left-[calc(100%+22px)] top-0 hidden w-[260px] -translate-x-2 opacity-0 transition duration-200 ease-ledger wide:block group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100"
-          aria-hidden="true"
-        >
-          <img
-            src={project.image}
-            alt=""
-            loading="lazy"
-            width="520"
-            height="390"
-            className="w-full rounded-md border border-border shadow-float"
-          />
-        </div>
-      )}
     </article>
   )
 }
@@ -120,7 +117,7 @@ export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'wo
 
       <div className="flex items-center justify-between border-b-2 border-ink pb-2.5">
         <span className="font-mono text-[0.8rem] text-ink-3">
-          {rows.length} projects
+          {rows.length} projects<span className="hidden sm:inline"> · {HERO.line}</span>
         </span>
         <div className="flex gap-0.5 rounded-lg bg-border p-[3px]" role="group" aria-label="Detail level">
           {[
@@ -143,9 +140,10 @@ export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'wo
       </div>
 
       <div
-        className="hidden md:grid grid-cols-[1.4fr_2.2fr_1fr] gap-5 border-b border-border py-2 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3"
+        className="hidden md:grid grid-cols-[128px_1.25fr_2.1fr_0.85fr] gap-5 border-b border-border py-2 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3"
         aria-hidden="true"
       >
+        <span />
         <span>Project</span>
         <span>What I did</span>
         <span className="text-right">Proof</span>

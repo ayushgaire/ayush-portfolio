@@ -46,11 +46,19 @@ export const NAV_LINKS = [
 
 export const IDENTITY = 'Full-Stack Developer & Computer Science Student'
 
-// The ledger hero — four lines, then the table starts.
-export const LEDGER_HERO = {
-  headline: 'I build software people use, and I’ll tell you exactly which parts were mine.',
-  lede: 'Full-stack developer and Computer Science student at Southwest Minnesota State University.',
-  seeking: 'Seeking a Summer 2027 software engineering internship. Open to relocation.',
+// The hero, built for a 7-second read: name, role, the four facts a
+// recruiter checks first, then the project table starts on the same screen.
+export const HERO = {
+  name: 'Ayush Gaire',
+  role: 'Full-stack developer · Computer Science student',
+  line: 'each row shows exactly which parts were mine',
+  facts: [
+    { k: 'Seeking', v: 'SWE internship · Summer 2027' },
+    { k: 'School', v: 'SMSU · B.S. CS · May 2028' },
+    { k: 'Now', v: 'Founder, Codyza · Intern, YMCA' },
+    { k: 'Based', v: 'Marshall, MN · will relocate' },
+  ],
+  photo: { src: '/profile-480.jpg', small: '/profile-160.jpg', caption: 'Ayush Gaire · Marshall, MN' },
 }
 
 export const HERO_INTRO =
