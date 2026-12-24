@@ -128,7 +128,7 @@ export const CASE_STUDIES = {
             {
                 title: 'Role and attribution',
                 body:
-                    'A four-person team built and presented FORESIGHT together and earned 3rd place. I worked on both the frontend and backend alongside my teammates.',
+                    'A four-person team built and presented FORESIGHT together and earned 3rd place. My specific contribution to the codebase isn’t separately documented.',
             },
             {
                 title: 'Technology',
