@@ -168,7 +168,7 @@ export const FACTS = [
     text: 'NepalBuddy.com is a live travel-planning platform that helps travelers explore Nepal — 112 destinations across 7 provinces, 10 curated itineraries, a trip-length filter, activities (trekking, rafting, paragliding and more), hotels, trek agencies, traveller and safety information, and a “Plan My Trip” planner. It is live with ongoing improvements.',
     keywords: ['nepalbuddy', 'travel', 'trek', 'trekking', 'itinerary', 'trip planner', 'destination', 'is nepalbuddy live', 'hotels', 'activities', 'plan my trip', 'destinations', 'provinces', 'how many'] },
   { id: 'nb-team', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Teamwork', self: true,
-    text: 'Ayush is the primary developer on NepalBuddy — 206 of 216 commits on the repository are his, built with a small Codyza team.',
+    text: 'Ayush is the primary developer on NepalBuddy — 198 of 216 commits on the repository are his, built with a small Codyza team.',
     keywords: ['did he build nepalbuddy', 'team', 'with a team', 'sole developer', 'alone', 'who built nepalbuddy', 'ownership', 'collaborate', 'primary developer', 'commits', 'how many commits'] },
   { id: 'nb-frontend', project: 'nepalbuddy', section: '#nepalbuddy', column: 'Frontend', self: true,
     text: 'Built destination search and categorization, a responsive interface, destination guides, day-by-day itineraries, a trip-length filter, activities, hotels, and a trip planner.',

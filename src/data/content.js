@@ -188,7 +188,7 @@ export const PROJECTS = [
     slug: 'nepalbuddy',
     name: 'NepalBuddy.com',
     tagline: 'Travel Planning Platform · Live · 2026–present',
-    attribution: 'team', // primary developer (206 of 216 commits, verified); built with a small Codyza team
+    attribution: 'team', // primary developer (198 of 216 commits, verified via GitHub's contributors API); built with a small Codyza team
     techNamed: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     links: [{ label: 'Visit nepalbuddy.com', href: 'https://nepalbuddy.com' }],
     caseStudy: false,
