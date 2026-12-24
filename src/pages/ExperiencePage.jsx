@@ -15,7 +15,7 @@ export default function ExperiencePage() {
   }, [])
 
   return (
-    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
+    <main id="main" tabIndex={-1} className="outline-none mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
       <PageHeader title="Experience" note={`${EXPERIENCE.length} roles`} flush />
 
       <ol>

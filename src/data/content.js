@@ -54,7 +54,7 @@ export const LEDGER_HERO = {
 }
 
 export const HERO_INTRO =
-  'I’m a full-stack developer and computer science student in Marshall, Minnesota. I independently built bilingual restaurant software for two locations in Japan and contributed to flood and emergency information tools for Nepal. I like building practical software for real-world problems.'
+  'I’m a full-stack developer and computer science student in Marshall, Minnesota. I independently built bilingual restaurant software for two locations in Japan and contribute to flood and emergency information tools for Nepal. I like building practical software for real-world problems.'
 
 // ─────────────────────────────────────────────
 // JOURNEY  (personal background — About page)
@@ -178,8 +178,8 @@ export const PROJECTS = [
 
     // legacy fields
     shortDescription:
-      'A disaster-information platform for Nepal — alerts, flood info, emergency helplines, highway conditions, interactive maps, and automated data pipelines, with a bilingual interface. Ayush contributed to the live-data pipeline, flood-alert system, and bilingual interface.',
-    role: 'Software Engineer / Contributor',
+      'A disaster-information platform for Nepal — alerts, flood info, emergency helplines, highway conditions, interactive maps, and automated data pipelines, with a bilingual interface. Ayush is a contributor: product decisions, testing, live-data and alert review, and documentation.',
+    role: 'Software Engineer & Technical Researcher (contributor)',
     live: 'https://nepaldisaster.com',
     github: null,
     image: '/projects/nepaldisaster.jpg',

@@ -38,7 +38,7 @@ export default function EarlierWorkPage() {
   const other = EARLIER_WORK.filter((w) => !w.featured)
 
   return (
-    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
+    <main id="main" tabIndex={-1} className="outline-none mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
       <PageHeader
         crumb={{ to: '/projects', label: 'All work' }}
         title="Earlier work"
