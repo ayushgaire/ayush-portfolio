@@ -78,14 +78,14 @@ export const EDUCATION = {
   location: 'Marshall, Minnesota',
   degree: 'Bachelor of Science in Computer Science',
   graduation: 'Expected May 2028',
+  gpa: '3.2/4.0',
   coursework: [
     'Software Engineering',
     'Database Management Systems',
-    'Data Structures & Algorithms',
     'Computer Networking',
     'Advanced UNIX Programming',
-    'Object-Oriented Programming',
     'Statistics',
+    'R Programming',
   ],
 }
 
@@ -99,7 +99,7 @@ export const SKILLS = [
   },
   {
     group: 'Frameworks & Libraries',
-    items: ['React', 'Next.js', 'Node.js', 'Express.js', 'Vite', 'Tailwind CSS', 'Spring Boot'],
+    items: ['React', 'Next.js', 'Node.js', 'Express.js', 'Vite', 'Tailwind CSS', 'Spring Boot', 'Flask'],
   },
   {
     group: 'Databases & Backend',
@@ -107,11 +107,11 @@ export const SKILLS = [
   },
   {
     group: 'Development Tools',
-    items: ['Git', 'GitHub', 'Docker', 'GitHub Actions', 'VS Code', 'Linux/UNIX'],
+    items: ['Git', 'GitHub', 'Docker', 'GitHub Actions', 'VS Code', 'Linux/UNIX', 'REST APIs', 'RBAC'],
   },
   {
     group: 'Deployment',
-    items: ['Vercel', 'Render'],
+    items: ['Vercel', 'Render', 'Nginx'],
   },
 ]
 
@@ -150,7 +150,7 @@ export const PROJECTS = [
     name: 'NepalDisaster.com',
     tagline: 'Disaster Information Platform · Live · 2026–present',
     attribution: 'team', // contributor; created by Prashant Subedi
-    techNamed: [],
+    techNamed: ['JavaScript', 'Live Data Pipelines', 'Service Workers'],
     links: [
       { label: 'Visit nepaldisaster.com', href: 'https://nepaldisaster.com' },
       { label: 'Contributor page', href: 'https://www.nepaldisaster.com/about-developer' },
@@ -188,15 +188,15 @@ export const PROJECTS = [
     slug: 'nepalbuddy',
     name: 'NepalBuddy.com',
     tagline: 'Travel Planning Platform · Live · 2026–present',
-    attribution: 'team',
-    techNamed: [],
+    attribution: 'team', // primary developer (206 of 216 commits, verified); built with a small Codyza team
+    techNamed: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     links: [{ label: 'Visit nepalbuddy.com', href: 'https://nepalbuddy.com' }],
     caseStudy: false,
 
     // legacy fields
     shortDescription:
-      'A live Nepal travel-planning platform built with a team — destination guides with day-by-day plans, a trip planner, activities, hotels, trek agencies, and safety information.',
-    role: 'Software Developer & Contributor (team)',
+      'A live Nepal travel-planning platform — 112 destinations across 7 provinces with 10 curated itineraries, a trip planner, activities, and hotels. Ayush is the primary developer, built with a small Codyza team.',
+    role: 'Full-Stack Developer, Primary Developer',
     live: 'https://nepalbuddy.com',
     github: null,
     image: '/projects/nepalbuddy.jpg',
@@ -293,6 +293,36 @@ export const EARLIER_WORK = [
     github: 'https://github.com/ayushgaire/image-resizer',
     image: null,
   },
+  {
+    name: 'Know Your Finance',
+    category: 'Personal Finance Application',
+    description:
+      'A personal finance application for understanding and managing spending — upload bank statements, analyze a chosen timeframe, track expenses, and get budgeting insights through a dashboard. Ayush contributed to the project.',
+    tech: [],
+    url: null,
+    github: 'https://github.com/ayushgaire/KnowYourFinance',
+    image: null,
+  },
+  {
+    name: 'MentorshipMatch',
+    category: 'BPA Competition — Mentorship Platform',
+    description:
+      'A student-to-professional mentorship platform built with a team for a BPA (Business Professionals of America) competition — profiles, matching, and booked video or chat sessions.',
+    tech: [],
+    url: null,
+    github: null,
+    image: null,
+  },
+  {
+    name: 'QuickNotes',
+    category: 'Full-Stack Note-Taking Application',
+    description:
+      'A full-stack note-taking platform with authentication, session management, and real-time cloud note storage.',
+    tech: ['React', 'Vite', 'Supabase', 'JavaScript', 'HTML', 'CSS'],
+    url: 'https://6a050e4e21cb92695c78ce31--chic-cendol-30d74b.netlify.app',
+    github: null,
+    image: null,
+  },
 ]
 
 // ─────────────────────────────────────────────
@@ -303,13 +333,12 @@ export const EXPERIENCE = [
     role: 'Founder',
     org: 'Codyza',
     location: 'Marshall, Minnesota / Remote',
-    period: '2026 — Present',
+    period: '2025 — Present',
     url: 'https://codyza.com',
     bullets: [
-      'Founded a volunteer, learning-focused technology community (35+ members as of November 2026) that helps aspiring developers gain practical experience through collaborative software development.',
-      'Established the community’s learning and development structure and organized collaborative software-development teams.',
-      'Set up GitHub-based collaboration and code-review workflows, and coordinate team leadership and project planning.',
-      'Established progress reporting and communication procedures, and encourage developers to understand the code they write rather than relying excessively on AI-generated solutions.',
+      'Founded a volunteer tech-learning community — 71 members as of December 2026, organized into a five-person board and four teams, with project managers and team leads running recruitment and onboarding.',
+      'Designed a 90-day learning program with project-based and bounty-based tracks, and built the member onboarding, dashboard, and activity-tracking tools.',
+      'The community has logged 660+ volunteer hours and issued 17 certificates to date.',
     ],
   },
   {
@@ -318,10 +347,8 @@ export const EXPERIENCE = [
     location: 'Marshall, Minnesota',
     period: 'October 2026 — Present',
     bullets: [
-      'Manage and update the YMCA website daily and keep its content accurate and current.',
-      'Support website-related digital marketing activities.',
-      'Assist with website search engine optimization (SEO).',
-      'Help maintain the organization’s online presence.',
+      'Maintain the YMCA’s public website, keeping program, employment, and event listings accurate and current.',
+      'Manage employment and recruitment content, including removing outdated postings and updating the Facility Employment and Application pages.',
     ],
   },
   {

@@ -69,7 +69,7 @@ export default function AboutPage() {
       <section className="mt-12 border-t border-border pt-12">
         <h2 className="label mb-5">Education</h2>
         <p className="text-lg font-semibold text-ink">{EDUCATION.school}</p>
-        <p className="text-ink-2 mt-1">{EDUCATION.degree}</p>
+        <p className="text-ink-2 mt-1">{EDUCATION.degree} · {EDUCATION.gpa} GPA</p>
         <p className="text-ink-3 text-sm mt-1">
           {EDUCATION.location} · {EDUCATION.graduation}
         </p>
