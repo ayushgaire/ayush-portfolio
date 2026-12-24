@@ -15,11 +15,11 @@ function Row({ project, full }) {
 
   const thumb = project.image ? (
     <img
-      src={project.image}
+      src={project.image.replace(/\.jpg$/, '-thumb.jpg')}
       alt=""
       loading="lazy"
-      width="480"
-      height="300"
+      width="640"
+      height="400"
       className="aspect-[16/10] w-full rounded-[3px] border border-border object-cover object-top transition duration-300 ease-ledger group-hover:border-ink"
     />
   ) : (
