@@ -3,19 +3,20 @@
 @tailwind utilities;
 
 /* ──────────────────────────────────────────
-   Design tokens — monochrome, editorial.
-   Near-paper background. True black ink.
-   Single subtle neutral border.
-   No colored accents.
+   Design tokens — "The Contribution Ledger".
+   Pure white paper, black ink, hairline rules,
+   one ultramarine accent. No cards, no shadows.
    ────────────────────────────────────────── */
 :root {
-  --bg: #F2F2F0;
-  --bg-deep: #E8E8E4;
+  --bg: #FFFFFF;
+  --bg-deep: #F4F4F2;
   --surface: #FFFFFF;
-  --ink: #111111;
-  --ink-2: #5F5F5A;
-  --ink-3: #8D8D87;
-  --border: #D6D6D1;
+  --ink: #0A0A0A;
+  --ink-2: #4F4F4A;
+  --ink-3: #6B6B66;
+  --border: #E3E3E0;
+  --accent: #1F3BFF;
+  --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,41 +32,40 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
   overflow-x: clip;
   width: 100%;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 #root { overflow-x: clip; width: 100%; max-width: 100vw; }
 main, section, header, footer { max-width: 100vw; overflow-x: clip; }
 
-::selection { background: rgba(17, 17, 17, 0.12); color: var(--ink); }
+::selection { background: rgba(31, 59, 255, 0.14); color: var(--ink); }
 
 /* Native scrollbar — subtle, monochrome */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--bg-deep); }
-::-webkit-scrollbar-thumb { background: #B8B6AE; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #8A8A82; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #CFCFCA; border-radius: 99px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #9A9A94; }
 
 /* ── Typography ── */
-.font-display { font-family: 'Inter', system-ui, sans-serif; }
-.font-mono    { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.font-display { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.font-mono    { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.tabular      { font-variant-numeric: tabular-nums; }
 
 /* ── Focus ring — visible for keyboard users, hidden for mouse ── */
 :focus:not(:focus-visible) { outline: none; }
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* ── Cards — restrained: thin border, light surface, no colored shadows ── */
+/* ── Cards — the ledger theme has none; kept as a hairline block ── */
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: border-color 0.2s, transform 0.2s;
+  border-top: 1px solid var(--border);
+  transition: border-color 0.2s;
 }
 .card-hover:hover {
   border-color: var(--ink);
@@ -78,15 +78,14 @@ main, section, header, footer { max-width: 100vw; overflow-x: clip; }
   gap: 10px;
   background: var(--ink);
   color: #FFFFFF;
-  padding: 12px 22px;
-  border-radius: 8px;
+  padding: 11px 20px;
+  border-radius: 6px;
   font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
   border: 1px solid var(--ink);
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
 }
-.btn-primary:hover { background: #000000; }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
 
 .btn-secondary {
   display: inline-flex;
@@ -94,13 +93,12 @@ main, section, header, footer { max-width: 100vw; overflow-x: clip; }
   gap: 10px;
   background: transparent;
   color: var(--ink);
-  padding: 11px 21px;
-  border-radius: 8px;
+  padding: 10px 19px;
+  border-radius: 6px;
   border: 1px solid var(--ink);
   font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 .btn-secondary:hover { background: var(--ink); color: #FFFFFF; }
 
@@ -124,25 +122,23 @@ main, section, header, footer { max-width: 100vw; overflow-x: clip; }
 
 /* ── Nav surface ── */
 .nav-surface {
-  background: rgba(245, 244, 239, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--border);
 }
 
 /* ── Label — monospace small-caps for metadata ── */
 .label {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-2);
+  color: var(--ink-3);
 }
 
 /* ── Section numbering — monospace, subtle ── */
 .section-num {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-2);
@@ -166,12 +162,12 @@ main, section, header, footer { max-width: 100vw; overflow-x: clip; }
   display: inline-block;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 0.78rem;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--ink-2);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 /* ── Timeline vertical line ── */
