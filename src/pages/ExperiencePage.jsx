@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { EXPERIENCE } from '../data/content'
 import PageHeader from '../components/PageHeader'
+import NextPage from '../components/NextPage'
 
 export default function ExperiencePage() {
   useEffect(() => {
@@ -48,6 +49,7 @@ export default function ExperiencePage() {
           </li>
         ))}
       </ol>
+      <NextPage to="/projects" label="Work" />
     </main>
   )
 }
