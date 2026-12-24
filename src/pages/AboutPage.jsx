@@ -27,7 +27,7 @@ export default function AboutPage() {
 
       <header className="mb-12">
         <p className="label mb-3">About</p>
-        <h1 className="font-serif font-normal text-4xl sm:text-5xl tracking-tight text-ink">
+        <h1 className="font-bold text-4xl sm:text-5xl tracking-tight text-ink">
           About
         </h1>
       </header>

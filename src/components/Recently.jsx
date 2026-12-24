@@ -6,23 +6,22 @@ function jump(e, href) {
   document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+// A short, dated changelog under the ledger. Only real, confirmed entries.
 export default function Recently() {
   if (!RECENTLY?.length) return null
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 sm:px-6 pb-14 sm:pb-16" aria-label="Recently">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 label mb-4">
-        <span>Recently</span>
-      </div>
-      <ul className="space-y-2.5">
+    <section className="pt-14 sm:pt-16" aria-labelledby="recently-heading">
+      <h2 id="recently-heading" className="label mb-3">Recently</h2>
+      <ul className="border-t border-border">
         {RECENTLY.map((r) => (
-          <li key={r.date} className="flex flex-wrap items-baseline gap-x-3 text-sm sm:text-base">
-            <span className="font-mono text-xs text-ink-3 w-28 shrink-0">{r.label}</span>
+          <li key={r.date} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-border py-2.5 text-[0.92rem]">
+            <time dateTime={r.date} className="font-mono text-[0.78rem] leading-6 text-ink-3 tabular">{r.label}</time>
             {r.href ? (
-              <a href={r.href} onClick={(e) => jump(e, r.href)} className="text-ink-2 hover:text-ink transition-colors">
+              <a href={r.href} onClick={(e) => jump(e, r.href)} className="text-ink hover:text-accent transition-colors">
                 {r.text}
               </a>
             ) : (
-              <span className="text-ink-2">{r.text}</span>
+              <span className="text-ink">{r.text}</span>
             )}
           </li>
         ))}

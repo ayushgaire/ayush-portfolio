@@ -7,13 +7,12 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 rule mx-auto w-full max-w-6xl px-5 sm:px-6 py-20 sm:py-24"
+      className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 py-16 sm:py-20"
       aria-labelledby="contact-heading"
     >
-      <div className="max-w-xl">
-        <p className="label mb-3">06 · Contact</p>
-        <h2 id="contact-heading" className="font-serif font-normal text-3xl sm:text-4xl tracking-tight text-ink leading-tight">
-          Let’s work together.
+      <div className="border-t-2 border-ink pt-6 max-w-2xl">
+        <h2 id="contact-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-tight">
+          Contact
         </h2>
         <p className="mt-5 text-base sm:text-lg text-ink-2 leading-relaxed">
           Seeking Summer 2027 software engineering and full-stack internships,
@@ -34,7 +33,7 @@ export default function Contact() {
 
         <a
           href={`mailto:${SOCIALS.email}`}
-          className="mt-6 inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink transition-colors"
+          className="mt-6 inline-flex items-center gap-1.5 font-mono text-[0.85rem] text-accent hover:underline underline-offset-4"
         >
           {SOCIALS.email}
           <ArrowUpRight size={13} strokeWidth={2.2} />
