@@ -24,7 +24,9 @@ All of the following landed and were verified on the dev server (desktop, the AI
 - [x] Small real bug fix found along the way: the "Other projects" compact list in `EarlierWorkPage.jsx` only ever checked `url` for a link, never `github` — invisible gap until Know Your Finance (which only has a GitHub link) exposed it. Added a fallback.
 - [x] Scanned Hero/Career/Journey/Recognitions/Socials/SEO meta — nothing else stale found (meta descriptions are high-level, no embedded stats to go wrong).
 - [x] Dev-server smoke test — About/Experience/Projects/Earlier-Work/Résumé pages all correct, AI assistant correctly answers both a NepalBuddy ownership question and a Codyza-size question with the new facts, no console errors.
-- [ ] Commit (staged logically), push to a dedicated branch, open a PR, confirm the Vercel preview deploys. **← next step**
+- [x] Committed in 4 logical stages on branch `resume-sync-dec2026`, pushed, opened [PR #6](https://github.com/ayushgaire/ayush-portfolio/pull/6) against `main`. Checks passing (2/2), mergeable, clean. Preview: https://ayush-portfolio-git-resume-sync-dec2026-ayushgaires-projects.vercel.app
+
+**P0 is fully done. Not merged — left for Ayush to review, same as every prior PR.**
 
 ## Opus research — launched 2026-12-23
 Brief: ~30 exceptional portfolios plus a deep study of ashishgaire.com, looking for original ideas for Project X-Ray, a living profile, proof-of-work, skill visualization, and recruiter mode. Deliverable: a written report with three creative directions and a recommendation — not code. Status: pending (check back in this session for its result).
