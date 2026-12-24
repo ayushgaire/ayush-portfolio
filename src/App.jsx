@@ -11,7 +11,6 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Ledger from './components/ledger/Ledger'
 import SmoothScroll from './components/motion/SmoothScroll'
-import Reveal from './components/motion/Reveal'
 import { useLenis } from 'lenis/react'
 
 const ExploreLab = lazy(() => import('./components/explore/ExploreLab'))
@@ -55,10 +54,10 @@ function Home() {
       </div>
 
       <Suspense fallback={null}>
-        <Reveal><Timeline /></Reveal>
-        <Reveal><StackMatrix /></Reveal>
-        <Reveal><ExploreLab /></Reveal>
-        <Reveal><Contact /></Reveal>
+        <Timeline />
+        <StackMatrix />
+        <ExploreLab />
+        <Contact />
       </Suspense>
     </main>
   )

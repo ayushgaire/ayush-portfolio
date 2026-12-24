@@ -27,78 +27,71 @@ export default function Timeline() {
     <section id="timeline" className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-20 sm:pt-24 pb-6" aria-labelledby="timeline-heading">
       <SectionHead id="timeline-heading" title="Timeline" note={`${from}–${to}`} />
 
-      <div className="relative mt-2">
-        {/* Year grid */}
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          {years.map((y) => (
-            <div key={y} className="absolute top-0 bottom-0 border-l border-border-light" style={{ left: pct(y) }} />
-          ))}
-          <div className="absolute top-0 bottom-0 border-l-[1.5px] border-accent" style={{ left: pct(today) }}>
-            <span className="absolute -top-0.5 left-1.5 font-mono text-[0.66rem] uppercase tracking-[0.06em] text-accent">Today</span>
-          </div>
+      {/* Classic Gantt: label column on the left, bars on a shared year axis. */}
+      <div className="grid md:grid-cols-[260px_1fr] md:gap-x-6">
+        <div className="hidden md:block" />
+        <div className="relative hidden h-6 md:block" aria-hidden="true">
+          <span className="absolute bottom-1 -translate-x-1/2 font-mono text-[0.66rem] uppercase tracking-[0.06em] text-accent" style={{ left: pct(today) }}>Today</span>
         </div>
 
-        <ol className="relative pt-6">
-          {rows.map((r) => {
-            const s = toYear(r.start)
-            const e = r.kind === 'event' ? s + 1 / 24 : r.end ? toYear(r.end) : today
-            const left = pct(s)
-            const width = `${Math.max(((e - s) / span) * 100, 0.8)}%`
-            const ongoing = !r.end && r.kind !== 'event'
-            const when = r.when
-              ? r.when
-              : `${r.start.length === 4 ? r.start : new Date(`${r.start}-02`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} – ${ongoing ? 'now' : r.endLabel || r.end}`
+        {rows.map((r) => {
+          const s = toYear(r.start)
+          const e = r.kind === 'event' ? s + 1 / 24 : r.end ? toYear(r.end) : today
+          const left = pct(s)
+          const width = `${Math.max(((e - s) / span) * 100, 0.9)}%`
+          const ongoing = !r.end && r.kind !== 'event'
+          const when = r.when
+            ? r.when
+            : `${r.start.length === 4 ? r.start : new Date(`${r.start}-02`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} – ${ongoing ? 'now' : r.end}`
 
-            const barClass =
-              r.kind === 'open'
-                ? 'border-[1.5px] border-dashed border-accent bg-transparent'
-                : r.kind === 'event'
-                  ? 'bg-ink'
-                  : r.kind === 'study'
-                    ? 'bg-ink-4'
-                    : 'bg-ink'
+          const barClass =
+            r.kind === 'open'
+              ? 'border-[1.5px] border-dashed border-accent'
+              : r.kind === 'study'
+                ? 'bg-ink-4'
+                : 'bg-ink'
 
-            const label = (
-              <span className="block truncate text-[0.86rem] font-medium text-ink">
-                {r.label}
-                <span className="ml-2 font-mono text-[0.72rem] font-normal text-ink-3">{when}</span>
-              </span>
-            )
+          const text = (
+            <>
+              <span className="text-[0.9rem] font-medium text-ink">{r.label}</span>
+              <span className="ml-2 font-mono text-[0.72rem] text-ink-3 md:ml-0 md:block">{when}</span>
+            </>
+          )
 
-            return (
-              <li key={r.label} className="relative py-1.5">
-                <div className="relative h-[30px]">
-                  <div className="absolute top-0 min-w-0 max-w-[calc(100%-4px)]" style={{ left: `min(${left}, calc(100% - 16rem))` }}>
-                    {r.kind === 'open' ? (
-                      <a href={`mailto:${SOCIALS.email}?subject=Summer%202027%20internship`} className="hover:text-accent">
-                        {label}
-                      </a>
-                    ) : r.to ? (
-                      <Link to={r.to} className="hover:text-accent">{label}</Link>
-                    ) : r.href ? (
-                      <a href={r.href} target="_blank" rel="noreferrer noopener" className="hover:text-accent">{label}</a>
-                    ) : (
-                      label
-                    )}
-                  </div>
-                  <div
-                    className={`absolute bottom-0 h-[8px] rounded-[2px] ${barClass}`}
-                    style={{ left, width }}
-                    aria-hidden="true"
-                  >
-                    {ongoing && <span className="absolute -right-[3px] top-1/2 h-[10px] w-[10px] -translate-y-1/2 rounded-full border-2 border-ink bg-white" />}
-                  </div>
+          return (
+            <div key={r.label} className="contents">
+              <div className="border-t border-border-light pt-2.5 pb-1 md:py-2.5">
+                {r.kind === 'open' ? (
+                  <a href={`mailto:${SOCIALS.email}?subject=Summer%202027%20internship`} className="group block">
+                    <span className="text-[0.9rem] font-medium text-accent group-hover:underline underline-offset-4">{r.label}</span>
+                    <span className="ml-2 font-mono text-[0.72rem] text-ink-3 md:ml-0 md:block">{when}</span>
+                  </a>
+                ) : r.to ? (
+                  <Link to={r.to} className="block hover:[&>span:first-child]:text-accent">{text}</Link>
+                ) : r.href ? (
+                  <a href={r.href} target="_blank" rel="noreferrer noopener" className="block hover:[&>span:first-child]:text-accent">{text}</a>
+                ) : (
+                  <div>{text}</div>
+                )}
+              </div>
+              <div className="relative h-7 md:h-auto md:border-t md:border-border-light" aria-hidden="true">
+                {years.map((y) => (
+                  <div key={y} className="absolute top-0 bottom-0 border-l border-border-light" style={{ left: pct(y) }} />
+                ))}
+                <div className="absolute top-0 bottom-0 border-l-[1.5px] border-accent/70" style={{ left: pct(today) }} />
+                <div className={`absolute top-1/2 h-[9px] -translate-y-1/2 rounded-[2px] ${barClass}`} style={{ left, width }}>
+                  {ongoing && <span className="absolute -right-[4px] top-1/2 h-[11px] w-[11px] -translate-y-1/2 rounded-full border-2 border-ink bg-white" />}
                 </div>
-              </li>
-            )
-          })}
-        </ol>
+              </div>
+            </div>
+          )
+        })}
 
-        {/* Axis */}
-        <div className="relative mt-2 h-5 border-t border-ink" aria-hidden="true">
+        <div className="hidden md:block" />
+        <div className="relative h-6 border-t border-ink" aria-hidden="true">
           {years.map((y) => (
-            <span key={y} className="absolute top-1 -translate-x-1/2 font-mono text-[0.68rem] text-ink-3 tabular first:translate-x-0" style={{ left: pct(y) }}>
-              {y === from || y === to || y % 2 === 0 ? `'${String(y).slice(2)}` : ''}
+            <span key={y} className="absolute top-1 -translate-x-1/2 font-mono text-[0.68rem] text-ink-3 tabular" style={{ left: pct(y) }}>
+              {y % 2 === 0 ? `'${String(y).slice(2)}` : ''}
             </span>
           ))}
         </div>
