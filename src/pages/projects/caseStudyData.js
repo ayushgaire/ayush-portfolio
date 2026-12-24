@@ -145,6 +145,11 @@ export const CASE_STUDIES = {
                 ],
             },
             {
+                title: 'Role and attribution',
+                body:
+                    'Built with a small team at Codyza. I\u2019m the primary developer \u2014 201 of 219 commits on the repository are mine, counted Dec 24, 2026 \u2014 and teammates contributed the rest.',
+            },
+            {
                 title: 'Current state',
                 body: 'Live at nepalbuddy.com, with ongoing improvements.',
             },
