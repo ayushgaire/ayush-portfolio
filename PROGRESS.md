@@ -41,9 +41,25 @@ The research surfaced real conflicts between this site and the actual public rec
 - **NepalBuddy README says "a recreation of nepalbuddy.com"** with "seeded placeholders" for images and "illustrative" agency listings. Not acted on — ambiguous whether this describes the current live production site or an earlier/dev state. Worth asking Ayush directly rather than guessing.
 
 ## Next steps
-1. Commit the FORESIGHT + NepalBuddy-count fixes, open a small PR, verify, report back before starting Phase 2 — a attribution-integrity fix is a different kind of change than a creative rebuild and deserves its own review.
+1. Commit the FORESIGHT + NepalBuddy-count fixes, open a small PR, verify, report back before starting Phase 2 — a attribution-integrity fix is a different kind of change than a creative rebuild and deserves its own review. **Done — PR #7, merged.**
 2. Once confirmed, begin Phase 2 Stage 1 (Direction B): new typeface, trimmed hero with the three-city time rows, reordered project chapters, screenshot crop fixes, last-push line fix.
 3. Revisit the NepalDisaster wording pass and the Codyza count question when Ayush has bandwidth — not blocking.
+
+## Second research pass + 5 interactive mockups — 2026-12-23/24
+Ayush asked for a second, more specific research pass (successful working engineers' portfolios, weighted toward the Bay Area tech scene — a different population than the first pass's design-award sites) and 5 fully different, working, animated mockups to react to, not written descriptions. Opus's report ranked: 1) Today's Special (a working QR-publish demo as the hero), 2) Four Posters (five full-screen flat-color posters), 3) The Contribution Ledger (one precisely-typeset table), 4) Postcards (flip-card places), 5) Open Windows (a tidy desktop of already-open project windows). Full report delivered in chat, not duplicated here.
+
+Captured fresh screenshots of the three live project sites (NepalBuddy's and NepalDisaster's had both visibly changed since the stale local assets) and pulled real menu items from namastekalika.com for the Today's Special demo, rather than inventing any. Built and published all 5 as working Claude artifacts — real hover/press animation on every button, a working curry-publish interaction in #1, a working flip-to-list "Tidy up" in #5, all using the verified attribution language (NepalBuddy: primary developer/198 commits; NepalDisaster: contributor; FORESIGHT: team member, no code claim) rather than anything stronger. None of the 5 reuse DM Serif Display, a left-name/right-card hero, a poke counter, or an AI box in the hero, per the research's explicit differentiation requirement against ashishgaire.com.
+
+Links (not merged into the site — these are standalone artifacts for Ayush to react to):
+- Today's Special — https://claude.ai/artifact/WF3HR6VFvKiryHAVqj38CM
+- Four Posters — https://claude.ai/artifact/4bZ7qtnycFVSThhJEVDvbh
+- The Contribution Ledger — https://claude.ai/artifact/7gvP6av23PrLjhCFCVBVGZ
+- Postcards — https://claude.ai/artifact/XuiMYGTP1co3WmSJFR3Ci6
+- Open Windows — https://claude.ai/artifact/CC2pZtR7ipe38X68i3Q28T
+
+Research also repeated two outstanding items already logged above (Codyza's conflicting counts; a stale NepalBuddy screenshot — now fixed in these mockups, still stale in the live repo) and flagged the Namaste Kalika footer's "Powered by Codyza" vs. the site's "built independently" as a new small inconsistency worth a one-line explanation from Ayush, not yet addressed.
+
+**Next:** wait for Ayush's reaction to the 5 mockups, then build whichever direction (or blend) he picks into the actual site as Phase 2 Stage 1.
 
 ## Opus research — launched 2026-12-23
 Brief: ~30 exceptional portfolios plus a deep study of ashishgaire.com, looking for original ideas for Project X-Ray, a living profile, proof-of-work, skill visualization, and recruiter mode. Deliverable: a written report with three creative directions and a recommendation — not code. Status: pending (check back in this session for its result).
