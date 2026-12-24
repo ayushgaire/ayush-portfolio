@@ -46,6 +46,13 @@ export const NAV_LINKS = [
 
 export const IDENTITY = 'Full-Stack Developer & Computer Science Student'
 
+// The ledger hero — four lines, then the table starts.
+export const LEDGER_HERO = {
+  headline: 'I build software people use, and I’ll tell you exactly which parts were mine.',
+  lede: 'Full-stack developer and Computer Science student at Southwest Minnesota State University.',
+  seeking: 'Seeking a Summer 2027 software engineering internship. Open to relocation.',
+}
+
 export const HERO_INTRO =
   'I’m a full-stack developer and computer science student in Marshall, Minnesota. I independently built bilingual restaurant software for two locations in Japan and contributed to flood and emergency information tools for Nepal. I like building practical software for real-world problems.'
 
@@ -147,6 +154,18 @@ export const CAREER = {
 export const PROJECTS = [
   {
     slug: 'nepaldisaster',
+    ledger: {
+      whatIs: 'Flood and emergency information platform for Nepal',
+      did: 'Software engineer and technical researcher on the team. I guide product decisions, test the platform, find bugs, review live-data and alert behavior, and write technical documentation.',
+      // No ownership percentage on a team project — the dashed bar says "shared".
+      ownership: { kind: 'team', label: 'Team · contributor' },
+      proof: { label: 'Credits page', href: 'https://www.nepaldisaster.com/about-developer' },
+      details: [
+        'Created and led by Prashant Subedi; I joined as a contributor.',
+        'I supported the live-data pipeline, the flood-alert system and the bilingual Nepali/English interface.',
+        'Drew more than 2,000 visitors during Nepal’s 2026 flood response.',
+      ],
+    },
     name: 'NepalDisaster.com',
     tagline: 'Disaster Information Platform · Live · 2026–present',
     attribution: 'team', // contributor; created by Prashant Subedi
@@ -168,6 +187,17 @@ export const PROJECTS = [
 
   {
     slug: 'namaste-kalika',
+    ledger: {
+      whatIs: 'Bilingual restaurant platform for two locations in Japan',
+      did: 'Everything. I designed, built and maintain it on my own: menus, the admin with sign-in and row-level security, the QR daily-curry flow, and both languages.',
+      ownership: { kind: 'solo', value: 100, label: 'Solo · 100%' },
+      proof: { label: 'Live site', href: 'https://www.namastekalika.com/' },
+      details: [
+        'Staff publish the daily curry by scanning a QR code, so nobody has to sign in during a busy shift.',
+        'Japanese and English are written side by side, not one translated from the other.',
+        'Two locations: Miyazaki and Kanoya.',
+      ],
+    },
     name: 'Namaste Kalika',
     tagline: 'Restaurant Platform · Japan · Live · 2026–present',
     attribution: 'individual',
@@ -186,6 +216,19 @@ export const PROJECTS = [
 
   {
     slug: 'nepalbuddy',
+    ledger: {
+      whatIs: 'Nepal travel planner',
+      did: 'Primary developer, with a small Codyza team. Destination search, the trip planner, the backend data model, and database performance fixes.',
+      // Counted from the repository's main branch on 2026-12-24:
+      // 201 of 219 commits are under Ayush's three author identities.
+      ownership: { kind: 'commits', value: 201, total: 219, label: '201 of 219 commits' },
+      proof: { label: 'Live site', href: 'https://nepalbuddy.com' },
+      details: [
+        '112 destinations across 7 provinces, with 10 curated itineraries.',
+        'A trip-length filter lets people start from how many days they have.',
+        'Fixed Supabase row-level security performance warnings and added missing foreign-key indexes.',
+      ],
+    },
     name: 'NepalBuddy.com',
     tagline: 'Travel Planning Platform · Live · 2026–present',
     attribution: 'team', // primary developer (198 of 216 commits, verified via GitHub's contributors API); built with a small Codyza team
@@ -204,6 +247,15 @@ export const PROJECTS = [
 
   {
     slug: 'foresight',
+    ledger: {
+      whatIs: 'Workforce-risk tool built at a 24-hour hackathon',
+      did: 'Team member, one of four. We built it in 24 hours at Southwest MN Hacks 2026 and placed 3rd.',
+      ownership: { kind: 'team', label: 'Team · 1 of 4' },
+      proof: { label: 'Devpost', href: 'https://devpost.com/software/foresight-4dwhsb' },
+      details: [
+        'My individual part isn’t documented in the public repository, so I don’t claim specific code here.',
+      ],
+    },
     name: 'FORESIGHT',
     tagline: 'Southwest MN Hacks 2026 · 3rd Place',
     attribution: 'team', // four-person team; his specific contribution is not separately attributed in the public repo — see PROGRESS.md

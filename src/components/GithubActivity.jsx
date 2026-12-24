@@ -46,10 +46,10 @@ export default function GithubActivity() {
       href={state.url}
       target="_blank"
       rel="noreferrer noopener"
-      className="inline-flex items-center gap-1.5 text-xs text-ink-3 hover:text-ink transition-colors"
+      className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
     >
       <Github size={12} strokeWidth={2.2} />
-      Last pushed this project on GitHub — {relativeTime(state.pushedAt)}
+      Site code last updated {relativeTime(state.pushedAt)}
     </a>
   )
 }

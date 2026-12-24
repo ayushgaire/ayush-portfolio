@@ -6,21 +6,22 @@ export default function ExploreLab() {
   return (
     <section
       id="ask"
-      className="scroll-mt-20 rule mx-auto w-full max-w-3xl px-5 sm:px-6 py-20 sm:py-24"
+      className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 py-16 sm:py-20"
       aria-labelledby="ask-heading"
     >
-      <header className="mb-8 text-center">
-        <p className="label mb-3">02 · Ask about my work</p>
-        <h2 id="ask-heading" className="font-serif font-normal text-3xl sm:text-4xl tracking-tight text-ink">
-          Have a question?
+      <header className="mb-6 border-b-2 border-ink pb-2.5">
+        <h2 id="ask-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          Ask about my work
         </h2>
-        <p className="mt-4 max-w-xl mx-auto text-ink-2 leading-relaxed">
+      </header>
+      <div className="max-w-3xl">
+        <p className="mb-6 max-w-xl text-ink-2 leading-relaxed">
           Ask directly — about any project, my skills, or my background. Answers are
           grounded in confirmed information, with links to where you can read more.
         </p>
-      </header>
 
-      <AskAssistant />
+        <AskAssistant />
+      </div>
     </section>
   )
 }

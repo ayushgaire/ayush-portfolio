@@ -17,7 +17,7 @@ export default function ProjectsPage() {
   }, [])
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 sm:px-6 pt-28 sm:pt-32 pb-20">
+    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-28 sm:pt-32 pb-20">
       <Link
         to="/"
         className="inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink mb-10"
@@ -28,7 +28,7 @@ export default function ProjectsPage() {
 
       <header className="mb-12">
         <p className="label mb-3">Projects</p>
-        <h1 className="font-serif font-normal text-4xl sm:text-5xl tracking-tight text-ink">
+        <h1 className="font-bold text-4xl sm:text-5xl tracking-tight text-ink">
           Projects
         </h1>
       </header>

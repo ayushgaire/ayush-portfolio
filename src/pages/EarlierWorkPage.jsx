@@ -19,14 +19,14 @@ export default function EarlierWorkPage() {
   const other = EARLIER_WORK.filter((w) => !w.featured)
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 sm:px-6 pt-28 sm:pt-32 pb-20">
+    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-28 sm:pt-32 pb-20">
       <Link to="/projects" className="inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink mb-10">
         <ArrowLeft size={14} strokeWidth={2.2} /> All projects
       </Link>
 
       <header className="mb-12">
         <p className="label mb-3">Archive</p>
-        <h1 className="font-serif font-normal text-4xl sm:text-5xl tracking-tight text-ink">Earlier Work</h1>
+        <h1 className="font-bold text-4xl sm:text-5xl tracking-tight text-ink">Earlier Work</h1>
         <p className="mt-4 text-base sm:text-lg text-ink-2 max-w-2xl leading-relaxed">
           Earlier builds kept here for reference. For current engineering work, see{' '}
           <Link to="/projects" className="underline underline-offset-4 text-ink">Projects</Link>.

@@ -8,7 +8,7 @@ export default function NotFound() {
   }, [])
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 sm:px-6 pt-28 sm:pt-32 pb-20 min-h-screen flex flex-col justify-center">
+    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-28 sm:pt-32 pb-20 min-h-screen flex flex-col justify-center">
       <p className="label mb-3">404</p>
       <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight text-ink">
         Page not found

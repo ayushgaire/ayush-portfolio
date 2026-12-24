@@ -10,7 +10,7 @@ import {
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Recently from './components/Recently'
-import FeaturedWork from './components/FeaturedWork'
+import Ledger from './components/ledger/Ledger'
 import SmoothScroll from './components/motion/SmoothScroll'
 import Reveal from './components/motion/Reveal'
 import { useLenis } from 'lenis/react'
@@ -51,16 +51,17 @@ function Home() {
 
   return (
     <main id="home">
-      <Hero />
-      <Reveal><Recently /></Reveal>
-
-      <Reveal><FeaturedWork /></Reveal>
+      <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8">
+        <Hero />
+        <Ledger />
+        <Recently />
+      </div>
 
       <Suspense fallback={null}>
-        <Reveal><ExploreLab /></Reveal>
         <Reveal><ExperienceSummary /></Reveal>
         <Reveal><AboutSummary /></Reveal>
         <Reveal><Recognition /></Reveal>
+        <Reveal><ExploreLab /></Reveal>
         <Reveal><Contact /></Reveal>
       </Suspense>
     </main>

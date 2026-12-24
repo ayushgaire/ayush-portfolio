@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Trophy, ArrowRight } from 'lucide-react'
 import { RECOGNITIONS } from '../data/content'
 
 export default function Recognition() {
@@ -7,34 +6,37 @@ export default function Recognition() {
   return (
     <section
       id="recognition"
-      className="scroll-mt-20 rule mx-auto w-full max-w-6xl px-5 sm:px-6 py-20 sm:py-24"
+      className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 py-16 sm:py-20"
       aria-labelledby="recognition-heading"
     >
-      <header className="mb-10">
-        <p className="label mb-3">05 · Recognition</p>
-        <h2 id="recognition-heading" className="font-serif font-normal text-3xl sm:text-4xl tracking-tight text-ink">
-          Recognition &amp; achievements
+      <header className="mb-2 flex items-baseline justify-between border-b-2 border-ink pb-2.5">
+        <h2 id="recognition-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          Recognition
         </h2>
+        <span className="font-mono text-[0.8rem] text-ink-3">{RECOGNITIONS.length} entries</span>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <ul>
         {RECOGNITIONS.map((r) => (
-          <div key={r.title} className="rounded-xl border border-border p-5">
-            <Trophy size={18} strokeWidth={2} className="text-ink-3 mb-3" />
-            <p className="text-base font-semibold text-ink">{r.title}</p>
-            <p className="text-xs text-ink-3 mt-0.5">{r.award} · {r.context}</p>
-            {r.note && <p className="mt-2.5 text-sm text-ink-2 leading-relaxed">{r.note}</p>}
-            {r.projectSlug && (
-              <Link
-                to={`/projects/${r.projectSlug}`}
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:underline underline-offset-4"
-              >
-                Case study <ArrowRight size={13} strokeWidth={2.2} />
-              </Link>
-            )}
-          </div>
+          <li key={r.title} className="grid gap-1 border-b border-border py-4 md:grid-cols-[1.4fr_2.2fr_1fr] md:gap-5">
+            <div>
+              <p className="font-bold text-ink">{r.title}</p>
+              <p className="text-[0.86rem] text-ink-3">{r.context}</p>
+            </div>
+            <div className="text-[0.95rem] leading-relaxed text-ink">
+              <p className="font-medium">{r.award}</p>
+              {r.note && <p className="mt-1 text-ink-2">{r.note}</p>}
+            </div>
+            <div className="text-[0.88rem] md:text-right">
+              {r.projectSlug && (
+                <Link to={`/projects/${r.projectSlug}`} className="font-medium text-accent hover:underline underline-offset-4">
+                  Case study →
+                </Link>
+              )}
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

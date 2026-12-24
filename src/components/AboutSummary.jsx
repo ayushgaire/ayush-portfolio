@@ -1,24 +1,19 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
 import { SKILLS, EDUCATION, CERTIFICATIONS } from '../data/content'
+import SectionHead from './SectionHead'
 
 export default function AboutSummary() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 rule mx-auto w-full max-w-6xl px-5 sm:px-6 py-20 sm:py-24"
+      className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 py-16 sm:py-20"
       aria-labelledby="about-heading"
     >
-      <header className="mb-10">
-        <p className="label mb-3">04 · About</p>
-        <h2 id="about-heading" className="font-serif font-normal text-3xl sm:text-4xl tracking-tight text-ink">
-          About
-        </h2>
-      </header>
+      <SectionHead id="about-heading" title="About" />
 
-      <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
         <div>
-          <p className="text-xl sm:text-2xl text-ink leading-snug font-medium max-w-2xl">
+          <p className="text-lg sm:text-xl text-ink leading-snug font-medium max-w-2xl">
             I grew up in Nepal and spent about four years in Japan, where I studied
             agriculture at a Japanese high school, before moving to the United States
             to study computer science.
@@ -44,14 +39,14 @@ export default function AboutSummary() {
           </div>
 
           <div className="mt-10">
-            <Link to="/about" className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline underline-offset-4">
-              More about me <ArrowRight size={14} strokeWidth={2.2} />
+            <Link to="/about" className="text-[0.92rem] font-medium text-accent hover:underline underline-offset-4">
+              More about me →
             </Link>
           </div>
         </div>
 
-        {/* Facts card — visually echoes the hero's "at a glance" card */}
-        <aside className="rounded-2xl border border-border bg-surface/40 p-5 sm:p-6 h-fit">
+        {/* Facts — hairline rows, no card */}
+        <aside className="h-fit border-t border-border pt-5">
           <div>
             <p className="label mb-2">Education</p>
             <p className="text-ink font-medium">{EDUCATION.school}</p>
