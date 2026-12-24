@@ -15,11 +15,6 @@ export default function ExploreLab() {
         </h2>
       </header>
       <div className="max-w-3xl">
-        <p className="mb-6 max-w-xl text-ink-2 leading-relaxed">
-          Ask directly — about any project, my skills, or my background. Answers are
-          grounded in confirmed information, with links to where you can read more.
-        </p>
-
         <AskAssistant />
       </div>
     </section>
