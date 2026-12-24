@@ -90,11 +90,6 @@ export const CASE_STUDIES = {
                 ],
             },
             {
-                title: 'My role',
-                body:
-                    'I independently built the entire website and its management system, and continue to maintain it end to end — frontend, backend, data, and deployment.',
-            },
-            {
                 title: 'Technical challenge — QR daily curry',
                 body:
                     'The key challenge was making daily menu updates faster for restaurant staff. The previous workflow required logging into a management interface. The improved workflow lets staff scan a restaurant-specific QR code on their phone, select a previous curry or add a new one, and publish the daily menu without the traditional login — while appropriate publishing restrictions stay in place.',
@@ -124,7 +119,7 @@ export const CASE_STUDIES = {
         metaDescription:
             'NepalBuddy.com — an independent Nepal travel guide with places, journeys, stays, routes and permits on one map. Case study by Ayush Gaire, primary developer.',
         overview:
-            'An independent travel guide for Nepal, meant to take a visitor from landing to leaving. It is not a booking platform and takes no commissions. I am the primary developer and build it with a small Codyza team.',
+            'An independent travel guide for Nepal, meant to take a visitor from landing to leaving. It is not a booking platform and takes no commissions.',
         timeframe: null,
         sections: [
             {
@@ -139,11 +134,6 @@ export const CASE_STUDIES = {
                     'A journey finder filters by trip length, interests and month.',
                     'Getting-around notes, stays, permits and safety information for each step of a trip.',
                 ],
-            },
-            {
-                title: 'My role',
-                body:
-                    'Primary developer. 201 of the 219 commits on the main branch are mine (counted Dec 24, 2026). The rest of the team is a small group from Codyza.',
             },
             {
                 title: 'What I built',
@@ -169,11 +159,6 @@ export const CASE_STUDIES = {
         timeframe: 'Southwest MN Hacks 2026',
         sections: [
             {
-                title: 'Team result',
-                body:
-                    'FORESIGHT earned 3rd place at Southwest MN Hacks 2026, built by a four-person team.',
-            },
-            {
                 title: 'What the project is',
                 body:
                     'An AI-powered workforce-readiness platform. Features include workforce-readiness calculations, employee-departure simulations, financial-risk analysis, AI-powered skill assessments, personalized 30/60/90-day development plans, CSV/Excel employee-data imports, human approval of AI-generated recommendations, and automated calculation-engine testing.',
@@ -187,11 +172,6 @@ export const CASE_STUDIES = {
                 title: 'Technology',
                 body:
                     'FORESIGHT’s stack includes JavaScript, HTML/CSS, Python, FastAPI, the Google Gemini API, Vercel, and GitHub CI/CD.',
-            },
-            {
-                title: 'Takeaway',
-                body:
-                    'The strongest lesson from FORESIGHT was shipping a usable, demonstrable product under hackathon time pressure with a four-person team — scoping cuts hard, pairing on integration, and keeping the demo path reliable.',
             },
         ],
     },
