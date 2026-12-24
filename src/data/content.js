@@ -188,7 +188,7 @@ export const PROJECTS = [
     slug: 'nepalbuddy',
     name: 'NepalBuddy.com',
     tagline: 'Travel Planning Platform · Live · 2026–present',
-    attribution: 'team', // primary developer (206 of 216 commits, verified); built with a small Codyza team
+    attribution: 'team', // primary developer (198 of 216 commits, verified via GitHub's contributors API); built with a small Codyza team
     techNamed: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     links: [{ label: 'Visit nepalbuddy.com', href: 'https://nepalbuddy.com' }],
     caseStudy: false,
@@ -206,7 +206,7 @@ export const PROJECTS = [
     slug: 'foresight',
     name: 'FORESIGHT',
     tagline: 'Southwest MN Hacks 2026 · 3rd Place',
-    attribution: 'team', // four-person team; Ayush did frontend + backend
+    attribution: 'team', // four-person team; his specific contribution is not separately attributed in the public repo — see PROGRESS.md
     techNamed: ['JavaScript', 'HTML/CSS', 'Python', 'FastAPI', 'Google Gemini API', 'Vercel', 'GitHub CI/CD'],
     links: [{ label: 'Devpost submission', href: 'https://devpost.com/software/foresight-4dwhsb' }],
     caseStudy: true,
@@ -214,7 +214,7 @@ export const PROJECTS = [
     // legacy fields
     shortDescription:
       'An AI-powered workforce-readiness and skills-intelligence platform — skill-gap analysis, departure simulations, financial-risk analysis, AI skill assessments, and development plans. Built by a four-person team (3rd place, Southwest MN Hacks 2026).',
-    role: 'Full-Stack Developer & Team Contributor (frontend + backend)',
+    role: 'Team Member',
     live: null,
     devpost: 'https://devpost.com/software/foresight-4dwhsb',
     result: 'https://devpost.com/software/foresight-4dwhsb',
