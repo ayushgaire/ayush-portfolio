@@ -31,12 +31,6 @@ export default function AboutPage() {
 
       <section className="max-w-[62ch] space-y-5 text-[1.05rem] leading-[1.65] text-ink-2">
         <p className="text-ink">
-          I grew up in Nepal and spent about four years in Japan, where I studied
-          agriculture at a Japanese high school, before moving to the United
-          States to study Computer Science at Southwest Minnesota State University
-          in Marshall, Minnesota.
-        </p>
-        <p>
           I’m a full-stack developer focused on building practical software for
           real-world problems — platforms that store, move, and make sense of data
           for actual people, shipped end to end.
