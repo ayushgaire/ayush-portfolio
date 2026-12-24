@@ -60,6 +60,14 @@ export const CASE_STUDIES = {
     },
 
     'namaste-kalika': {
+        figures: [
+            {
+                src: '/projects/namaste-kalika-bilingual.jpg',
+                alt: 'The Miyazaki branch home page on a phone, in Japanese on the left and English on the right.',
+                labels: ['日本語 · /miyazaki/', 'English · /en/miyazaki/'],
+                caption: 'Same page, both languages. Each is written for its reader, not translated from the other. Live site, Dec 24, 2026.',
+            },
+        ],
         metaDescription:
             'Namaste Kalika — a production bilingual Japanese/English restaurant operations platform supporting two locations in Japan. Case study by Ayush Gaire.',
         overview:
@@ -82,11 +90,6 @@ export const CASE_STUDIES = {
                 ],
             },
             {
-                title: 'My role',
-                body:
-                    'I independently built the entire website and its management system, and continue to maintain it end to end — frontend, backend, data, and deployment.',
-            },
-            {
                 title: 'Technical challenge — QR daily curry',
                 body:
                     'The key challenge was making daily menu updates faster for restaurant staff. The previous workflow required logging into a management interface. The improved workflow lets staff scan a restaurant-specific QR code on their phone, select a previous curry or add a new one, and publish the daily menu without the traditional login — while appropriate publishing restrictions stay in place.',
@@ -97,14 +100,53 @@ export const CASE_STUDIES = {
                     'Next.js and TypeScript on the frontend and server, PostgreSQL via Supabase for data, and Vercel for deployment.',
             },
             {
-                title: 'Bilingual UX',
-                body:
-                    'The site is treated as two first-class language experiences — Japanese and English — not a translation layer over one.',
-            },
-            {
                 title: 'Current state',
                 body:
                     'Live and actively maintained across both locations; the repository is private; the project began in 2026.',
+            },
+        ],
+    },
+
+    nepalbuddy: {
+        figures: [
+            {
+                src: '/projects/nepalbuddy-pair.jpg',
+                alt: 'NepalBuddy on a phone: the home page journey finder on the left and the list of 122 places on the right.',
+                labels: ['Home · find a journey by days and interests', 'Places · 122 on the map'],
+                caption: 'Live site on a phone, Dec 24, 2026.',
+            },
+        ],
+        metaDescription:
+            'NepalBuddy.com — an independent Nepal travel guide with places, journeys, stays, routes and permits on one map. Case study by Ayush Gaire, primary developer.',
+        overview:
+            'An independent travel guide for Nepal, meant to take a visitor from landing to leaving. It is not a booking platform and takes no commissions.',
+        timeframe: null,
+        sections: [
+            {
+                title: 'Goal',
+                body:
+                    'Help visitors from abroad choose Nepal and plan the whole trip in one place, starting from how many days they have.',
+            },
+            {
+                title: 'What the site does',
+                body: [
+                    'On Dec 24, 2026 it listed 122 places and 47 journeys, each on a map.',
+                    'A journey finder filters by trip length, interests and month.',
+                    'Getting-around notes, stays, permits and safety information for each step of a trip.',
+                ],
+            },
+            {
+                title: 'What I built',
+                body: [
+                    'Destination search and categorisation, destination guides and day-by-day itineraries.',
+                    'The trip-length filter and the trip planner.',
+                    'The backend data model.',
+                    'Fixes for Supabase row-level security performance warnings, and the missing foreign-key indexes.',
+                ],
+            },
+            {
+                title: 'Current state',
+                body: 'Live at nepalbuddy.com, with ongoing improvements.',
             },
         ],
     },
@@ -116,11 +158,6 @@ export const CASE_STUDIES = {
             'An AI-powered workforce-readiness and skills-intelligence platform that helps organizations identify skill gaps, employee dependency risks, operational readiness, and potential financial impacts.',
         timeframe: 'Southwest MN Hacks 2026',
         sections: [
-            {
-                title: 'Team result',
-                body:
-                    'FORESIGHT earned 3rd place at Southwest MN Hacks 2026, built by a four-person team.',
-            },
             {
                 title: 'What the project is',
                 body:
@@ -135,11 +172,6 @@ export const CASE_STUDIES = {
                 title: 'Technology',
                 body:
                     'FORESIGHT’s stack includes JavaScript, HTML/CSS, Python, FastAPI, the Google Gemini API, Vercel, and GitHub CI/CD.',
-            },
-            {
-                title: 'Takeaway',
-                body:
-                    'The strongest lesson from FORESIGHT was shipping a usable, demonstrable product under hackathon time pressure with a four-person team — scoping cuts hard, pairing on integration, and keeping the demo path reliable.',
             },
         ],
     },

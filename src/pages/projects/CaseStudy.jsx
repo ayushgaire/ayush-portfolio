@@ -5,6 +5,23 @@ import { PROJECTS } from '../../data/content'
 import { CASE_STUDIES } from './caseStudyData'
 import OwnershipBar from '../../components/ledger/OwnershipBar'
 
+/** Thin browser chrome over a screenshot: three dots and the address it came from. */
+function BrowserBar({ url }) {
+  if (!url) return null
+  const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  return (
+    <div className="flex h-8 items-center gap-3 border-b border-border bg-bg-deep px-3" aria-hidden="true">
+      <span className="flex gap-1.5">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-2 w-2 rounded-full border border-ink-4" />
+        ))}
+      </span>
+      <span className="min-w-0 flex-1 truncate text-center font-mono text-[0.72rem] text-ink-3">{host}</span>
+      <span className="w-[30px]" />
+    </div>
+  )
+}
+
 /**
  * Case-study page, set like one expanded ledger entry: what it is, my part
  * with its ownership bar, proof, then each section as a labeled row.
@@ -83,21 +100,42 @@ export default function CaseStudy() {
       )}
 
       {project.image && (
-        <figure className="mt-8">
+        <figure className="mt-8 overflow-hidden rounded-md border border-border">
+          <BrowserBar url={project.live || project.devpost} />
           <img
             src={project.image}
             alt={`${project.name} home page`}
-            loading="lazy"
             width="1200"
             height="900"
-            className="w-full aspect-[4/3] object-cover object-top rounded-md border border-border"
+            className="block w-full aspect-[4/3] object-cover object-top"
           />
         </figure>
       )}
 
+      {detail.figures?.map((f) => (
+        <figure key={f.src} className="mt-6">
+          <img
+            src={f.src}
+            alt={f.alt}
+            loading="lazy"
+            width="1200"
+            height="1000"
+            className="block w-full rounded-md border border-border"
+          />
+          {f.labels && (
+            <div className="mt-2 grid grid-cols-2 gap-4 font-mono text-[0.74rem] text-ink-3" aria-hidden="true">
+              {f.labels.map((t) => (
+                <span key={t} className="text-center">{t}</span>
+              ))}
+            </div>
+          )}
+          <figcaption className="mt-2 text-[0.88rem] text-ink-2">{f.caption}</figcaption>
+        </figure>
+      ))}
+
       {/* Sections as labeled rows */}
       <article className="mt-10 border-t-2 border-ink">
-        {detail.sections.map((s) => (
+        {detail.sections.filter((s) => !(s.title === 'Technology' && project.techNamed?.length)).map((s) => (
           <section key={s.title} className="grid gap-2 border-b border-border py-5 md:grid-cols-[1.4fr_3.2fr] md:gap-5">
             <h2 className="font-mono text-[0.78rem] uppercase tracking-[0.06em] text-ink-3 pt-1">{s.title}</h2>
             {Array.isArray(s.body) ? (

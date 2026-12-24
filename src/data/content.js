@@ -235,21 +235,21 @@ export const PROJECTS = [
       },
       proof: { label: 'Live site', href: 'https://nepalbuddy.com' },
       details: [
-        '112 destinations across 7 provinces, with 10 curated itineraries.',
+        '122 places and 47 multi-day journeys, each on a map (counted on the live site, Dec 24, 2026).',
         'A trip-length filter lets people start from how many days they have.',
         'Fixed Supabase row-level security performance warnings and added missing foreign-key indexes.',
       ],
     },
     name: 'NepalBuddy.com',
     tagline: 'Travel Planning Platform · Live · 2026–present',
-    attribution: 'team', // primary developer (198 of 216 commits, verified via GitHub's contributors API); built with a small Codyza team
+    attribution: 'team', // primary developer (201 of 219 commits on main, counted Dec 24, 2026); built with a small Codyza team
     techNamed: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     links: [{ label: 'Visit nepalbuddy.com', href: 'https://nepalbuddy.com' }],
-    caseStudy: false,
+    caseStudy: true,
 
     // legacy fields
     shortDescription:
-      'A live Nepal travel-planning platform — 112 destinations across 7 provinces with 10 curated itineraries, a trip planner, activities, and hotels. Ayush is the primary developer, built with a small Codyza team.',
+      'A live, independent Nepal travel guide — 122 places and 47 journeys on a map, a trip-length filter, stays, getting-around notes and permits. Ayush is the primary developer, built with a small Codyza team.',
     role: 'Full-Stack Developer, Primary Developer',
     live: 'https://nepalbuddy.com',
     github: null,
