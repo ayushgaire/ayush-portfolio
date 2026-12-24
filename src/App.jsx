@@ -108,6 +108,14 @@ function ScrollToTop() {
     else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, lenis])
 
+  // Keep the canonical URL and og:url in step with the route, so search
+  // engines that render the page don't treat every route as the home page.
+  useEffect(() => {
+    const url = `https://www.ayushgaire.com${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url)
+  }, [pathname])
+
   return null
 }
 

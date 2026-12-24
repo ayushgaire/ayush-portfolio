@@ -5,6 +5,13 @@ import { ArrowLeft } from 'lucide-react'
 export default function NotFound() {
   useEffect(() => {
     document.title = 'Not Found — Ayush Gaire'
+    // Unknown routes still return the app shell, so tell crawlers not to index them.
+    const robots = document.querySelector('meta[name="robots"]')
+    const before = robots?.getAttribute('content')
+    robots?.setAttribute('content', 'noindex, follow')
+    return () => {
+      if (robots && before) robots.setAttribute('content', before)
+    }
   }, [])
 
   return (
