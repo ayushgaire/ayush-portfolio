@@ -1,8 +1,7 @@
 // Portfolio content — single source of truth for the written site.
 // Every fact here is confirmed by Ayush Gaire. Where a detail is intentionally
 // unconfirmed (e.g. a project's full tech stack), it is left empty or marked
-// rather than guessed. Detailed/verified context lives in the AI knowledge
-// base (src/data/facts.js); the website itself stays concise.
+// rather than guessed.
 
 // ─────────────────────────────────────────────
 // CONFIGURABLE ASSETS  (portrait + résumé)
