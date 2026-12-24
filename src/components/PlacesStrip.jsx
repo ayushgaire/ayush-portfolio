@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { TERRAIN } from '../data/terrain'
 
 // Real, checkable local time for each place in the story — not an
 // illustration standing in for it. Updates every 30s; a clock showing
@@ -10,6 +11,7 @@ const PLACES = [
     label: 'Where I grew up',
     href: '#nepaldisaster',
     linkLabel: 'NepalBuddy · NepalDisaster',
+    terrain: TERRAIN.nepal,
   },
   {
     place: 'Japan',
@@ -17,6 +19,7 @@ const PLACES = [
     label: 'Where I studied',
     href: '#namaste-kalika',
     linkLabel: 'Namaste Kalika · Bhawana',
+    terrain: TERRAIN.kyushu,
   },
   {
     place: 'Minnesota',
@@ -24,6 +27,7 @@ const PLACES = [
     label: 'Where I am now',
     href: '/experience',
     linkLabel: 'YMCA · Codyza',
+    terrain: TERRAIN.minnesota,
   },
 ]
 
@@ -56,12 +60,15 @@ export default function PlacesStrip() {
           <a
             key={p.place}
             href={p.href}
-            className="group block border-l-2 border-border pl-4 transition-colors hover:border-accent"
+            className="group block border-l-2 border-border pl-4 pt-3 transition-colors hover:border-accent"
           >
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-3">{p.label}</p>
+            <svg viewBox="0 0 220 90" className="h-16 w-full text-ink" aria-hidden="true">
+              <path d={p.terrain.path} fill="currentColor" />
+            </svg>
+            <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-3">{p.label}</p>
             <p className="mt-1 text-[1.05rem] font-bold text-ink">{p.place}</p>
             <p className="mt-0.5 font-mono text-[0.82rem] text-ink-3">
-              {formatTime(now, p.tz)} local
+              {formatTime(now, p.tz)} local · {p.terrain.elevation}
             </p>
             <p className="mt-1.5 text-[0.82rem] font-medium text-accent underline-offset-4 group-hover:underline">
               {p.linkLabel}
@@ -69,6 +76,10 @@ export default function PlacesStrip() {
           </a>
         ))}
       </div>
+      <p className="mt-5 font-mono text-[0.72rem] leading-relaxed text-ink-3">
+        Nepal, Kyushu and Minnesota at one vertical scale, ×8 exaggerated — Marshall really is this flat.
+        Source: SRTM elevation data.
+      </p>
     </section>
   )
 }
