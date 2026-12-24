@@ -430,7 +430,7 @@ export const EXPERIENCE = [
 // ─────────────────────────────────────────────
 export const TIMELINE = {
   from: 2020,
-  to: 2028,
+  to: 2029,
   rows: [
     { label: 'High school in Kagoshima, Japan', kind: 'study', start: '2020', end: '2024' },
     { label: 'B.S. Computer Science · SMSU', kind: 'study', start: '2024', end: '2028-05', when: '2024 – May 2028' },

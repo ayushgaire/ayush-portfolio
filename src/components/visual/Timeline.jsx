@@ -25,7 +25,7 @@ export default function Timeline() {
 
   return (
     <section id="timeline" className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-20 sm:pt-24 pb-6" aria-labelledby="timeline-heading">
-      <SectionHead id="timeline-heading" title="Timeline" note={`${from}–${to}`} />
+      <SectionHead id="timeline-heading" title="Timeline" note={`${from}–${to - 1}`} />
 
       {/* Classic Gantt: label column on the left, bars on a shared year axis. */}
       <div className="grid md:grid-cols-[260px_1fr] md:gap-x-6">
@@ -36,7 +36,7 @@ export default function Timeline() {
 
         {rows.map((r) => {
           const s = toYear(r.start)
-          const e = r.kind === 'event' ? s + 1 / 24 : r.end ? toYear(r.end) : today
+          const e = Math.min(r.kind === 'event' ? s + 1 / 24 : r.end ? toYear(r.end) : today, to)
           const left = pct(s)
           const width = `${Math.max(((e - s) / span) * 100, 0.9)}%`
           const ongoing = !r.end && r.kind !== 'event'
