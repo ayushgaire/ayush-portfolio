@@ -14,10 +14,8 @@ export default function Contact() {
         <h2 id="contact-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-tight">
           Contact
         </h2>
-        <p className="mt-5 text-base sm:text-lg text-ink-2 leading-relaxed">
-          Seeking Summer 2027 software engineering and full-stack internships,
-          open to relocation anywhere in the U.S. Email is the fastest way to
-          reach me.
+        <p className="mt-4 text-base sm:text-lg text-ink-2 leading-relaxed">
+          Email is the fastest way to reach me.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">

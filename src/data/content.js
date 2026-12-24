@@ -423,6 +423,26 @@ export const EXPERIENCE = [
 ]
 
 // ─────────────────────────────────────────────
+// TIMELINE  (home page Gantt chart)
+// Dates are only as precise as what's confirmed: a bare year means the
+// month isn't known, so the bar starts at the beginning of that year.
+// `end: null` means "present" and runs to today.
+// ─────────────────────────────────────────────
+export const TIMELINE = {
+  from: 2020,
+  to: 2029,
+  rows: [
+    { label: 'High school in Kagoshima, Japan', kind: 'study', start: '2020', end: '2024' },
+    { label: 'B.S. Computer Science · SMSU', kind: 'study', start: '2024', end: '2028-05', when: '2024 – May 2028' },
+    { label: 'Founder · Codyza', kind: 'work', start: '2025', end: null, href: 'https://codyza.com' },
+    { label: 'Volunteer · American Red Cross', kind: 'work', start: '2026-05', end: null },
+    { label: 'Intern · YMCA', kind: 'work', start: '2026-10', end: null },
+    { label: 'FORESIGHT · 3rd place, Southwest MN Hacks', kind: 'event', start: '2026-09', when: 'Sept 2026', to: '/projects/foresight' },
+    { label: 'SWE intern · your team?', kind: 'open', start: '2027-05', end: '2027-08', when: 'Summer 2027' },
+  ],
+}
+
+// ─────────────────────────────────────────────
 // RECENTLY — a short, honest log of real, dated updates. Every entry here
 // uses a date and fact already confirmed elsewhere in this file; nothing is
 // invented to fill the list. Add a new entry only when there's a real one.
