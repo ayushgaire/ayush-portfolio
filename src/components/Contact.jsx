@@ -29,7 +29,7 @@ export default function Contact() {
         </h2>
         <p className="mt-4 font-mono text-[0.95rem] text-ink select-all break-all">{SOCIALS.email}</p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-3 print:hidden">
           <a href={`mailto:${SOCIALS.email}`} className="btn-primary">
             <Mail size={16} strokeWidth={2.2} aria-hidden="true" /> Email me
           </a>

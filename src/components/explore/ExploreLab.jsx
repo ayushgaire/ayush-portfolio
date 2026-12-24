@@ -6,7 +6,7 @@ export default function ExploreLab() {
   return (
     <section
       id="ask"
-      className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 py-16 sm:py-20"
+      className="scroll-mt-20 mx-auto w-full max-w-[1040px] px-5 sm:px-8 py-16 sm:py-20 print:hidden"
       aria-labelledby="ask-heading"
     >
       <header className="mb-6 border-b-2 border-ink pb-2.5">

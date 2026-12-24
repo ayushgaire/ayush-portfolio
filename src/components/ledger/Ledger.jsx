@@ -29,18 +29,20 @@ function Row({ project, full }) {
   return (
     <article
       id={project.slug}
-      className="group relative scroll-mt-24 border-b border-border py-5 sm:py-6"
+      className="group relative scroll-mt-24 border-b border-border py-5 sm:py-6 break-inside-avoid"
       aria-labelledby={`${project.slug}-name`}
     >
       <div className="grid gap-3 md:grid-cols-[128px_1.25fr_2.1fr_0.85fr] md:gap-5 items-start">
         {/* Screenshot thumbnail — the visual for the row. Decorative for screen readers. */}
-        {titleTo ? (
-          <Link to={titleTo} tabIndex={-1} aria-hidden="true" className="block">{thumb}</Link>
-        ) : thumbHref ? (
-          <a href={thumbHref} target="_blank" rel="noreferrer noopener" tabIndex={-1} aria-hidden="true" className="block">{thumb}</a>
-        ) : (
-          thumb
-        )}
+        <div className="print:hidden">
+          {titleTo ? (
+            <Link to={titleTo} tabIndex={-1} aria-hidden="true" className="block">{thumb}</Link>
+          ) : thumbHref ? (
+            <a href={thumbHref} target="_blank" rel="noreferrer noopener" tabIndex={-1} aria-hidden="true" className="block">{thumb}</a>
+          ) : (
+            thumb
+          )}
+        </div>
 
         <div>
           <h3 id={`${project.slug}-name`} className="text-[1.15rem] font-bold leading-snug text-ink">
@@ -66,7 +68,7 @@ function Row({ project, full }) {
               href={l.proof.href}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1 font-medium text-accent hover:underline underline-offset-4"
+              className="print-url inline-flex items-center gap-1 font-medium text-accent hover:underline underline-offset-4"
             >
               {l.proof.label}
               <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
@@ -81,8 +83,9 @@ function Row({ project, full }) {
         </div>
       </div>
 
-      {full && (
-        <div className="mt-4 border-t border-dashed border-border pt-4 md:ml-[148px]">
+      {/* Details: shown in Full mode, and always when the page is printed. */}
+      {(
+        <div className={`mt-4 border-t border-dashed border-border pt-4 md:ml-[148px] print:ml-0 ${full ? '' : 'hidden print:block'}`}>
           <div className="max-w-[70ch]">
             {l.details?.length > 0 && (
               <ul className="space-y-1.5 text-[0.92rem] leading-relaxed text-ink">
@@ -119,7 +122,7 @@ export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'wo
         <span className="font-mono text-[0.8rem] text-ink-3">
           {rows.length} projects<span className="hidden sm:inline"> · {HERO.line}</span>
         </span>
-        <div className="flex gap-0.5 rounded-lg bg-border p-[3px]" role="group" aria-label="Detail level">
+        <div className="flex gap-0.5 rounded-lg bg-border p-[3px] print:hidden" role="group" aria-label="Detail level">
           {[
             ['Short', false],
             ['Full', true],

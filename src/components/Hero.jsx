@@ -55,7 +55,7 @@ export default function Hero() {
 
           <Facts />
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 print:hidden">
             {ASSETS.resume && (
               <Link
                 to="/resume"
@@ -74,9 +74,13 @@ export default function Hero() {
               Email
             </a>
           </div>
+          {/* Printed copy gets plain addresses in place of the buttons. */}
+          <p className="hidden print:block mt-4 font-mono text-[9pt] text-ink">
+            {SOCIALS.email} · {SOCIALS.website.replace(/^https?:\/\//, '').replace(/\/$/, '')} · {SOCIALS.github.replace(/^https?:\/\//, '')} · {SOCIALS.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+          </p>
         </div>
 
-        <figure className="hidden md:block">
+        <figure className="hidden md:block print:block print:w-[30mm]">
           <img
             src={HERO.photo.src}
             alt="Ayush Gaire"

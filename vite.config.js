@@ -87,7 +87,15 @@ export default defineConfig(({ mode }) => {
     if (env[k] && !process.env[k]) process.env[k] = env[k]
   }
 
+  // Build stamp for the footer colophon. Vercel sets VERCEL_GIT_COMMIT_SHA
+  // at build time; locally it's empty and the footer shows the date only.
+  const build = {
+    sha: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7),
+    date: new Date().toISOString().slice(0, 10),
+  }
+
   return {
+    define: { __BUILD__: JSON.stringify(build) },
     plugins: [react(), askApiDevPlugin()],
     build: {
       target: 'esnext',

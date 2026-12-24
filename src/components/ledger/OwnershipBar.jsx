@@ -53,9 +53,21 @@ export default function OwnershipBar({ ownership }) {
           />
         </div>
       )}
-      <span className="mt-1.5 block font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3">
-        {label}
-      </span>
+      {ownership.source ? (
+        <a
+          href={ownership.source}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="mt-1.5 inline-block font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3 underline decoration-border underline-offset-[3px] hover:text-accent hover:decoration-accent"
+          title="See the contributor graph on GitHub"
+        >
+          {label} ↗<span className="sr-only"> (GitHub contributor graph, opens in a new tab)</span>
+        </a>
+      ) : (
+        <span className="mt-1.5 block font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3">
+          {label}
+        </span>
+      )}
     </div>
   )
 }
