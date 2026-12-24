@@ -76,7 +76,7 @@ function ContactPage() {
     if (meta) {
       meta.setAttribute(
         'content',
-        'Contact Ayush Gaire for software engineering opportunities, collaborations, or a 30-minute call.'
+        'Contact Ayush Gaire about software engineering internships and collaborations.'
       )
     }
   }, [])

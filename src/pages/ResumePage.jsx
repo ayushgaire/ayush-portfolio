@@ -19,10 +19,6 @@ export default function ResumePage() {
 
         {resume ? (
           <>
-            <p className="mt-5 text-[1.05rem] text-ink-2 max-w-2xl leading-relaxed">
-              Full-stack developer and Computer Science student. Download the PDF or
-              read it below.
-            </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={resume} download="Ayush-Gaire-Resume.pdf" className="btn-primary">
                 <Download size={16} strokeWidth={2.2} />
@@ -51,7 +47,9 @@ export default function ResumePage() {
       </PageHeader>
 
       {resume && (
-        <div className="rounded-md border border-border overflow-hidden bg-white">
+        // Phone browsers rarely draw a PDF inside the page, so the viewer is
+        // for wider screens; on phones the two buttons above open the file.
+        <div className="hidden md:block rounded-md border border-border overflow-hidden bg-white">
           <object
             data={`${resume}#view=FitH`}
             type="application/pdf"
