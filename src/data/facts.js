@@ -18,14 +18,14 @@ export const MAP_COLUMNS = ['Frontend', 'Backend', 'Data', 'Bilingual', 'Teamwor
 
 export const MAP_ROWS = [
   { slug: 'nepaldisaster', name: 'NepalDisaster.com', section: '#nepaldisaster' },
-  { slug: 'namaste-kalika', name: 'Namaste Kalika', section: '#namaste-kalika' },
+  { slug: 'namaste-kalika', name: 'Namaste Kalika & Bhawana', section: '#namaste-kalika' },
   { slug: 'nepalbuddy', name: 'NepalBuddy.com', section: '#nepalbuddy' },
   { slug: 'foresight', name: 'FORESIGHT', section: '#foresight' },
 ]
 
 export const PROJECT_LINKS = {
   nepaldisaster: { label: 'View NepalDisaster', section: '#nepaldisaster' },
-  'namaste-kalika': { label: 'View Namaste Kalika', section: '#namaste-kalika' },
+  'namaste-kalika': { label: 'View Namaste Kalika & Bhawana', section: '#namaste-kalika' },
   nepalbuddy: { label: 'View NepalBuddy', section: '#nepalbuddy' },
   foresight: { label: 'View FORESIGHT', section: '#foresight' },
 }
@@ -86,10 +86,10 @@ export const FACTS = [
 
   // ── Experience: Codyza ──────────────────────────────────────────────
   { id: 'codyza-overview', project: null, section: '#experience', column: null, self: true,
-    text: 'Ayush is the Founder of Codyza (2025–present), a volunteer, learning-focused technology community that helps aspiring developers gain practical experience through collaborative software development. He founded it to create an environment where people learn, build, collaborate, and grow together.',
+    text: 'Ayush is the Founder of Codyza (May 2026–present), a volunteer, learning-focused technology community that helps aspiring developers gain practical experience through collaborative software development. He founded it to create an environment where people learn, build, collaborate, and grow together.',
     keywords: ['codyza', 'what is codyza', 'founder', 'did he found', 'community', 'learning community', 'do at codyza'] },
   { id: 'codyza-size', project: null, section: '#experience', column: null, self: true,
-    text: 'Codyza has 71 members as of December 2026, organized into a five-person board and four teams, with project managers and team leads running recruitment and onboarding. It is a volunteer, learning-focused community — not a company, paid-internship provider, or revenue-generating business.',
+    text: 'Codyza has 98 members as of December 2026 (per codyza.com/about), organized into a five-person board and four teams, with project managers and team leads running recruitment and onboarding. It is a volunteer, learning-focused community — not a company, paid-internship provider, or revenue-generating business.',
     keywords: ['how large', 'how big', 'how many members', 'community size', 'size', 'members', 'how many people', 'grown', 'is codyza a company', 'codyza members', 'board', 'teams'] },
   { id: 'codyza-leadership', project: null, section: '#experience', column: null, self: true,
     text: 'As Founder, Ayush designed a 90-day learning program with project-based and bounty-based tracks, and built the member onboarding, dashboard, and activity-tracking tools. The community has logged 660+ volunteer hours and issued 17 certificates to date.',
@@ -137,10 +137,10 @@ export const FACTS = [
 
   // ── Namaste Kalika ──────────────────────────────────────────────────
   { id: 'nk-overview', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
-    text: 'Namaste Kalika is a live, actively maintained production bilingual Japanese/English platform for two restaurant locations in Japan — Kanoya and Miyazaki — covering menu management, daily curry updates, restaurant information, administrative management, mobile-friendly interfaces, and QR-based daily-curry publishing.',
-    keywords: ['namaste', 'kalika', 'restaurant', 'japan', 'what is namaste', 'menu', 'kanoya', 'miyazaki'] },
+    text: 'Namaste Kalika (in Miyazaki) and Bhawana (in Kanoya) are two restaurants in Japan that Ayush built and maintains on one live, bilingual Japanese/English platform — covering menu management, daily curry updates, restaurant information, administrative management, mobile-friendly interfaces, and QR-based daily-curry publishing.',
+    keywords: ['namaste', 'kalika', 'bhawana', 'restaurant', 'japan', 'what is namaste', 'menu', 'kanoya', 'miyazaki'] },
   { id: 'nk-independent', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
-    text: 'Ayush independently built the entire website and its management system for Namaste Kalika — he is the sole developer.',
+    text: 'Ayush independently built the entire platform and its management system for both restaurants, Namaste Kalika and Bhawana — he is the sole developer.',
     keywords: ['independently', 'build namaste', 'built it alone', 'sole developer', 'by himself', 'personally build', 'who built namaste', 'did he build it alone'] },
   { id: 'nk-curry', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
     text: 'The key technical challenge was making daily menu updates faster for restaurant staff. Instead of logging into a management interface, staff in Kanoya and Miyazaki scan a restaurant-specific QR code on their phone, select a previous curry or add a new one, and publish the daily menu without the traditional login — while appropriate publishing restrictions stay in place.',
@@ -152,8 +152,8 @@ export const FACTS = [
     text: 'The platform includes secure administrative management for menus, sales, staff access, and operations — with authentication, role-based authorization, Row Level Security (RLS), audit logging, and protected workflows — kept separate from the no-login QR daily-curry flow.',
     keywords: ['admin', 'administration', 'management', 'secure', 'security', 'authentication', 'authorization', 'rls', 'row level security', 'audit', 'login', 'restrictions', 'role-based'] },
   { id: 'nk-locations', project: 'namaste-kalika', section: '#namaste-kalika', column: null, self: true,
-    text: 'Namaste Kalika serves two restaurant locations in Japan: Kanoya and Miyazaki. The repository is private, and the project began in 2026.',
-    keywords: ['how many locations', 'locations', 'two restaurants', 'kanoya', 'miyazaki', 'repository', 'repo', 'private', 'when did it start'] },
+    text: 'The platform serves two restaurants in Japan: Namaste Kalika in Miyazaki and Bhawana in Kanoya. The repository is private, and the project began in 2026.',
+    keywords: ['how many locations', 'locations', 'two restaurants', 'kanoya', 'miyazaki', 'bhawana', 'repository', 'repo', 'private', 'when did it start'] },
   { id: 'nk-frontend', project: 'namaste-kalika', section: '#namaste-kalika', column: 'Frontend', self: true,
     text: 'Built the bilingual, mobile-friendly frontend and user interfaces.', keywords: ['frontend', 'responsive', 'ux', 'ui', 'mobile'] },
   { id: 'nk-backend', project: 'namaste-kalika', section: '#namaste-kalika', column: 'Backend', self: true,

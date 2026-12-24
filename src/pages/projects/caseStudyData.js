@@ -69,15 +69,15 @@ export const CASE_STUDIES = {
             },
         ],
         metaDescription:
-            'Namaste Kalika — a production bilingual Japanese/English restaurant operations platform supporting two locations in Japan. Case study by Ayush Gaire.',
+            'Namaste Kalika and Bhawana — a production bilingual Japanese/English restaurant operations platform for two restaurants in Japan. Case study by Ayush Gaire.',
         overview:
-            'A production bilingual Japanese / English platform supporting two restaurant locations in Japan — Kanoya and Miyazaki — covering menus, daily curry updates, restaurant information, and administration, with mobile-friendly interfaces. Built independently.',
+            'A production bilingual Japanese / English platform for two restaurants in Japan \u2014 Namaste Kalika in Miyazaki and Bhawana in Kanoya \u2014 covering menus, daily curry updates, restaurant information, and administration, with mobile-friendly interfaces. Built independently.',
         timeframe: null,
         sections: [
             {
                 title: 'Problem',
                 body:
-                    'A two-location restaurant group in Japan needed a bilingual web presence that could also handle real operational work — menu management, daily curry updates, and administration — rather than a static marketing site.',
+                    'Namaste Kalika (Miyazaki) and Bhawana (Kanoya) needed a bilingual web presence that could also handle real operational work \u2014 menu management, daily curry updates, and administration \u2014 rather than a static marketing site.',
             },
             {
                 title: 'What was built',
