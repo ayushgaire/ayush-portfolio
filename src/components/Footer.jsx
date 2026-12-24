@@ -1,5 +1,12 @@
 import { SOCIALS, IDENTITY } from '../data/content'
-import GithubActivity from './GithubActivity'
+
+/* global __BUILD__ */
+const BUILD = typeof __BUILD__ !== 'undefined' ? __BUILD__ : { sha: '', date: '' }
+
+function fmt(d) {
+  if (!d) return ''
+  return new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+}
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -11,7 +18,7 @@ export default function Footer() {
           <p className="mt-0.5">{IDENTITY}</p>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-5">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-5 print:hidden">
           <a href={SOCIALS.github} target="_blank" rel="noreferrer noopener" className="text-ink hover:text-accent transition-colors">
             GitHub
           </a>
@@ -23,9 +30,27 @@ export default function Footer() {
           </a>
         </nav>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.75rem] text-ink-3">
+      {/* Colophon: when this build went out, from which commit. Shows the site is kept up. */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.72rem] text-ink-3">
         <span>© {year} Ayush Gaire</span>
-        <GithubActivity />
+        {BUILD.date && (
+          <span>
+            Last deploy {fmt(BUILD.date)}
+            {BUILD.sha && (
+              <>
+                {' · '}
+                <a
+                  href={`https://github.com/ayushgaire/ayush-portfolio/commit/${BUILD.sha}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline decoration-border underline-offset-[3px] hover:text-accent"
+                >
+                  commit {BUILD.sha}
+                </a>
+              </>
+            )}
+          </span>
+        )}
       </div>
     </footer>
   )

@@ -38,7 +38,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-white/95 transition-[border-color] duration-200 border-b ${
+      className={`print:hidden fixed inset-x-0 top-0 z-50 bg-white/95 transition-[border-color] duration-200 border-b ${
         scrolled || open || !onHome ? 'border-border' : 'border-transparent'
       }`}
     >

@@ -189,3 +189,13 @@ main, section, header, footer { max-width: 100vw; overflow-x: clip; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Print: the home page prints as a one-page résumé in the same type ── */
+@media print {
+  @page { margin: 12mm 14mm; }
+  html, body { background: #fff !important; font-size: 10pt; }
+  main section { padding-top: 0 !important; padding-bottom: 6mm !important; }
+  .print-url::after { content: " " attr(href); font-family: 'IBM Plex Mono', monospace; font-size: 8pt; color: #4F4F4A; }
+  a { color: inherit !important; text-decoration: none !important; }
+  * { animation: none !important; transition: none !important; }
+}

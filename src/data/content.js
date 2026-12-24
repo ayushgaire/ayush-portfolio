@@ -229,7 +229,10 @@ export const PROJECTS = [
       did: 'Primary developer, with a small Codyza team. Destination search, the trip planner, the backend data model, and database performance fixes.',
       // Counted from the repository's main branch on 2026-12-24:
       // 201 of 219 commits are under Ayush's three author identities.
-      ownership: { kind: 'commits', value: 201, total: 219, label: '201 of 219 commits' },
+      ownership: {
+        kind: 'commits', value: 201, total: 219, label: '201 of 219 commits',
+        source: 'https://github.com/ayushgaire/nepalbuddy/graphs/contributors',
+      },
       proof: { label: 'Live site', href: 'https://nepalbuddy.com' },
       details: [
         '112 destinations across 7 provinces, with 10 curated itineraries.',
