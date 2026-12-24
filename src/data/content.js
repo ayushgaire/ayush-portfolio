@@ -76,7 +76,7 @@ export const JOURNEY = [
   {
     country: 'Japan',
     period: '2020 — 2024',
-    text: 'About four years in Kagoshima, where I studied agriculture at a Japanese high school and took first place at the prefectural level in canoeing.',
+    text: 'About four years in Kagoshima, where I studied agriculture at a Japanese high school.',
   },
   {
     country: 'United States',
