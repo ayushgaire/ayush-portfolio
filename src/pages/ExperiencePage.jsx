@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
 import { EXPERIENCE } from '../data/content'
+import PageHeader from '../components/PageHeader'
 
 export default function ExperiencePage() {
   useEffect(() => {
@@ -10,51 +9,45 @@ export default function ExperiencePage() {
     if (meta) {
       meta.setAttribute(
         'content',
-        'Experience and leadership of Ayush Gaire — Codyza and American Red Cross.'
+        'Experience and leadership of Ayush Gaire — Codyza, the YMCA in Marshall, Minnesota, and the American Red Cross.'
       )
     }
   }, [])
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 sm:px-6 pt-28 sm:pt-32 pb-20">
-      <Link
-        to="/"
-        className="inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink mb-10"
-      >
-        <ArrowLeft size={14} strokeWidth={2.2} />
-        Back to home
-      </Link>
+    <main className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
+      <PageHeader title="Experience" note={`${EXPERIENCE.length} roles`} flush />
 
-      <header className="mb-12">
-        <p className="label mb-3">Experience</p>
-        <h1 className="font-bold text-4xl sm:text-5xl tracking-tight text-ink">
-          Experience
-        </h1>
-      </header>
-
-      <div className="space-y-12">
+      <ol>
         {EXPERIENCE.map((e, i) => (
-          <article
-            key={`${e.org}-${i}`}
-            className="border-t border-border pt-8"
-          >
-            <div className="grid gap-2 md:grid-cols-[1fr_auto] md:items-baseline">
-              <div>
-                <p className="text-xl font-semibold text-ink">{e.role}</p>
-                <p className="text-ink-2 mt-1">{e.org}</p>
-              </div>
-              <p className="label md:text-right whitespace-nowrap">{e.period}</p>
+          <li key={`${e.org}-${i}`} className="grid gap-2 border-b border-border py-5 md:grid-cols-[1.4fr_2.2fr_1fr] md:gap-5">
+            <div>
+              <p className="font-bold text-ink">
+                {e.url ? (
+                  <a href={e.url} target="_blank" rel="noreferrer noopener" className="hover:text-accent transition-colors">{e.org}</a>
+                ) : (
+                  e.org
+                )}
+              </p>
+              <p className="text-[0.9rem] text-ink">{e.role}</p>
+              {e.location && <p className="text-[0.84rem] text-ink-3">{e.location}</p>}
             </div>
-            {e.bullets && (
-              <ul className="mt-4 space-y-2 text-base text-ink-2 leading-relaxed list-disc pl-5 max-w-2xl">
+            {e.bullets ? (
+              <ul className="space-y-2 text-[0.95rem] leading-relaxed text-ink">
                 {e.bullets.map((b, j) => (
-                  <li key={j}>{b}</li>
+                  <li key={j} className="grid grid-cols-[14px_1fr]">
+                    <span className="text-ink-3" aria-hidden="true">–</span>
+                    <span>{b}</span>
+                  </li>
                 ))}
               </ul>
+            ) : (
+              <span />
             )}
-          </article>
+            <p className="font-mono text-[0.78rem] text-ink-3 md:text-right tabular">{e.period}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </main>
   )
 }
