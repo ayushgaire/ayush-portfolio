@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { JOURNEY, EDUCATION, SKILLS, CERTIFICATIONS } from '../data/content'
+import { Link } from 'react-router-dom'
+import { JOURNEY, EDUCATION, SKILLS, CERTIFICATIONS, RECOGNITIONS } from '../data/content'
 import PageHeader from '../components/PageHeader'
 
 function Rows({ title, children }) {
@@ -39,11 +40,6 @@ export default function AboutPage() {
           real-world problems — platforms that store, move, and make sense of data
           for actual people, shipped end to end.
         </p>
-        <p>
-          Outside class and projects, I took first place at the prefectural level
-          in canoeing in Kagoshima, Japan, competed at national-level events there,
-          and took part in Japanese speech competitions while living in Japan.
-        </p>
       </section>
 
       <Rows title="Journey">
@@ -81,6 +77,30 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
+      </Rows>
+
+      <Rows title="Recognition">
+        <ul>
+          {RECOGNITIONS.map((r) => (
+            <li key={r.title} className="grid gap-1 border-b border-border py-4 md:grid-cols-[1.4fr_2.2fr_1fr] md:gap-5">
+              <div>
+                <p className="font-bold text-ink">{r.title}</p>
+                <p className="text-[0.86rem] text-ink-3">{r.context}</p>
+              </div>
+              <div className="text-[0.95rem] leading-relaxed text-ink">
+                <p className="font-medium">{r.award}</p>
+                {r.note && <p className="mt-1 text-ink-2">{r.note}</p>}
+              </div>
+              <div className="text-[0.88rem] md:text-right">
+                {r.projectSlug && (
+                  <Link to={`/projects/${r.projectSlug}`} className="font-medium text-accent hover:underline underline-offset-4">
+                    Case study →
+                  </Link>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       </Rows>
 
       <Rows title="Certifications">

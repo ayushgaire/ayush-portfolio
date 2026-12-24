@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, Sparkles, RotateCcw, ArrowUp } from 'lucide-react'
 
@@ -20,9 +21,28 @@ const MORE = [
 
 const MAX_LEN = 500
 
-function scrollToSection(section) {
+// Answers link to a section by id. Most sections now live on their own
+// pages, so when the id isn't on the current page, go to the page instead
+// of doing nothing.
+const SECTION_ROUTES = {
+  '#about': '/about',
+  '#recognition': '/about',
+  '#experience': '/experience',
+  '#work': '/projects',
+  '#nepaldisaster': '/projects/nepaldisaster',
+  '#namaste-kalika': '/projects/namaste-kalika',
+  '#foresight': '/projects/foresight',
+  '#nepalbuddy': '/projects',
+  '#contact': '/contact',
+}
+
+function scrollToSection(section, navigate) {
   const el = document.querySelector(section)
-  if (!el) return
+  if (!el) {
+    const to = SECTION_ROUTES[section]
+    if (to && navigate) navigate(to)
+    return
+  }
   const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
 }
@@ -54,6 +74,7 @@ function Bubble({ role, children, error }) {
 }
 
 export default function AskAssistant() {
+  const navigate = useNavigate()
   const [thread, setThread] = useState([]) // {role, content, links?, error?}
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -160,7 +181,7 @@ export default function AskAssistant() {
                           <button
                             key={l.href}
                             type="button"
-                            onClick={() => scrollToSection(l.href)}
+                            onClick={() => scrollToSection(l.href, navigate)}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-ink hover:underline underline-offset-4"
                           >
                             {l.label} <ArrowUpRight size={11} strokeWidth={2.2} />
