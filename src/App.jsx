@@ -14,7 +14,6 @@ import Ledger from './components/ledger/Ledger'
 import SmoothScroll from './components/motion/SmoothScroll'
 import { useLenis } from 'lenis/react'
 
-const ExploreLab = lazy(() => import('./components/explore/ExploreLab'))
 const Timeline = lazy(() => import('./components/visual/Timeline'))
 const StackMatrix = lazy(() => import('./components/visual/StackMatrix'))
 const Contact = lazy(() => import('./components/Contact'))
@@ -58,7 +57,6 @@ function Home() {
       <Suspense fallback={null}>
         <Timeline />
         <StackMatrix />
-        <ExploreLab />
         <Contact />
       </Suspense>
     </main>

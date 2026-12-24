@@ -70,7 +70,27 @@ Not started. Full scope is in the original brief (pasted into chat 2026-12-23): 
 ## Known issues / explicitly not acting on
 - The GitHub account `8sjv9ctzx4-crypto` that pushed an unexplained commit to this repo months ago also has 12 commits on the NepalBuddy repo. Ayush knows; explicitly told me (2026-12-23) not to investigate further right now — unrelated to this project.
 
+## Phase 2 Stage 1 — "The Contribution Ledger" — 2026-12-24, merged
+Ayush picked mockup #3 (The Contribution Ledger) from the 5 above. A parallel/earlier session in this project built it out fully while this one was mid-usage-limit-reset: a home-page rebuild (precise typeset table, exact-commit-count ownership bars, Short/Full detail toggle), a Gantt-style timeline + skill/project stack matrix replacing the old text blocks, per-page Ledger styling, self-hosted IBM Plex fonts, a print-as-résumé layout, a build-stamp footer colophon, and assorted dedup/polish passes. Landed as 8 stacked PRs (#15–22, each branched from the previous — `gh pr diff` on a later one shows the whole stack, not just its own change; use `git diff origin/<parent> origin/<child>` to see a stacked PR's true diff). Reviewed each one's real diff before merge; found and fixed one gap (NepalBuddy's case study was missing the team-attribution section every other case study has — PR #23). Confirmed via a full local sequential-merge simulation that the fix survives the whole stack. All 8 plus #23 merged by Ayush.
+
+## Third research pass — illustrated-portfolio concept — 2026-12-24
+Ayush designed his own new direction (AI-illustrated Japanese-woodblock-print hero banner unifying Nepal/Japan/Minnesota, a working mini-demo on every project card, a screenshot/illustration toggle) and asked for an Opus evaluation: good as-is, or restructure. Verdict: **good with real changes, not buildable as drawn.** Key findings, independently re-verified rather than taken on trust:
+- Drop the AI illustration entirely — no comparable professional engineering portfolio uses it as a signature, and disclosed-AI-origin trust drops in the research Opus cited. Real screenshots as the default, not a toggle.
+- Four equal per-project demos dilute the idea; one deep (NepalBuddy) + one short (Namaste Kalika) + evidence-only for NepalDisaster/FORESIGHT is stronger, and building a "team" demo for FORESIGHT specifically would recreate software a teammate publicly claims he wrote.
+- **Ashish's site (ashishgaire.com) has grown more similar, not less**: it now also shows Codyza/NepalDisaster/FORESIGHT, an "Ask my AI" feature with suggested-question pills nearly identical to this site's "Ask about my work," and states outright "I wrote the code on a team of four" for FORESIGHT. Verified directly.
+- Codyza's own About page and Ashish's site both date the crew to **May 2026**, not the 2025 the résumé carried over; member count similarly 98, not 71 (both stale résumé figures). Fixed.
+- The Kanoya restaurant is branded **Bhawana**, not Namaste Kalika — verified directly on its own page. Fixed everywhere (site, case study, assistant facts — before removal, see below).
+- Namaste Kalika's own footer still says "Powered by Codyza" while this site says "built independently" — confirmed still live, still unresolved. That's a different codebase (namastekalika.com), not this repo; Ayush's to fix or explain.
+
+Landed as [PR #24](https://github.com/ayushgaire/ayush-portfolio/pull/24) (Codyza date/count fix, Namaste Kalika/Bhawana naming, and a new `PlacesStrip` component — real local clocks for Nepal/Japan/Minnesota, computed client-side, linking to the related work). **Open, not yet merged.**
+
+**Not done:** the NepalBuddy flagship interactive demo Opus recommended — needs real sample journey data sourced from the live site; bigger effort, didn't want to rush it.
+
+## "Ask about my work" assistant — removed, 2026-12-24
+Given the overlap above, Ayush asked to remove the "Ask about my work" section entirely (Gemini-backed Q&A with a deterministic fallback). Removed cleanly on branch `remove-ask-assistant` (stacked on `facts-and-live-places`, since it deletes `src/data/facts.js` which that branch's PR had just fixed): `src/components/explore/` (both files), `src/server/assistant.js` + `rateLimit.js`, `api/ask.js`, `src/data/facts.js`, `.env.example`, the Vite dev middleware in `vite.config.js`, and the README sections describing it. Verified no other file imported any of it before deleting (facts.js was consumed only by assistant.js; StackMatrix.jsx's `highlight` coupling was designed but never actually wired into the client — dead code regardless). **Merge order matters: #24 (or `facts-and-live-places`) before this one** — this branch is stacked on it and deletes a file #24 modifies.
+
 ## If this session gets interrupted
 1. Read this file top to bottom.
 2. Run `git log --oneline -10` and `git status` on this project to see exactly which of the above already landed as commits vs. uncommitted edits.
-3. Resume at the first unchecked item under "Pending — P0" (or, if that's all done and committed, move to Phase 2 using whatever Opus returned).
+3. Check `gh pr list --state open` — merge any open PRs in stacked order (oldest branch first) via GitHub's regular "Merge pull request" button, not squash, when branches are stacked.
+4. Outstanding, not blocking: NepalBuddy flagship demo; Namaste Kalika's own "Powered by Codyza" footer (different codebase); NepalDisaster site-wide wording pass (logged above, still not done).
