@@ -60,6 +60,14 @@ export const CASE_STUDIES = {
     },
 
     'namaste-kalika': {
+        figures: [
+            {
+                src: '/projects/namaste-kalika-bilingual.jpg',
+                alt: 'The Miyazaki branch home page on a phone, in Japanese on the left and English on the right.',
+                labels: ['日本語 · /miyazaki/', 'English · /en/miyazaki/'],
+                caption: 'Same page, both languages. Each is written for its reader, not translated from the other. Live site, Dec 24, 2026.',
+            },
+        ],
         metaDescription:
             'Namaste Kalika — a production bilingual Japanese/English restaurant operations platform supporting two locations in Japan. Case study by Ayush Gaire.',
         overview:
@@ -97,14 +105,58 @@ export const CASE_STUDIES = {
                     'Next.js and TypeScript on the frontend and server, PostgreSQL via Supabase for data, and Vercel for deployment.',
             },
             {
-                title: 'Bilingual UX',
-                body:
-                    'The site is treated as two first-class language experiences — Japanese and English — not a translation layer over one.',
-            },
-            {
                 title: 'Current state',
                 body:
                     'Live and actively maintained across both locations; the repository is private; the project began in 2026.',
+            },
+        ],
+    },
+
+    nepalbuddy: {
+        figures: [
+            {
+                src: '/projects/nepalbuddy-pair.jpg',
+                alt: 'NepalBuddy on a phone: the home page journey finder on the left and the list of 122 places on the right.',
+                labels: ['Home · find a journey by days and interests', 'Places · 122 on the map'],
+                caption: 'Live site on a phone, Dec 24, 2026.',
+            },
+        ],
+        metaDescription:
+            'NepalBuddy.com — an independent Nepal travel guide with places, journeys, stays, routes and permits on one map. Case study by Ayush Gaire, primary developer.',
+        overview:
+            'An independent travel guide for Nepal, meant to take a visitor from landing to leaving. It is not a booking platform and takes no commissions. I am the primary developer and build it with a small Codyza team.',
+        timeframe: null,
+        sections: [
+            {
+                title: 'Goal',
+                body:
+                    'Help visitors from abroad choose Nepal and plan the whole trip in one place, starting from how many days they have.',
+            },
+            {
+                title: 'What the site does',
+                body: [
+                    'On Dec 24, 2026 it listed 122 places and 47 journeys, each on a map.',
+                    'A journey finder filters by trip length, interests and month.',
+                    'Getting-around notes, stays, permits and safety information for each step of a trip.',
+                ],
+            },
+            {
+                title: 'My role',
+                body:
+                    'Primary developer. 201 of the 219 commits on the main branch are mine (counted Dec 24, 2026). The rest of the team is a small group from Codyza.',
+            },
+            {
+                title: 'What I built',
+                body: [
+                    'Destination search and categorisation, destination guides and day-by-day itineraries.',
+                    'The trip-length filter and the trip planner.',
+                    'The backend data model.',
+                    'Fixes for Supabase row-level security performance warnings, and the missing foreign-key indexes.',
+                ],
+            },
+            {
+                title: 'Current state',
+                body: 'Live at nepalbuddy.com, with ongoing improvements.',
             },
         ],
     },
