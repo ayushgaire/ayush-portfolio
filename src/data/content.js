@@ -161,6 +161,7 @@ export const CAREER = {
 export const PROJECTS = [
   {
     slug: 'nepaldisaster',
+    place: 'nepal',
     ledger: {
       whatIs: 'Flood and emergency information platform for Nepal',
       did: 'Software engineer and technical researcher on the team. I guide product decisions, test the platform, find bugs, review live-data and alert behavior, and write technical documentation.',
@@ -194,6 +195,7 @@ export const PROJECTS = [
 
   {
     slug: 'namaste-kalika',
+    place: 'kyushu',
     ledger: {
       whatIs: 'Bilingual restaurant platform for two locations in Japan',
       did: 'Everything. I designed, built and maintain it on my own: menus, the admin with sign-in and row-level security, the QR daily-curry flow, and both languages.',
@@ -223,6 +225,7 @@ export const PROJECTS = [
 
   {
     slug: 'nepalbuddy',
+    place: 'nepal',
     ledger: {
       whatIs: 'Nepal travel planner',
       did: 'Primary developer, with a small Codyza team. Destination search, the trip planner, the backend data model, and database performance fixes.',
@@ -257,6 +260,7 @@ export const PROJECTS = [
 
   {
     slug: 'foresight',
+    place: 'minnesota',
     ledger: {
       whatIs: 'Workforce-risk tool built at a 24-hour hackathon',
       did: 'Team member, one of four. We built it in 24 hours at Southwest MN Hacks 2026 and placed 3rd.',

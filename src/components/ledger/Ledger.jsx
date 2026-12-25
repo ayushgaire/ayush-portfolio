@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import OwnershipBar from './OwnershipBar'
 import { PROJECTS, HERO } from '../../data/content'
+import { PLACE_INFO, PLACE_ORDER } from '../../data/terrain'
 
 // The home page's core: one precisely set table of real work.
 // Columns: what the project is · what I personally did · proof.
@@ -114,6 +115,14 @@ export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'wo
   const [full, setFull] = useState(false)
   const rows = projects.filter((p) => p.ledger)
 
+  // Grouped by place, in the same order as the story above — not by
+  // ranking the projects against each other. Within a place, the
+  // original order is kept (NepalDisaster stays before NepalBuddy).
+  const grouped = PLACE_ORDER.map((place) => ({
+    place,
+    items: rows.filter((p) => p.place === place),
+  })).filter((g) => g.items.length > 0)
+
   return (
     <section id={id} className="scroll-mt-20" aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`} className="sr-only">{heading}</h2>
@@ -152,8 +161,18 @@ export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'wo
         <span className="text-right">Proof</span>
       </div>
 
-      {rows.map((p) => (
-        <Row key={p.slug} project={p} full={full} />
+      {grouped.map(({ place, items }, i) => (
+        <Fragment key={place}>
+          <h3 className={`${i === 0 ? 'mt-5' : 'mt-10'} mb-1 flex items-baseline gap-3`}>
+            <span className="font-bold text-ink">{PLACE_INFO[place].name}</span>
+            <span className="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3">
+              {PLACE_INFO[place].line}
+            </span>
+          </h3>
+          {items.map((p) => (
+            <Row key={p.slug} project={p} full={full} />
+          ))}
+        </Fragment>
       ))}
     </section>
   )
