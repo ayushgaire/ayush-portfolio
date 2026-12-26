@@ -78,7 +78,10 @@ function Row({ project, full }) {
         </div>
 
         <div>
-          <h3 id={`${project.slug}-name`} className="text-[1.15rem] font-bold leading-snug text-ink">
+          <h3 id={`${project.slug}-name`} className="flex items-baseline gap-2 text-[1.15rem] font-bold leading-snug text-ink">
+            {project.color && (
+              <span className="inline-block h-[10px] w-[10px] shrink-0 translate-y-[-1px] rounded-[2px]" style={{ background: project.color }} aria-hidden="true" />
+            )}
             {titleTo ? (
               <Link to={titleTo} className="hover:text-accent transition-colors">
                 {project.name}
@@ -92,7 +95,7 @@ function Row({ project, full }) {
 
         <div>
           <p className="text-[0.98rem] leading-[1.5] text-ink">{l.did}</p>
-          <OwnershipBar ownership={l.ownership} />
+          <OwnershipBar ownership={l.ownership} color={project.color} />
         </div>
 
         <div className="flex flex-col gap-1.5 text-[0.88rem] md:items-end md:text-right">

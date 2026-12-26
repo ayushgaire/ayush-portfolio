@@ -54,7 +54,7 @@ export const HERO = {
   facts: [
     { k: 'Seeking', v: 'SWE internship · Summer 2027' },
     { k: 'School', v: 'SMSU · B.S. CS · May 2028' },
-    { k: 'Now', v: 'Founder, Codyza · Intern, YMCA' },
+    { k: 'Now', v: 'Founder, Codyza · SWE Intern, YMCA' },
     { k: 'Based', v: 'Marshall, MN · will relocate' },
   ],
   photo: { src: '/profile-480.jpg', small: '/profile-160.jpg', caption: 'Ayush Gaire · Marshall, MN' },
@@ -92,14 +92,13 @@ export const EDUCATION = {
   location: 'Marshall, Minnesota',
   degree: 'Bachelor of Science in Computer Science',
   graduation: 'Expected May 2028',
-  gpa: '3.2/4.0',
+  // No GPA: the Dec 2026 résumé leaves it off, so the site does too.
+  gpa: null,
   coursework: [
+    'Data Structures & Algorithms',
+    'Object-Oriented Programming',
     'Software Engineering',
     'Database Management Systems',
-    'Computer Networking',
-    'Advanced UNIX Programming',
-    'Statistics',
-    'R Programming',
   ],
 }
 
@@ -107,25 +106,26 @@ export const EDUCATION = {
 // TECHNICAL SKILLS
 // ─────────────────────────────────────────────
 export const SKILLS = [
+  // Matches the Technical Skills block of the Dec 2026 résumé.
   {
-    group: 'Programming & Web',
-    items: ['Python', 'C', 'C++', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'R', 'Bash', 'HTML', 'CSS'],
+    group: 'Languages',
+    items: ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'Python', 'Java', 'SQL', 'C', 'C++'],
   },
   {
-    group: 'Frameworks & Libraries',
-    items: ['React', 'Next.js', 'Node.js', 'Express.js', 'Vite', 'Tailwind CSS', 'Spring Boot', 'Flask'],
+    group: 'Front-end',
+    items: ['React', 'Next.js', 'Tailwind CSS', 'Responsive design', 'Accessibility', 'Internationalization (i18n)'],
   },
   {
-    group: 'Databases & Backend',
-    items: ['PostgreSQL', 'MySQL', 'SQLite', 'Supabase'],
+    group: 'Back-end & data',
+    items: ['Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'PostgreSQL', 'Supabase', 'Redis'],
   },
   {
-    group: 'Development Tools',
-    items: ['Git', 'GitHub', 'Docker', 'GitHub Actions', 'VS Code', 'Linux/UNIX', 'REST APIs', 'RBAC'],
+    group: 'Tools & testing',
+    items: ['Git', 'GitHub Actions (CI/CD)', 'Docker', 'Vercel', 'Render', 'Linux/UNIX', 'Vitest', 'Playwright'],
   },
   {
-    group: 'Deployment',
-    items: ['Vercel', 'Render', 'Nginx'],
+    group: 'Spoken',
+    items: ['Nepali (native)', 'English (fluent)', 'Japanese (advanced)', 'Hindi (advanced)'],
   },
 ]
 
@@ -161,23 +161,25 @@ export const CAREER = {
 export const PROJECTS = [
   {
     slug: 'nepaldisaster',
+    color: '#E5432B', // the project's colour on the home page (bars, dots, the 3D photo stack)
     place: 'nepal',
     ledger: {
       whatIs: 'Flood and emergency information platform for Nepal',
-      did: 'Software engineer and technical researcher on the team. I guide product decisions, test the platform, find bugs, review live-data and alert behavior, and write technical documentation.',
+      did: 'Software engineer on the team. I built the “I’m safe” check-in board with Telegram verification, a highway travel check and a low-bandwidth lite page, and automated hourly data refreshes with GitHub Actions.',
       // No ownership percentage on a team project — the dashed bar says "shared".
       ownership: { kind: 'team', label: 'Team · contributor' },
       proof: { label: 'Credits page', href: 'https://www.nepaldisaster.com/about-developer' },
       details: [
-        'Created and led by Prashant Subedi; I joined as a contributor.',
-        'I supported the live-data pipeline, the flood-alert system and the bilingual Nepali/English interface.',
-        'Drew more than 2,000 visitors during Nepal’s 2026 flood response.',
+        'Created and led by Prashant Subedi; I joined the team in August 2026.',
+        'Every official figure on those pages shows its source and how old it is.',
+        'Mobile-first, accessible pages: 4.5:1 contrast, and status shown by word and shape, not color alone.',
+        'Reached more than 2,000 visitors during Nepal’s 2026 floods.',
       ],
     },
     name: 'NepalDisaster.com',
-    tagline: 'Disaster Information Platform · Live · 2026–present',
+    tagline: 'Disaster Information Platform · Live · Aug 2026–present',
     attribution: 'team', // contributor; created by Prashant Subedi
-    techNamed: ['JavaScript', 'Live Data Pipelines', 'Service Workers'],
+    techNamed: ['JavaScript', 'HTML/CSS', 'Vercel Functions', 'Redis', 'GitHub Actions'],
     links: [
       { label: 'Visit nepaldisaster.com', href: 'https://nepaldisaster.com' },
       { label: 'Contributor page', href: 'https://www.nepaldisaster.com/about-developer' },
@@ -186,8 +188,8 @@ export const PROJECTS = [
 
     // legacy fields
     shortDescription:
-      'A disaster-information platform for Nepal — alerts, flood info, emergency helplines, highway conditions, interactive maps, and automated data pipelines, with a bilingual interface. Ayush is a contributor: product decisions, testing, live-data and alert review, and documentation.',
-    role: 'Software Engineer & Technical Researcher (contributor)',
+      'A bilingual English/Nepali disaster-information site for Nepal. Ayush is a software engineer on the team led by Prashant Subedi: he built the “I’m safe” check-in board, a highway travel check and a low-bandwidth lite page, and automated hourly data refreshes.',
+    role: 'Software Engineer (team)',
     live: 'https://nepaldisaster.com',
     github: null,
     image: '/projects/nepaldisaster.jpg',
@@ -195,10 +197,11 @@ export const PROJECTS = [
 
   {
     slug: 'namaste-kalika',
+    color: '#F29A00', // the project's colour on the home page (bars, dots, the 3D photo stack)
     place: 'kyushu',
     ledger: {
       whatIs: 'Bilingual restaurant platform for two locations in Japan',
-      did: 'Everything. I designed, built and maintain it on my own: menus, the admin with sign-in and row-level security, the QR daily-curry flow, and both languages.',
+      did: 'I built and run it on my own: the bilingual site, a staff portal with owner, manager and staff roles, row-level security and audit logging, and a login-free QR flow for the daily curry.',
       ownership: { kind: 'solo', value: 100, label: 'Solo · 100%' },
       proof: { label: 'Live site', href: 'https://www.namastekalika.com/' },
       details: [
@@ -208,7 +211,7 @@ export const PROJECTS = [
       ],
     },
     name: 'Namaste Kalika & Bhawana',
-    tagline: 'Restaurant Platform · Japan · Live · 2026–present',
+    tagline: 'Restaurant Platform · Japan · Live · Sept 2026–present',
     attribution: 'individual',
     techNamed: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     links: [{ label: 'Visit namastekalika.com', href: 'https://www.namastekalika.com/' }],
@@ -217,7 +220,7 @@ export const PROJECTS = [
     // legacy fields
     shortDescription:
       'A production bilingual Japanese/English platform for two restaurant locations in Japan — menus, daily curry updates, restaurant info, admin management, and a QR-based daily-curry publishing flow. Built independently.',
-    role: 'Independent Full-Stack Developer',
+    role: 'Full-Stack Developer',
     live: 'https://www.namastekalika.com/',
     github: null,
     image: '/projects/namaste-kalika.jpg',
@@ -225,6 +228,7 @@ export const PROJECTS = [
 
   {
     slug: 'nepalbuddy',
+    color: '#0E9F86', // the project's colour on the home page (bars, dots, the 3D photo stack)
     place: 'nepal',
     ledger: {
       whatIs: 'Nepal travel planner',
@@ -260,6 +264,7 @@ export const PROJECTS = [
 
   {
     slug: 'foresight',
+    color: '#7A3CF0', // the project's colour on the home page (bars, dots, the 3D photo stack)
     place: 'minnesota',
     ledger: {
       whatIs: 'Workforce-risk tool built at a 24-hour hackathon',
@@ -297,7 +302,7 @@ export const PROJECTS = [
 export const EARLIER_WORK = [
   {
     name: 'FarmFix',
-    featured: true,
+    featured: false, // off the Dec 2026 résumé, so not featured here either
     category: 'Agricultural Equipment Platform',
     description:
       'A full-stack platform for tracking farm equipment, maintenance schedules, repair histories, service records, and reminders.',
@@ -395,6 +400,17 @@ export const EARLIER_WORK = [
 // EXPERIENCE  (technical & leadership)
 // ─────────────────────────────────────────────
 export const EXPERIENCE = [
+  // Roles and bullets follow the Dec 2026 résumé.
+  {
+    role: 'Software Engineer Intern',
+    org: 'YMCA',
+    location: 'Marshall, Minnesota',
+    period: 'October 2026 — Present',
+    bullets: [
+      'Build and maintain web pages on the official Marshall YMCA website and internal web tools used by staff.',
+      'Automate manual staff processes and handle data work and IT support across digital content and marketing.',
+    ],
+  },
   {
     role: 'Founder',
     org: 'Codyza',
@@ -402,19 +418,10 @@ export const EXPERIENCE = [
     period: 'May 2026 — Present',
     url: 'https://codyza.com',
     bullets: [
-      'Founded a volunteer tech-learning community — 98 members as of December 2026, organized into a five-person board and four teams, with project managers and team leads running recruitment and onboarding.',
-      'Designed a 90-day learning program with project-based and bounty-based tracks, and built the member onboarding, dashboard, and activity-tracking tools.',
-      'The community has logged 660+ volunteer hours and issued 17 certificates to date.',
-    ],
-  },
-  {
-    role: 'Website & Marketing Intern (Unpaid)',
-    org: 'YMCA',
-    location: 'Marshall, Minnesota',
-    period: 'October 2026 — Present',
-    bullets: [
-      'Maintain the YMCA’s public website, keeping program, employment, and event listings accurate and current.',
-      'Manage employment and recruitment content, including removing outdated postings and updating the Facility Employment and Application pages.',
+      // 67 matches the Dec 2026 résumé.
+      'Founded and grew a volunteer developer community to 67 builders; run team planning, GitHub code reviews, testing and deployment.',
+      'Built codyza.com with Next.js, React, TypeScript, Tailwind CSS and Supabase, where members claim bounties, submit projects for AI-assisted review, and earn XP and certificates.',
+      'Secured the admin portal with two-step (TOTP) sign-in, server-side role checks and audit logging, covered by 640+ Vitest unit tests and Playwright end-to-end tests in CI.',
     ],
   },
   {
@@ -423,7 +430,7 @@ export const EXPERIENCE = [
     location: 'Southwest Minnesota',
     period: 'May 2026 — Present',
     bullets: [
-      'Support disaster-response information, planning, communication, preparedness training, and operational coordination with volunteer teams.',
+      'Support disaster-response information, planning, preparedness training, and volunteer coordination in Southwest Minnesota.',
     ],
   },
 ]
@@ -442,7 +449,7 @@ export const TIMELINE = {
     { label: 'B.S. Computer Science · SMSU', kind: 'study', start: '2024', end: '2028-05', when: '2024 – May 2028' },
     { label: 'Founder · Codyza', kind: 'work', start: '2026-05', end: null, href: 'https://codyza.com' },
     { label: 'Volunteer · American Red Cross', kind: 'work', start: '2026-05', end: null },
-    { label: 'Intern · YMCA', kind: 'work', start: '2026-10', end: null },
+    { label: 'SWE Intern · YMCA', kind: 'work', start: '2026-10', end: null },
     { label: 'FORESIGHT · 3rd place, Southwest MN Hacks', kind: 'event', start: '2026-09', when: 'Sept 2026', to: '/projects/foresight' },
     { label: 'SWE intern · your team?', kind: 'open', start: '2027-05', end: '2027-08', when: 'Summer 2027' },
   ],
@@ -463,7 +470,7 @@ export const RECENTLY = [
   {
     date: '2026-10-01',
     label: 'Oct 2026',
-    text: 'Started as Website & Marketing Intern at the YMCA.',
+    text: 'Started as Software Engineer Intern at the YMCA.',
     href: '#experience',
   },
   {
@@ -488,9 +495,9 @@ export const RECOGNITIONS = [
   },
   {
     title: 'Competitive Canoeing',
-    award: 'First Place — Prefectural Level',
+    award: 'Kagoshima Prefectural Team · 2024',
     context: 'Kagoshima, Japan',
-    note: 'Took first place at the prefectural level in canoeing in Kagoshima, Japan, and competed at national-level events in Japan.',
+    note: 'Selected for Kagoshima Prefecture’s four-member canoeing team and competed in national-level events in Japan.',
     projectSlug: null,
   },
   {
