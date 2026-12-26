@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { m, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, Download } from 'lucide-react'
-import { SOCIALS, ASSETS, HERO } from '../data/content'
+import { SOCIALS, ASSETS, HERO, PROJECTS } from '../data/content'
 import ProjectIndex from './ProjectIndex'
+import PhotoStack from './visual/PhotoStack'
 
 // Built for a 7-second read: who (name, role, photo), the four facts a
 // recruiter checks first, then the project table starts on the same screen.
@@ -30,8 +31,10 @@ export default function Hero() {
       }
 
   return (
-    <section id="top" className="pt-24 sm:pt-28 pb-8 sm:pb-10" aria-labelledby="hero-name">
-      <m.div {...fade} className="grid items-start gap-6 md:grid-cols-[1fr_200px] lg:grid-cols-[1fr_232px] md:gap-12">
+    <section id="top" className="relative isolate pt-24 sm:pt-28 pb-8 sm:pb-10" aria-labelledby="hero-name">
+      {/* Soft wash of the four project colors behind the photo. Decorative. */}
+      <div className="hero-glow print:hidden" aria-hidden="true" />
+      <m.div {...fade} className="grid items-start gap-6 md:grid-cols-[1fr_220px] lg:grid-cols-[1fr_260px] md:gap-12">
         <div className="min-w-0">
           <div className="flex items-center gap-4 md:block">
             {/* Phone: small photo beside the name. Desktop uses the framed one on the right. */}
@@ -40,7 +43,7 @@ export default function Hero() {
               alt=""
               width="64"
               height="80"
-              className="h-20 w-16 shrink-0 border border-ink object-cover md:hidden"
+              className="hero-mini h-20 w-16 shrink-0 border border-ink object-cover md:hidden"
             />
             <div>
               <h1
@@ -50,7 +53,13 @@ export default function Hero() {
               >
                 {HERO.name}
               </h1>
-              <p className="mt-2 text-[1.05rem] sm:text-[1.3rem] font-medium leading-snug text-ink">{HERO.role}</p>
+              {/* One segment per project, in its color. */}
+              <div className="mt-3 flex h-[6px] w-[min(100%,20rem)] gap-1" aria-hidden="true">
+                {PROJECTS.filter((p) => p.color).map((p) => (
+                  <span key={p.slug} className="flex-1 rounded-full" style={{ background: p.color }} />
+                ))}
+              </div>
+              <p className="mt-3 text-[1.05rem] sm:text-[1.3rem] font-medium leading-snug text-ink">{HERO.role}</p>
             </div>
           </div>
 
@@ -83,17 +92,9 @@ export default function Hero() {
           <ProjectIndex />
         </div>
 
-        <figure className="hidden md:block print:block print:w-[30mm]">
-          <img
-            src={HERO.photo.src}
-            alt="Ayush Gaire"
-            width="232"
-            height="290"
-            fetchpriority="high"
-            className="aspect-[4/5] w-full border border-ink object-cover"
-          />
-          <figcaption className="mt-2 font-mono text-[0.7rem] text-ink-3">{HERO.photo.caption}</figcaption>
-        </figure>
+        <div className="hidden md:block print:block print:w-[30mm]">
+          <PhotoStack src={HERO.photo.src} alt="Ayush Gaire" caption={HERO.photo.caption} />
+        </div>
       </m.div>
     </section>
   )

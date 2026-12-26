@@ -57,7 +57,7 @@ export default function AboutPage() {
             <p className="text-[0.86rem] text-ink-3">{EDUCATION.location}</p>
           </div>
           <div className="text-[0.95rem] leading-relaxed text-ink">
-            <p>{EDUCATION.degree} · {EDUCATION.gpa} GPA</p>
+            <p>{EDUCATION.degree}{EDUCATION.gpa ? ` · ${EDUCATION.gpa} GPA` : ''}</p>
             <p className="mt-1 text-ink-2">{EDUCATION.coursework.join(' · ')}</p>
           </div>
           <p className="font-mono text-[0.78rem] text-ink-3 md:text-right">{EDUCATION.graduation}</p>

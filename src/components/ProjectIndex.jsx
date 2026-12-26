@@ -10,6 +10,7 @@ export default function ProjectIndex() {
       {PROJECTS.map((p) => (
         <li key={p.slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border py-2.5">
           <div className="min-w-0">
+            <span className="mr-2 inline-block h-[9px] w-[9px] rounded-[2px] align-[1px]" style={{ background: p.color }} aria-hidden="true" />
             <span className="font-bold text-ink">{p.name}</span>
             <span className="text-ink-3"> — {p.ledger.whatIs}</span>
           </div>

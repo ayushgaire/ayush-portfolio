@@ -28,15 +28,15 @@ export const CASE_STUDIES = {
             {
                 title: 'My role',
                 body:
-                    'Software engineer and technical researcher on the team, not the creator. NepalDisaster.com was created and is led by Prashant Subedi. The project’s credits page describes my part: I help guide product decisions and test the platform.',
+                    'Software engineer on the team since August 2026, not the creator. NepalDisaster.com was created and is led by Prashant Subedi.',
             },
             {
-                title: 'What I contributed',
+                title: 'What I built',
                 body: [
-                    'Testing the platform and finding bugs before people rely on it.',
-                    'Reviewing how live data and alerts behave.',
-                    'Technical documentation and research writing.',
-                    'Support on the live-data pipeline, the flood-alert system and the bilingual Nepali/English interface.',
+                    'An “I’m safe” check-in board where people mark themselves safe, verified through Telegram.',
+                    'A highway travel check, so people can see whether a road is open before they set out.',
+                    'A low-bandwidth lite page for weak connections.',
+                    'Hourly data refreshes automated with GitHub Actions, with each official figure showing its source and age.',
                 ],
             },
             {

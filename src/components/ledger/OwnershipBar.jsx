@@ -4,7 +4,7 @@ import useRevealOnScroll from '../../hooks/useRevealOnScroll'
 // Solo work fills the bar. Commit-counted work fills to the real share.
 // Team work with no measurable share draws an empty dashed track instead of
 // a guessed percentage — the bar never shows a number we can't back up.
-export default function OwnershipBar({ ownership }) {
+export default function OwnershipBar({ ownership, color }) {
   const [ref, shown] = useRevealOnScroll()
 
   if (!ownership) return null
@@ -21,6 +21,7 @@ export default function OwnershipBar({ ownership }) {
       {pct === null ? (
         <div
           className="h-[7px] w-[220px] max-w-full rounded border-[1.5px] border-dashed border-ink-3"
+          style={color ? { borderColor: color } : undefined}
           aria-hidden="true"
         />
       ) : (
@@ -31,7 +32,7 @@ export default function OwnershipBar({ ownership }) {
         >
           <div
             className="h-full rounded bg-accent transition-[width] duration-1000 ease-ledger"
-            style={{ width: shown ? `${pct}%` : '0%' }}
+            style={{ width: shown ? `${pct}%` : '0%', ...(color ? { background: color } : {}) }}
           />
         </div>
       )}

@@ -53,7 +53,7 @@ export function buildGroundingContext() {
 
     [
       '## Education',
-      `${EDUCATION.degree}, ${EDUCATION.school}, ${EDUCATION.location}. ${EDUCATION.graduation}. GPA ${EDUCATION.gpa}.`,
+      `${EDUCATION.degree}, ${EDUCATION.school}, ${EDUCATION.location}. ${EDUCATION.graduation}.${EDUCATION.gpa ? ` GPA ${EDUCATION.gpa}.` : ' No GPA is listed.'}`,
       `Relevant coursework: ${EDUCATION.coursework.join(', ')}.`,
       CERTIFICATIONS.length && `Certifications: ${CERTIFICATIONS.map((c) => `${c.name} (${c.org})`).join(', ')}.`,
     ].filter(Boolean).join('\n'),
