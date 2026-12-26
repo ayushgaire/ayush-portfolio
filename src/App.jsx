@@ -15,7 +15,7 @@ import SmoothScroll from './components/motion/SmoothScroll'
 import { useLenis } from 'lenis/react'
 
 const Timeline = lazy(() => import('./components/visual/Timeline'))
-const StackMatrix = lazy(() => import('./components/visual/StackMatrix'))
+const StackTeaser = lazy(() => import('./components/visual/StackTeaser'))
 const Contact = lazy(() => import('./components/Contact'))
 const Footer = lazy(() => import('./components/Footer'))
 
@@ -56,7 +56,7 @@ function Home() {
 
       <Suspense fallback={null}>
         <Timeline />
-        <StackMatrix />
+        <StackTeaser />
         <Contact />
       </Suspense>
     </main>
