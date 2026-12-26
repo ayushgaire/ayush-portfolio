@@ -4,13 +4,41 @@ import { ArrowUpRight } from 'lucide-react'
 import OwnershipBar from './OwnershipBar'
 import JourneyLengthExhibit from './JourneyLengthExhibit'
 import CurrySetExhibit from './CurrySetExhibit'
+import useRevealOnScroll from '../../hooks/useRevealOnScroll'
 import { PROJECTS, HERO } from '../../data/content'
 import { PLACE_INFO, PLACE_ORDER } from '../../data/terrain'
+
+// Same reveal as OwnershipBar's fill, applied to each row and place heading
+// as it scrolls into view — a fade and a small rise, nothing more. This is
+// real content people are scanning, not a showcase, so the effect stays
+// restrained: .reveal is forced back to fully visible for print (see
+// index.css), since a row that never crossed the viewport before printing
+// would otherwise print at opacity 0.
+function revealStyle(shown) {
+  return { opacity: shown ? 1 : 0, transform: shown ? 'none' : 'translateY(12px)' }
+}
+
+function PlaceHeading({ place, isFirst }) {
+  const [ref, shown] = useRevealOnScroll()
+  return (
+    <h3
+      ref={ref}
+      className={`reveal ${isFirst ? 'mt-5' : 'mt-10'} mb-1 flex items-baseline gap-3 transition-[opacity,transform] duration-500 ease-ledger`}
+      style={revealStyle(shown)}
+    >
+      <span className="font-bold text-ink">{PLACE_INFO[place].name}</span>
+      <span className="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3">
+        {PLACE_INFO[place].line}
+      </span>
+    </h3>
+  )
+}
 
 // The home page's core: one precisely set table of real work.
 // Columns: what the project is · what I personally did · proof.
 // "Short" shows one line each; "Full" opens the decisions and stack.
 function Row({ project, full }) {
+  const [ref, shown] = useRevealOnScroll()
   const l = project.ledger
   if (!l) return null
   const titleTo = project.caseStudy ? `/projects/${project.slug}` : null
@@ -31,8 +59,10 @@ function Row({ project, full }) {
 
   return (
     <article
+      ref={ref}
       id={project.slug}
-      className="group relative scroll-mt-24 border-b border-border py-5 sm:py-6 break-inside-avoid"
+      className="reveal group relative scroll-mt-24 border-b border-border py-5 sm:py-6 break-inside-avoid transition-[opacity,transform] duration-500 ease-ledger"
+      style={revealStyle(shown)}
       aria-labelledby={`${project.slug}-name`}
     >
       <div className="grid gap-3 md:grid-cols-[200px_1.1fr_2fr_0.8fr] md:gap-5 items-start">
@@ -167,12 +197,7 @@ export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'wo
 
       {grouped.map(({ place, items }, i) => (
         <Fragment key={place}>
-          <h3 className={`${i === 0 ? 'mt-5' : 'mt-10'} mb-1 flex items-baseline gap-3`}>
-            <span className="font-bold text-ink">{PLACE_INFO[place].name}</span>
-            <span className="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3">
-              {PLACE_INFO[place].line}
-            </span>
-          </h3>
+          <PlaceHeading place={place} isFirst={i === 0} />
           {items.map((p) => (
             <Row key={p.slug} project={p} full={full} />
           ))}
