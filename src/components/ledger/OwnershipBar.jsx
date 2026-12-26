@@ -1,29 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'motion/react'
+import useRevealOnScroll from '../../hooks/useRevealOnScroll'
 
 // A short filled bar that shows exactly how much of a project is Ayush's.
 // Solo work fills the bar. Commit-counted work fills to the real share.
 // Team work with no measurable share draws an empty dashed track instead of
 // a guessed percentage — the bar never shows a number we can't back up.
 export default function OwnershipBar({ ownership }) {
-  const reduce = useReducedMotion()
-  const ref = useRef(null)
-  const [shown, setShown] = useState(reduce)
-
-  useEffect(() => {
-    if (reduce || !ref.current) return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px' }
-    )
-    io.observe(ref.current)
-    return () => io.disconnect()
-  }, [reduce])
+  const [ref, shown] = useRevealOnScroll()
 
   if (!ownership) return null
   const { kind, label } = ownership
