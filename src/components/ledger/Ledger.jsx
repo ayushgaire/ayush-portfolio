@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import OwnershipBar from './OwnershipBar'
+import JourneyLengthExhibit from './JourneyLengthExhibit'
 import { PROJECTS, HERO } from '../../data/content'
 import { PLACE_INFO, PLACE_ORDER } from '../../data/terrain'
 
@@ -103,6 +104,7 @@ function Row({ project, full }) {
                 {project.techNamed.join(' · ')}
               </p>
             )}
+            {project.slug === 'nepalbuddy' && full && <JourneyLengthExhibit />}
           </div>
         </div>
       )}
