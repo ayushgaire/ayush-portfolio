@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { m, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, Download } from 'lucide-react'
 import { SOCIALS, ASSETS, HERO } from '../data/content'
+import ProjectIndex from './ProjectIndex'
 
 // Built for a 7-second read: who (name, role, photo), the four facts a
 // recruiter checks first, then the project table starts on the same screen.
@@ -45,7 +46,7 @@ export default function Hero() {
               <h1
                 id="hero-name"
                 className="font-bold leading-[1.02] tracking-[-0.02em] text-ink"
-                style={{ fontSize: 'clamp(2.4rem, 6vw, 4.4rem)' }}
+                style={{ fontSize: 'clamp(2.8rem, 9vw, 7.5rem)' }}
               >
                 {HERO.name}
               </h1>
@@ -78,6 +79,8 @@ export default function Hero() {
           <p className="hidden print:block mt-4 font-mono text-[9pt] text-ink">
             {SOCIALS.email} · {SOCIALS.website.replace(/^https?:\/\//, '').replace(/\/$/, '')} · {SOCIALS.github.replace(/^https?:\/\//, '')} · {SOCIALS.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
           </p>
+
+          <ProjectIndex />
         </div>
 
         <figure className="hidden md:block print:block print:w-[30mm]">

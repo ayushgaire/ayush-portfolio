@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import OwnershipBar from './OwnershipBar'
+import JourneyLengthExhibit from './JourneyLengthExhibit'
+import CurrySetExhibit from './CurrySetExhibit'
 import { PROJECTS, HERO } from '../../data/content'
+import { PLACE_INFO, PLACE_ORDER } from '../../data/terrain'
 
 // The home page's core: one precisely set table of real work.
 // Columns: what the project is · what I personally did · proof.
@@ -32,7 +35,7 @@ function Row({ project, full }) {
       className="group relative scroll-mt-24 border-b border-border py-5 sm:py-6 break-inside-avoid"
       aria-labelledby={`${project.slug}-name`}
     >
-      <div className="grid gap-3 md:grid-cols-[128px_1.25fr_2.1fr_0.85fr] md:gap-5 items-start">
+      <div className="grid gap-3 md:grid-cols-[200px_1.1fr_2fr_0.8fr] md:gap-5 items-start">
         {/* Screenshot thumbnail — the visual for the row. Decorative for screen readers. */}
         <div className="print:hidden">
           {titleTo ? (
@@ -85,7 +88,7 @@ function Row({ project, full }) {
 
       {/* Details: shown in Full mode, and always when the page is printed. */}
       {(
-        <div className={`mt-4 border-t border-dashed border-border pt-4 md:ml-[148px] print:ml-0 ${full ? '' : 'hidden print:block'}`}>
+        <div className={`mt-4 border-t border-dashed border-border pt-4 md:ml-[220px] print:ml-0 ${full ? '' : 'hidden print:block'}`}>
           <div className="max-w-[70ch]">
             {l.details?.length > 0 && (
               <ul className="space-y-1.5 text-[0.92rem] leading-relaxed text-ink">
@@ -102,6 +105,8 @@ function Row({ project, full }) {
                 {project.techNamed.join(' · ')}
               </p>
             )}
+            {project.slug === 'nepalbuddy' && full && <JourneyLengthExhibit />}
+            {project.slug === 'namaste-kalika' && full && <CurrySetExhibit />}
           </div>
         </div>
       )}
@@ -113,6 +118,14 @@ function Row({ project, full }) {
 export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'work' }) {
   const [full, setFull] = useState(false)
   const rows = projects.filter((p) => p.ledger)
+
+  // Grouped by place, in the same order as the story above — not by
+  // ranking the projects against each other. Within a place, the
+  // original order is kept (NepalDisaster stays before NepalBuddy).
+  const grouped = PLACE_ORDER.map((place) => ({
+    place,
+    items: rows.filter((p) => p.place === place),
+  })).filter((g) => g.items.length > 0)
 
   return (
     <section id={id} className="scroll-mt-20" aria-labelledby={`${id}-heading`}>
@@ -143,7 +156,7 @@ export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'wo
       </div>
 
       <div
-        className="hidden md:grid grid-cols-[128px_1.25fr_2.1fr_0.85fr] gap-5 border-b border-border py-2 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3"
+        className="hidden md:grid grid-cols-[200px_1.1fr_2fr_0.8fr] gap-5 border-b border-border py-2 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3"
         aria-hidden="true"
       >
         <span />
@@ -152,8 +165,18 @@ export default function Ledger({ projects = PROJECTS, heading = 'Work', id = 'wo
         <span className="text-right">Proof</span>
       </div>
 
-      {rows.map((p) => (
-        <Row key={p.slug} project={p} full={full} />
+      {grouped.map(({ place, items }, i) => (
+        <Fragment key={place}>
+          <h3 className={`${i === 0 ? 'mt-5' : 'mt-10'} mb-1 flex items-baseline gap-3`}>
+            <span className="font-bold text-ink">{PLACE_INFO[place].name}</span>
+            <span className="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-3">
+              {PLACE_INFO[place].line}
+            </span>
+          </h3>
+          {items.map((p) => (
+            <Row key={p.slug} project={p} full={full} />
+          ))}
+        </Fragment>
       ))}
     </section>
   )
