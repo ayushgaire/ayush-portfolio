@@ -6,8 +6,8 @@ import { PROJECTS, SKILLS } from '../../data/content'
 // an open dot is a team project's stack, where his part was narrower.
 // Column labels break at the <wbr> on narrow phones, so all four columns fit
 // without sideways scrolling (a scrolled-off column looked like "not used").
-// Lives on the About page — the home page only links to it (see PlacesStrip
-// / Hero), since the full tool × project grid is a "read more" level of
+// Lives on the About page — the home page only links to it (see
+// StackTeaser), since the full tool × project grid is a "read more" level of
 // detail rather than something every home-page visitor needs to scroll past.
 const SHORT = {
   nepaldisaster: <>Nepal<wbr />Disaster</>,
