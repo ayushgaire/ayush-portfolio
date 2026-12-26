@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import OwnershipBar from './OwnershipBar'
 import JourneyLengthExhibit from './JourneyLengthExhibit'
+import CurrySetExhibit from './CurrySetExhibit'
 import { PROJECTS, HERO } from '../../data/content'
 import { PLACE_INFO, PLACE_ORDER } from '../../data/terrain'
 
@@ -105,6 +106,7 @@ function Row({ project, full }) {
               </p>
             )}
             {project.slug === 'nepalbuddy' && full && <JourneyLengthExhibit />}
+            {project.slug === 'namaste-kalika' && full && <CurrySetExhibit />}
           </div>
         </div>
       )}
