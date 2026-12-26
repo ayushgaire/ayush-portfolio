@@ -215,15 +215,15 @@ main, section, header, footer { max-width: 100vw; overflow-x: clip; }
   position: absolute;
   z-index: -1;
   top: 0;
-  right: -12%;
-  width: 72%;
+  right: 0;
+  width: 62%;
   height: 100%;
   pointer-events: none;
   background:
-    radial-gradient(closest-side at 78% 22%, rgba(242, 154, 0, 0.20), transparent),
-    radial-gradient(closest-side at 62% 48%, rgba(229, 67, 43, 0.14), transparent),
-    radial-gradient(closest-side at 88% 62%, rgba(14, 159, 134, 0.16), transparent),
-    radial-gradient(closest-side at 70% 86%, rgba(122, 60, 240, 0.12), transparent);
+    radial-gradient(circle 260px at 72% 22%, rgba(242, 154, 0, 0.20), transparent),
+    radial-gradient(circle 300px at 52% 46%, rgba(229, 67, 43, 0.12), transparent),
+    radial-gradient(circle 240px at 78% 62%, rgba(14, 159, 134, 0.16), transparent),
+    radial-gradient(circle 280px at 60% 86%, rgba(122, 60, 240, 0.12), transparent);
 }
 @media (max-width: 767px) {
   .hero-glow { right: -30%; width: 100%; height: 60%; opacity: 0.8; }
@@ -240,8 +240,7 @@ main, section, header, footer { max-width: 100vw; overflow-x: clip; }
   margin-bottom: 12px;
 }
 
-.hero-stack { padding: 4px 48px 40px 0; }
-.hero-stack__scene { perspective: 1100px; }
+.hero-stack__scene { perspective: 1100px; padding: 4px 52px 46px 0; }
 .hero-stack__tilt {
   --rx: 6deg;
   --ry: -14deg;
@@ -279,7 +278,7 @@ main, section, header, footer { max-width: 100vw; overflow-x: clip; }
   .hero-stack__sway, .hero-stack__tilt { animation: none !important; transition: none; }
 }
 @media print {
-  .hero-stack { padding: 0; }
+  .hero-stack__scene { padding: 0; }
   .hero-stack__slab { display: none; }
   .hero-stack__sway, .hero-stack__tilt, .hero-stack__photo { transform: none; animation: none; }
   .hero-mini { box-shadow: none; }
