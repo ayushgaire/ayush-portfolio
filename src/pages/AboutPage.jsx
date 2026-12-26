@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom'
 import { JOURNEY, EDUCATION, SKILLS, CERTIFICATIONS, RECOGNITIONS } from '../data/content'
 import PageHeader from '../components/PageHeader'
 import NextPage from '../components/NextPage'
+import StackMatrix from '../components/visual/StackMatrix'
 
-function Rows({ title, children }) {
+function Rows({ id, title, children }) {
   return (
-    <section className="mt-12" aria-label={title}>
+    <section id={id} className={`mt-12${id ? ' scroll-mt-20' : ''}`} aria-label={title}>
       <h2 className="border-b-2 border-ink pb-2.5 text-xl sm:text-2xl font-bold tracking-tight text-ink">{title}</h2>
       {children}
     </section>
@@ -72,6 +73,10 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
+      </Rows>
+
+      <Rows id="stack" title="Stack">
+        <StackMatrix />
       </Rows>
 
       <Rows title="Recognition">
